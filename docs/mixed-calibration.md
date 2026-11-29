@@ -1,6 +1,6 @@
 # Mixed benchmark calibration
 
-[Mixed v3 results](calibration-v3-results.md) · [Mixed v4 results](calibration-v4-results.md) · [Mixed v5 results](calibration-v5-results.md) · [Mixed v6 results](calibration-v6-results.md)
+[Mixed v3 results](calibration-v3-results.md) · [Mixed v4 results](calibration-v4-results.md) · [Mixed v5 results](calibration-v5-results.md) · [Mixed v6 results](calibration-v6-results.md) · [Mixed v7 results](calibration-v7-results.md)
 
 ## Recurrent planning v7 candidate
 
