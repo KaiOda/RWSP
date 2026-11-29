@@ -96,3 +96,26 @@ class FrontierPilotTests(unittest.TestCase):
             self.assertEqual(spend["known_estimated_microusd"], 0)
             self.assertEqual(spend["unknown_reserved_microusd"], sum(row["reserved_microusd"] for row in reservations))
             self.assertLessEqual(spend["unknown_reserved_microusd"], 2_000_000)
+
+    def test_provider_wide_failure_preserves_unavailable_slots_without_more_requests(self):
+        for status in (401, 402):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temp:
+                calls = []
+
+                def fixture_send(request):
+                    calls.append(request)
+                    return status, {}
+
+                output = Path(temp) / "release"
+                run_pilot(output, fixture_send)
+                self.assertEqual(len(calls), 1)
+                rows = list(map(json.loads, (output / "requests.jsonl").read_text().splitlines()))
+                self.assertTrue(any(row["event"] == "skipped" for row in rows))
+                self.assertEqual(
+                    {row["failure"] for row in rows if row["event"] == "skipped"},
+                    {f"provider_unavailable_after_http_{status}"},
+                )
+                strict = json.loads((output / "strict-round.json").read_text())
+                self.assertEqual(len(strict["tasks"]), 36)
+                self.assertEqual(strict["available_attempts"]["summary"], None)
+                self.assertEqual(len(strict["available_attempts"]["excluded_attempt_ids"]), 4)

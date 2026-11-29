@@ -14,7 +14,7 @@ from .calibration import calibration_manifest, controls_pass, evaluate_controls
 from .construction import ConstructionConfig, ConstructorTurn, Usage, run_construction
 from .hypernetwork import evaluate_hypernetwork, train_hypernetwork
 from .manifest import draw_evaluation_manifest, load_manifest, save_manifest
-from .rounds import run_round
+from .rounds import aggregate_round, run_round
 
 MODELS = ("gemini-4-carbon", "gemini-4-argon")
 ATTEMPTS_PER_MODEL = 2
@@ -82,6 +82,7 @@ class _Meter:
         self.guard = 0
         self.sequence = 0
         self.stopped = False
+        self.provider_failure = None
 
     def _log(self, document):
         with self.journal.open("a", encoding="utf-8", newline="\n") as stream:
@@ -101,8 +102,10 @@ class _Meter:
             "request_input_sha256": sha256(prompt.encode("utf-8")).hexdigest(),
             "estimated_rates_usd_per_million": rates,
         }
-        if self.stopped or self.guard + reserve > SPEND_CAP:
+        failure = self.provider_failure
+        if failure is None and (self.stopped or self.guard + reserve > SPEND_CAP):
             failure = "budget_preflight"
+        if failure is not None:
             self._log({**row, "event": "skipped", "failure": failure})
             self.notify(f"{label} {mode}: {failure}")
             return None, Usage(), failure
@@ -123,6 +126,8 @@ class _Meter:
             failure = "provider_transport"
         if code is not None and code != 200:
             failure = f"provider_http_{code}"
+            if code in (401, 402):
+                self.provider_failure = f"provider_unavailable_after_http_{code}"
         elif code == 200 and type(response) is not dict:
             response = {}
         if code == 200:
@@ -227,7 +232,7 @@ def run_pilot(output: Path, send, notify=lambda _: None):
         "thinking_level": "low", "endpoint": f"https://{HOST}{ENDPOINT}", "store": False,
         "spend_cap_microusd": SPEND_CAP, "guard_rates_usd_per_million": GUARD_RATES,
         "input_margin_tokens": INPUT_MARGIN_TOKENS, "timeout_seconds": TIMEOUT_SECONDS,
-        "development_sha256": sha256(development_path.read_bytes()).hexdigest(),
+        "development_utf8_lf_sha256": sha256(development_path.read_text(encoding="utf-8").encode()).hexdigest(),
         "calibration_seed": f"{calibration.seed:032x}",
         "difficulty_counts": {"3-3": 3, "5-4": 3, "8-5": 3},
         "direct_task_selection": "first manifest task in each difficulty",
@@ -265,6 +270,18 @@ def run_pilot(output: Path, send, notify=lambda _: None):
     save_manifest(manifest, output / "manifest.json")
 
     report = run_round(manifest, attempts, development=development)
+    unavailable = {
+        attempt_id for attempt_id, result in attempts.items()
+        if result.failure is not None and (
+            result.failure.startswith("provider_") or result.failure in ("budget_preflight", "adapter_error")
+        )
+    }
+    available_attempts = [row for row in report["attempts"] if row["attempt_id"] not in unavailable]
+    available_tasks = [row for row in report["tasks"] if row["attempt_id"] not in unavailable]
+    report["available_attempts"] = {
+        "excluded_attempt_ids": sorted(unavailable),
+        "summary": aggregate_round(manifest, available_attempts, available_tasks) if available_attempts else None,
+    }
     _write(output / "strict-round.json", report)
     controls = evaluate_controls(development, manifest)
     _write(output / "round-controls.json", {

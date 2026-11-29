@@ -56,3 +56,5 @@ The default budgets are 250,000 work units per B generation and 285 per C infere
 Missing or invalid artifacts, invalid emitted weights, and rejected generations yield failed tasks with every assignment in the denominator. Inference failures yield a missing observed bit for the affected assignment and also count as incorrect. The `failure` field identifies the stage failure when present, and `generation_success` indicates whether valid specialist weights were available for scoring.
 
 [Pilot specification](docs/rwsp-pilot-spec.md) · [Design decisions](docs/pilot-design.md) · [Glossary](GLOSSARY.md)
+
+The strict frontier runner and the first launch outcome are documented in the [pinned protocol](docs/frontier-pilot-protocol.md) and [launch report](docs/frontier-pilot-blocked.md).
