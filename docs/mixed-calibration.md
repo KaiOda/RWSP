@@ -1,5 +1,7 @@
 # Mixed benchmark calibration
 
+[Mixed v3 calibration results](calibration-v3-results.md)
+
 Mixed round v3 retains three tasks in each family from the v2 candidate. It keeps the relational interacting, quantifier and exception tasks, the first local graph task and both quota tasks, and all three planning tiers. Each task has eight observations. The relational, graph and planning conditioning pairs retain their shared inputs. The suite drops the invariant relational color-only goal, which prevents goal-disjoint v2 rounds, and the second local graph task to balance the families. The v1 and v2 round commands and replay formats remain supported. [Mixed round](mixed-round.md)
 
 The v3 draw preserves the v2 family seed derivation, then selects the declared tasks in manifest order. A calibration run closes all scheduled construction attempts before drawing one shared manifest. The draw rejects task IDs, encoded goals and observation IDs that appear in development or a supplied exposed manifest. It also compares accepted output signatures over the pooled observations for each family. Relational signatures contain selected entities, graph signatures contain every satisfying labeling, and planning signatures contain every optimal plan. This is a finite witness check. The draw stops after 256 seeds if it cannot find an eligible manifest. For registration, a bounded diagnostic sample checks whether two more disjoint manifests are feasible. Diagnostic seeds are reserved for local probes.
