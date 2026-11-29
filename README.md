@@ -13,6 +13,8 @@ The demo reports `exact_success` as true and 16 of 16 assignments correct. The J
 
 The [sequence-rule pilot](docs/sequence-pilot.md) adds behavior-to-weights tasks and exhaustively checks all 256 input assignments for each rule. The Boolean circuit demo serves as the smoke test.
 
+The [relational fixture](docs/relational-demo.md) runs the strict construction, freeze, holdout, and replay workflow on a relational selection task without credentials.
+
 ## Public circuit and encoding
 
 A circuit has one to four input wires and up to eight gates in topological order. It selects one input or gate wire as its output. Number wires from zero with the inputs first, then one wire per gate. Gate operands must refer to earlier wires. Binary gates take two operands and `NOT` takes one.
