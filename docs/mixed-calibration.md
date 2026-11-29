@@ -2,6 +2,8 @@
 
 [Mixed v3 results](calibration-v3-results.md) · [Mixed v4 results](calibration-v4-results.md) · [Mixed v5 results](calibration-v5-results.md) · [Mixed v6 results](calibration-v6-results.md) · [Mixed v7 results](calibration-v7-results.md)
 
+[Mixed v7 release results](release-v7-results.md)
+
 ## Recurrent planning v7 candidate
 
 Mixed round v7 retains v6 graph optimization and v5 relational selection. Its planning specialist uses shared dense neural blocks and runs an initial computation before the bound on dispatched actions. Public planning goals each expose a precedence motif and one cost, deadline and capacity profile. Held-out goals combine those motifs and profiles in other pairings. [Local v7 fixture](mixed-round.md#recurrent-planning-contract)

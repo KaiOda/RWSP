@@ -1,5 +1,7 @@
 # Mixed v7 release evaluation
 
+[Completed v7 results and offline replay](release-v7-results.md)
+
 Run from the repository root with Python 3.12 or later. Use the [preregistered v7 protocol](release-v7-protocol.json), the original private v7 calibration report and the shared request journal. The journal enforces the combined $25 cap, including calibration spend and unresolved reservations.
 
 ```powershell
