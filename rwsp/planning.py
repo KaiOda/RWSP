@@ -1,7 +1,7 @@
 """Bounded resource planning with a fixed neural policy and a trusted simulator."""
 
 import json
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 from itertools import combinations, permutations
 from math import isfinite
@@ -73,9 +73,10 @@ class Scenario:
         return "scenario-" + sha256(bytes(self.durations + self.rewards)).hexdigest()
 
 
-def optimal_reward(goal: PlanningGoal, scenario: Scenario) -> int:
-    """Certify the optimum by enumerating complete candidate schedules."""
+def certify_planning(goal: PlanningGoal, scenario: Scenario) -> tuple[int, tuple[tuple[int, ...], ...]]:
+    """Return the optimal reward and every optimal action sequence, independently of rollout."""
     best = 0
+    plans = [(STOP,)]
     for size in range(1, len(JOBS) + 1):
         for order in permutations(JOBS, size):
             if sum(goal.costs[job] for job in order) > goal.resource_cap:
@@ -90,8 +91,104 @@ def optimal_reward(goal: PlanningGoal, scenario: Scenario) -> int:
                 sum(scenario.durations[part] for part in order[:index + 1]) <= goal.deadlines[job]
                 for index, job in enumerate(order)
             ):
-                best = max(best, sum(scenario.rewards[job] for job in order))
-    return best
+                reward = sum(scenario.rewards[job] for job in order)
+                if reward > best:
+                    best = reward
+                    plans.clear()
+                if reward == best:
+                    plans.append((*order, STOP))
+    return best, tuple(plans)
+
+
+def optimal_reward(goal: PlanningGoal, scenario: Scenario) -> int:
+    return certify_planning(goal, scenario)[0]
+
+
+@dataclass
+class _PlanningState:
+    goal: PlanningGoal
+    scenario: Scenario
+    time: int = 0
+    spent: int = 0
+    objective: int = 0
+    done: set[int] = field(default_factory=set)
+
+    def observation(self) -> tuple[int, ...]:
+        return (
+            self.time, self.spent, *(int(job in self.done) for job in JOBS),
+            *self.scenario.durations, *self.scenario.rewards,
+        )
+
+    def can_dispatch(self, job: int) -> bool:
+        return (
+            job not in self.done
+            and self.time + self.scenario.durations[job] <= self.goal.deadlines[job]
+            and self.spent + self.goal.costs[job] <= self.goal.resource_cap
+            and all(
+                not required or after != job or before in self.done
+                for (before, after), required in zip(PRECEDENCE_PAIRS, self.goal.precedence, strict=True)
+            )
+        )
+
+    def dispatch(self, job: int) -> None:
+        self.time += self.scenario.durations[job]
+        self.spent += self.goal.costs[job]
+        self.objective += self.scenario.rewards[job]
+        self.done.add(job)
+
+
+@dataclass(frozen=True)
+class PlanningPlanScore:
+    actions_legal: bool
+    terminated: bool
+    objective: int
+    optimal_objective: int
+    objective_gap: int
+    failure: str | None
+
+
+def score_plan(goal: PlanningGoal, scenario: Scenario, actions: object) -> PlanningPlanScore:
+    """Replay at most four supplied actions and grade legality, stopping, and reward."""
+    optimum = optimal_reward(goal, scenario)
+    state = _PlanningState(goal, scenario)
+    if type(actions) not in (tuple, list):
+        return PlanningPlanScore(False, False, 0, optimum, optimum, "invalid_actions")
+    terminated = False
+    failure = "horizon"
+    for index, action in enumerate(actions[:HORIZON]):
+        if type(action) is not int or not 0 <= action <= STOP:
+            failure = "invalid_actions"
+            break
+        if action == STOP:
+            terminated = True
+            if index + 1 < len(actions):
+                failure = "actions_after_stop"
+            else:
+                failure = None if state.objective == optimum else "suboptimal"
+            break
+        if not state.can_dispatch(action):
+            failure = "illegal_action"
+            break
+        state.dispatch(action)
+    return PlanningPlanScore(
+        failure in (None, "suboptimal", "horizon"), terminated, state.objective,
+        optimum, optimum - state.objective, failure,
+    )
+
+
+def greedy_plan(goal: PlanningGoal, scenario: Scenario) -> tuple[int, ...]:
+    """Take the highest immediate reward among legal jobs, breaking ties by job ID."""
+    state = _PlanningState(goal, scenario)
+    actions = []
+    for _ in JOBS:
+        action = max(
+            (job for job in JOBS if state.can_dispatch(job)), key=scenario.rewards.__getitem__, default=STOP,
+        )
+        if action == STOP:
+            break
+        state.dispatch(action)
+        actions.append(action)
+    return (*actions, STOP)
 
 
 def _pack(weights: Vector) -> tuple[Matrix, ...]:
@@ -127,6 +224,10 @@ class PlanningInstanceResult:
     inference: StageMeasurement
     failure: str | None = None
 
+    @property
+    def actions_legal(self) -> bool:
+        return self.failure != "illegal_action"
+
 
 @dataclass(frozen=True)
 class PlanningResult:
@@ -144,8 +245,8 @@ def _rollout(
     layers: tuple[Matrix, ...], goal: PlanningGoal, scenario: Scenario, limit: int, horizon: int,
 ) -> PlanningInstanceResult:
     optimum = optimal_reward(goal, scenario)
-    time = spent = objective = work = elapsed = 0
-    done = set()
+    state = _PlanningState(goal, scenario)
+    work = elapsed = 0
     actions = []
     terminated = False
     failure = "horizon"
@@ -154,7 +255,7 @@ def _rollout(
             failure = "inference_budget"
             break
 
-        observation = (time, spent, *(int(job in done) for job in JOBS), *scenario.durations, *scenario.rewards)
+        observation = state.observation()
         started = perf_counter_ns()
         try:
             action = _predict(layers, observation)
@@ -168,25 +269,15 @@ def _rollout(
         actions.append(action)
         if action == STOP:
             terminated = True
-            failure = None if objective == optimum else "suboptimal"
+            failure = None if state.objective == optimum else "suboptimal"
             break
-        completion = time + scenario.durations[action]
-        cost = spent + goal.costs[action]
-        if (
-            action in done or completion > goal.deadlines[action] or cost > goal.resource_cap
-            or any(
-                required and after == action and before not in done
-                for (before, after), required in zip(PRECEDENCE_PAIRS, goal.precedence, strict=True)
-            )
-        ):
+        if not state.can_dispatch(action):
             failure = "illegal_action"
             break
-        time, spent = completion, cost
-        done.add(action)
-        objective += scenario.rewards[action]
+        state.dispatch(action)
 
     return PlanningInstanceResult(
-        scenario.instance_id, tuple(actions), objective, optimum, optimum - objective, terminated,
+        scenario.instance_id, tuple(actions), state.objective, optimum, optimum - state.objective, terminated,
         StageMeasurement(work, limit, elapsed), failure,
     )
 

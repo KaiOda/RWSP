@@ -60,7 +60,8 @@ class HypernetworkReport:
     generation_failures: int
 
 
-def _fit_readout(features: Matrix, targets: Matrix, ridge: float) -> Matrix:
+def fit_ridge_readout(features: Matrix, targets: Matrix, ridge: float) -> Matrix:
+    """Fit a dense affine readout from features with a final constant column."""
     columns = tuple(zip(*features, strict=True))
     outputs = tuple(zip(*targets, strict=True))
     width = len(columns)
@@ -100,7 +101,7 @@ def train_hypernetwork(development: Manifest) -> TrainedHypernetwork:
     encoded = tuple(encode(task.circuit) for task in development.tasks)
     targets = tuple(compile_weights(task.circuit) for task in development.tasks)
     features = tuple((*relu(affine(hidden, values)), 1.0) for values in encoded)
-    readout = _fit_readout(features, targets, config.ridge)
+    readout = fit_ridge_readout(features, targets, config.ridge)
     programmer = FrozenProgrammer((Affine(hidden), ReLU(), Affine(readout)))
     artifact = dump_programmer(programmer)
 
