@@ -21,6 +21,7 @@ from .pilot import ACTION_PROMPT, ENDPOINT, HOST, INPUT_MARGIN_TOKENS, OPENAI_EN
 PROTOCOL = "rwsp-mixed-calibration-v1"
 RELEASE_PROTOCOL = "rwsp-mixed-release-registration-v1"
 ATTEMPTS_PER_COHORT = 2
+HARD_TIMEOUT_SECONDS = 600
 
 
 @dataclass(frozen=True)
@@ -60,17 +61,17 @@ def _write(path, document):
         stream.write("\n")
 
 
-def _config(model, budget):
+def _config(model, budget, benchmark=mixed_round.BALANCED_PROTOCOL):
     return ConstructionConfig(model.provider, model.model, budget.actions,
-                              budget.generation_limit, mixed_round.CANDIDATE_CONFIG.inference_limit)
+                              budget.generation_limit, mixed_round.config_for_protocol(benchmark).inference_limit)
 
 
-def _protocol(models, budgets, phase):
-    return {
-        "protocol": PROTOCOL, "phase": phase, "benchmark": mixed_round.BALANCED_PROTOCOL,
+def _protocol(models, budgets, phase, benchmark=mixed_round.BALANCED_PROTOCOL):
+    document = {
+        "protocol": PROTOCOL, "phase": phase, "benchmark": benchmark,
         "models": [asdict(model) for model in models], "profiles": [asdict(budget) for budget in budgets],
         "attempts_per_cohort": ATTEMPTS_PER_COHORT,
-        "inference_ceiling": mixed_round.CANDIDATE_CONFIG.inference_limit,
+        "inference_ceiling": mixed_round.config_for_protocol(benchmark).inference_limit,
         "spend_cap_microusd": SPEND_CAP, "calibration_cap_microusd": CALIBRATION_CAP,
         "direct_selection": DIRECT_SELECTION, "direct_output_tokens": dict(DIRECT_TOKENS),
         "transport": {
@@ -78,6 +79,9 @@ def _protocol(models, budgets, phase):
             "google-gemini": {"endpoint": ENDPOINT}, "store": False, "retries": 0,
         },
     }
+    if benchmark == mixed_round.HARD_PROTOCOL:
+        document["transport"]["http_timeout_seconds"] = HARD_TIMEOUT_SECONDS
+    return document
 
 
 def _constructor(requests, model, budget, label):
@@ -177,16 +181,18 @@ def _assessment(report):
 
 
 def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budgets=(STANDARD, GENEROUS),
-                    seed_source=randbits, exposed=(), notify=print):
+                    seed_source=randbits, exposed=(), notify=print, benchmark=mixed_round.BALANCED_PROTOCOL):
     """Freeze every cohort before drawing the common calibration manifest."""
     if (not models or not budgets or len(set(models)) != len(models) or len(set(budgets)) != len(budgets)
             or any(model not in MODELS.values() for model in models)
             or any(budget not in PROFILES.values() for budget in budgets)):
         raise ValueError("choose distinct named models and budget profiles")
+    if benchmark not in (mixed_round.BALANCED_PROTOCOL, mixed_round.HARD_PROTOCOL):
+        raise ValueError("benchmark is not eligible for mixed calibration")
+    protocol = _protocol(models, budgets, "calibration", benchmark)
     output.mkdir()
-    protocol = _protocol(models, budgets, "calibration")
     _write(output / "protocol.json", protocol)
-    trained = mixed_hypernetwork.fit_mixed_hypernetwork(protocol=mixed_round.BALANCED_PROTOCOL)
+    trained = mixed_hypernetwork.fit_mixed_hypernetwork(protocol=benchmark)
     (output / "frozen-hypernetwork.json").write_bytes(trained.artifact)
     with SpendLedger(ledger_path) as ledger:
         if any(row.get("run") == output.name for row in ledger.rows):
@@ -196,13 +202,13 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
         for model in models:
             for budget in budgets:
                 name = f"{model.model}:{budget.name}"
-                config = _config(model, budget)
+                config = _config(model, budget, benchmark)
                 cohort = {}
                 closed[name] = cohort
                 for index in range(1, ATTEMPTS_PER_COHORT + 1):
                     attempt_id = f"{model.model}-{budget.name}-{index}"
                     attempt = mixed_round.close_attempt(
-                        _constructor(requests, model, budget, attempt_id), config, mixed_round.BALANCED_PROTOCOL,
+                        _constructor(requests, model, budget, attempt_id), config, benchmark,
                     )
                     cohort[attempt_id] = attempt
                     _write(output / f"{attempt_id}.json", attempt.audit_document())
@@ -210,7 +216,7 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
                         (output / f"frozen-{attempt_id}.json").write_bytes(attempt.artifact)
                     notify(f"{attempt_id}: {attempt.failure or 'frozen'}")
 
-        manifest = mixed_round.draw_disjoint_manifest(exposed, seed_source=seed_source)
+        manifest = mixed_round.draw_disjoint_manifest(exposed, protocol=benchmark, seed_source=seed_source)
         _write(output / "manifest.json", manifest.document())
         notify("All construction attempts closed. The shared balanced manifest was drawn.")
         reports = {name: mixed_round.score_attempts(cohort, manifest) for name, cohort in closed.items()}
@@ -245,7 +251,7 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
     return report
 
 
-def _transport():
+def _transport(benchmark=mixed_round.BALANCED_PROTOCOL):
     endpoints = {
         "openai": (OPENAI_HOST, OPENAI_ENDPOINT, "OPENAI_API_KEY", "Authorization"),
         "google-gemini": (HOST, ENDPOINT, "GEMINI_API_KEY", "x-goog-api-key"),
@@ -257,6 +263,8 @@ def _transport():
         if not key:
             return 401, {}
         value = f"Bearer {key}" if provider == "openai" else key
+        if benchmark == mixed_round.HARD_PROTOCOL:
+            return _send(request, host, endpoint, {header: value}, timeout=HARD_TIMEOUT_SECONDS)
         return _send(request, host, endpoint, {header: value})
     return send
 
@@ -276,12 +284,13 @@ def replay(report):
     """Rebuild scores, coverage, local controls and comparisons without API access."""
     protocol = report["protocol"]
     phase = protocol["phase"]
+    benchmark = protocol["benchmark"]
     models = tuple(MODELS[entry["model"]] for entry in protocol["models"])
     budgets = tuple(PROFILES[entry["name"]] for entry in protocol["profiles"])
     if (not models or not budgets or len(set(models)) != len(models) or len(set(budgets)) != len(budgets)
-            or phase != "calibration"):
+            or phase != "calibration" or benchmark not in (mixed_round.BALANCED_PROTOCOL, mixed_round.HARD_PROTOCOL)):
         raise ValueError("invalid mixed calibration cohort or phase")
-    expected = _protocol(models, budgets, phase)
+    expected = _protocol(models, budgets, phase, benchmark)
     if not _same_json(protocol, expected):
         raise ValueError("recorded model or budget settings differ from the pinned protocol")
 
@@ -289,7 +298,8 @@ def replay(report):
     exposed = tuple(_manifest(document) for document in report["exposed"])
     mixed_round.validate_disjoint_manifest(manifest, exposed)
     selected = _selected_direct_tasks(manifest)
-    if manifest.sha256 != report["manifest_sha256"] or selected != report["direct_task_ids"]:
+    if (manifest.protocol != benchmark or manifest.sha256 != report["manifest_sha256"]
+            or selected != report["direct_task_ids"]):
         raise ValueError("recorded calibration manifest or direct subset differs from replay")
     controls = candidate_controls.replay(report["controls"])
     trained = mixed_hypernetwork.replay(report["hypernetwork"])
@@ -309,7 +319,7 @@ def replay(report):
             ids = [f"{model.model}-{budget.name}-{index}" for index in range(1, ATTEMPTS_PER_COHORT + 1)]
             if (recursive["manifest_sha256"] != manifest.sha256
                     or [row["attempt_id"] for row in recursive["attempts"]] != ids
-                    or any(row["construction"]["public_context"]["config"] != asdict(_config(model, budget))
+                    or any(row["construction"]["public_context"]["config"] != asdict(_config(model, budget, benchmark))
                            for row in recursive["attempts"])):
                 raise ValueError("recorded attempts differ from the calibration schedule or common draw")
             comparisons = report["comparisons"].get(name, {})
@@ -443,14 +453,15 @@ def register_release(report, ledger_path, run_id):
         raise ValueError("release registration blocked without repeated completed runs with exact successes and valid misses")
 
     exposed = tuple(_manifest(document) for document in (*report["exposed"], report["manifest"]))
-    if not mixed_round.check_two_round_pool(exposed):
+    benchmark = report["protocol"]["benchmark"]
+    if not mixed_round.check_two_round_pool(exposed, protocol=benchmark):
         raise ValueError("release registration blocked by the remaining two-round goal and observation pool")
     return {
         "protocol": RELEASE_PROTOCOL, "calibration_run_id": run_id,
         "calibration_report_sha256": sha256(json.dumps(report, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest(),
-        "benchmark": mixed_round.BALANCED_PROTOCOL, "harness_sha256": _harness_digest(),
+        "benchmark": benchmark, "harness_sha256": _harness_digest(),
         "calibration_assessment": {name: row["finding"] for name, row in verified["assessment"].items()},
-        "cohorts": _protocol(tuple(MODELS[model] for model in model_gates), (GENEROUS,), "release"),
+        "cohorts": _protocol(tuple(MODELS[model] for model in model_gates), (GENEROUS,), "release", benchmark),
         "calibrated_standard": asdict(STANDARD), "gates": model_gates, "private_rounds": 2,
         "instances_per_task": 8, "http_timeout_seconds": 600,
         "exposed_manifest_digests": [manifest.sha256 for manifest in exposed],
@@ -470,7 +481,7 @@ def register_release(report, ledger_path, run_id):
     }
 
 
-def _dry_run(models, budgets):
+def _dry_run(models, budgets, benchmark=mixed_round.BALANCED_PROTOCOL):
     schedule = []
 
     class Measure:
@@ -489,10 +500,10 @@ def _dry_run(models, budgets):
         for budget in budgets:
             for index in range(1, ATTEMPTS_PER_COHORT + 1):
                 attempt_id = f"{model.model}-{budget.name}-{index}"
-                mixed_round.close_attempt(_constructor(Measure(), model, budget, attempt_id), _config(model, budget),
-                                          mixed_round.BALANCED_PROTOCOL)
+                mixed_round.close_attempt(_constructor(Measure(), model, budget, attempt_id),
+                                          _config(model, budget, benchmark), benchmark)
     return {
-        "protocol": _protocol(models, budgets, "calibration"), "ordered_attempts": schedule,
+        "protocol": _protocol(models, budgets, "calibration", benchmark), "ordered_attempts": schedule,
         "first_action_sum_reserved_microusd": sum(slot["first_action_reserved_microusd"] for slot in schedule),
         "all_construction_output_ceiling_microusd": ATTEMPTS_PER_COHORT * sum(
             model.rates[1] * budget.actions * budget.output_tokens for budget in budgets for model in models
@@ -509,9 +520,11 @@ def main():
     live.add_argument("--model", choices=tuple(MODELS), action="append")
     live.add_argument("--profile", choices=tuple(PROFILES), action="append")
     live.add_argument("--exclude", type=Path, action="append", default=[])
+    live.add_argument("--hard", action="store_true")
     dry = commands.add_parser("dry-run")
     dry.add_argument("--model", choices=tuple(MODELS), action="append")
     dry.add_argument("--profile", choices=tuple(PROFILES), action="append")
+    dry.add_argument("--hard", action="store_true")
     playback = commands.add_parser("replay")
     playback.add_argument("report", type=Path)
     playback.add_argument("--ledger", type=Path)
@@ -536,17 +549,18 @@ def main():
             return 0
         models = tuple(MODELS[model] for model in args.model) if args.model else (ASTRA, CARBON)
         budgets = tuple(PROFILES[profile] for profile in args.profile) if args.profile else (STANDARD, GENEROUS)
+        benchmark = mixed_round.HARD_PROTOCOL if args.hard else mixed_round.BALANCED_PROTOCOL
         if len(set(models)) != len(models) or len(set(budgets)) != len(budgets):
             raise ValueError("choose each named model and budget profile at most once")
         if args.command == "dry-run":
-            print(json.dumps(_dry_run(models, budgets)))
+            print(json.dumps(_dry_run(models, budgets, benchmark)))
             return 0
         for model in models:
             variable = "OPENAI_API_KEY" if model.provider == "openai" else "GEMINI_API_KEY"
             if not os.environ.get(variable):
                 raise ValueError(f"set {variable} locally before starting the selected cohort")
-        report = run_calibration(args.output, args.ledger, _transport(), models=models, budgets=budgets,
-                                 exposed=tuple(_manifest(_read(path)) for path in args.exclude))
+        report = run_calibration(args.output, args.ledger, _transport(benchmark), models=models, budgets=budgets,
+                                 exposed=tuple(_manifest(_read(path)) for path in args.exclude), benchmark=benchmark)
         print(json.dumps({name: row["finding"] for name, row in report["assessment"].items()}))
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.error(str(error))

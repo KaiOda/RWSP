@@ -22,6 +22,7 @@ from .neural import FrozenProgrammer, Matrix, ReLU, SparseAffine, programmer_doc
 PROTOCOL = "rwsp-mixed-round-v1"
 CANDIDATE_PROTOCOL = "rwsp-mixed-round-v2"
 BALANCED_PROTOCOL = "rwsp-mixed-round-v3"
+HARD_PROTOCOL = "rwsp-mixed-round-v4"
 DISJOINT_DRAW_LIMIT = 256
 
 type Goal = relational.RelationalGoal | graph.GraphGoal | planning.PlanningGoal
@@ -95,7 +96,36 @@ def _families(protocol: str) -> dict[int, _Family]:
         return _FAMILIES
     if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         return {**_FAMILIES, GRAPH: _CANDIDATE_GRAPH}
+    if protocol == HARD_PROTOCOL:
+        from . import hard_graph, hard_planning
+
+        return {
+            RELATIONAL: replace(
+                _FAMILIES[RELATIONAL], version=relational.COMPOSITION_FAMILY_VERSION,
+                instructions=relational_demo.COMPOSITION_FAMILY_INSTRUCTIONS,
+                reference=relational.composition_reference_programmer,
+            ),
+            GRAPH: _Family(
+                "graph", hard_graph.FAMILY_VERSION, hard_graph.WEIGHT_COUNT, hard_graph.INFERENCE_WORK,
+                hard_graph.FAMILY_INSTRUCTIONS, hard_graph.evaluate_graph, hard_graph.solve_graph,
+                hard_graph.reference_programmer,
+            ),
+            PLANNING: _Family(
+                "planning", hard_planning.FAMILY_VERSION, hard_planning.WEIGHT_COUNT, hard_planning.INFERENCE_WORK,
+                hard_planning.FAMILY_INSTRUCTIONS, hard_planning.evaluate_planning, hard_planning.optimal_reward,
+                hard_planning.reference_programmer,
+            ),
+        }
     raise ValueError("unknown mixed round protocol")
+
+
+def config_for_protocol(protocol: str) -> ConstructionConfig:
+    if protocol == PROTOCOL:
+        return CONFIG
+    if protocol == HARD_PROTOCOL:
+        return replace(CANDIDATE_CONFIG, model="mixed-hard-reference",
+                       inference_limit=max(family.inference_limit for family in _families(protocol).values()))
+    return CANDIDATE_CONFIG
 
 
 @dataclass(frozen=True)
@@ -103,6 +133,7 @@ class MixedTask:
     goal: Goal
     instances: tuple[Instance, ...]
     tier: str
+    protocol: str | None = None
 
     def __post_init__(self):
         if isinstance(self.goal, relational.RelationalGoal) and self.goal.rule is None:
@@ -118,6 +149,8 @@ class MixedTask:
 
     @property
     def _family(self) -> _Family:
+        if self.protocol is not None:
+            return _families(self.protocol)[self.envelope.family]
         if isinstance(self.goal, graph_constraints.GraphConstraintGoal):
             return _CANDIDATE_GRAPH
         return _FAMILIES[self.envelope.family]
@@ -181,6 +214,16 @@ def _relational_tasks(drawn) -> tuple[MixedTask, ...]:
 def development_tasks(*, protocol: str = PROTOCOL) -> tuple[MixedTask, ...]:
     """Return the public task and instance split used during construction."""
     _families(protocol)
+    if protocol == HARD_PROTOCOL:
+        from . import hard_graph, hard_planning
+
+        return tuple(MixedTask(goal, scenes, relational_demo.composition_tier(goal), protocol)
+                     for goal, scenes in relational_demo.composition_development_tasks()) + tuple(
+            MixedTask(goal, graphs, tier, protocol)
+            for tier, goal, graphs in hard_graph.graph_development_tasks()
+        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
+            hard_planning.DEVELOPMENT_TIERS, hard_planning.round_development_tasks(), strict=True,
+        ))
     relational_tasks = _relational_tasks(relational_demo.round_development_tasks())
     if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         return relational_tasks + tuple(
@@ -209,6 +252,19 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
         generator = CANDIDATE_PROTOCOL if protocol == BALANCED_PROTOCOL else protocol
         digest = sha256(_json_bytes((generator, seed, family))).digest()
         return int.from_bytes(digest[:16], "big")
+
+    if protocol == HARD_PROTOCOL:
+        from . import hard_graph, hard_planning
+
+        relational_tasks = relational_demo.draw_relational_composition_round(family_seed(RELATIONAL))[1:]
+        tasks = tuple(MixedTask(goal, scenes, relational_demo.composition_tier(goal), protocol)
+                      for goal, scenes in relational_tasks) + tuple(
+            MixedTask(goal, graphs, tier, protocol)
+            for tier, goal, graphs in hard_graph.draw_graph_round(family_seed(GRAPH))
+        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
+            hard_planning.PLANNING_TIERS, hard_planning.draw_planning_round(family_seed(PLANNING)), strict=True,
+        ))
+        return MixedManifest(seed, tasks, protocol)
 
     relational_tasks = _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL)))
     if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
@@ -240,18 +296,21 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
 
 def draw_disjoint_manifest(
     exposed: tuple[MixedManifest, ...] = (), *, seed_source: Callable[[int], int] = randbits,
+    protocol: str = BALANCED_PROTOCOL,
 ) -> MixedManifest:
     """Take the first balanced draw with fresh goals and observations across exposed splits."""
-    seen = _exposed_tasks(exposed)
+    if protocol not in (BALANCED_PROTOCOL, HARD_PROTOCOL):
+        raise ValueError("disjoint draws require a balanced calibration protocol")
+    seen = _exposed_tasks(exposed, protocol)
     for _ in range(DISJOINT_DRAW_LIMIT):
-        manifest = draw_mixed_manifest(seed_source(128), protocol=BALANCED_PROTOCOL)
+        manifest = draw_mixed_manifest(seed_source(128), protocol=protocol)
         if _eligible(manifest.tasks, seen):
             return manifest
     raise ValueError("could not draw an eligible balanced manifest from the remaining goals and observations")
 
 
-def _exposed_tasks(exposed: tuple[MixedManifest, ...]) -> tuple[MixedTask, ...]:
-    return development_tasks(protocol=BALANCED_PROTOCOL) + tuple(task for suite in exposed for task in suite.tasks)
+def _exposed_tasks(exposed: tuple[MixedManifest, ...], protocol: str) -> tuple[MixedTask, ...]:
+    return development_tasks(protocol=protocol) + tuple(task for suite in exposed for task in suite.tasks)
 
 
 def _eligible(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...]) -> bool:
@@ -274,6 +333,8 @@ def _accepted_outputs(goal: Goal, case: Instance) -> tuple:
 
 
 def _distinct_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...]) -> bool:
+    if any(task.protocol == HARD_PROTOCOL for task in tasks):
+        return _distinct_hard_behaviors(tasks, seen)
     for family in _FAMILIES.values():
         new = tuple(task for task in tasks if task.family == family.name)
         previous = tuple(task for task in seen if task.family == family.name)
@@ -285,22 +346,43 @@ def _distinct_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...
     return True
 
 
+def _distinct_hard_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...]) -> bool:
+    from . import hard_graph, hard_planning
+
+    def accepted(task, case):
+        if task.family == "relational":
+            return relational.relational_expected(task.goal, case)
+        if task.family == "graph":
+            return hard_graph.accepted_assignments(task.goal, case)
+        return hard_planning.certify_planning(task.goal, case)[1]
+
+    for version in {task.family_version for task in tasks}:
+        current = tuple(task for task in tasks if task.family_version == version)
+        prior = tuple(task for task in seen if task.family_version == version)
+        witnesses = tuple(dict.fromkeys(case for task in (*current, *prior) for case in task.instances))
+        current_signatures = {tuple(accepted(task, case) for case in witnesses) for task in current}
+        prior_signatures = {tuple(accepted(task, case) for case in witnesses) for task in prior}
+        if len(current_signatures) != len(current) or not current_signatures.isdisjoint(prior_signatures):
+            return False
+    return True
+
+
 def validate_disjoint_manifest(manifest: MixedManifest, exposed: tuple[MixedManifest, ...] = ()) -> None:
     """Check the composition, observation and finite witness exclusions on a saved draw."""
-    if manifest.protocol != BALANCED_PROTOCOL:
-        raise ValueError("disjoint draws require the balanced mixed round protocol")
-    if manifest != draw_mixed_manifest(manifest.seed, protocol=BALANCED_PROTOCOL) or not _eligible(
-        manifest.tasks, _exposed_tasks(exposed),
+    if manifest.protocol not in (BALANCED_PROTOCOL, HARD_PROTOCOL):
+        raise ValueError("disjoint draws require a balanced calibration protocol")
+    if manifest != draw_mixed_manifest(manifest.seed, protocol=manifest.protocol) or not _eligible(
+        manifest.tasks, _exposed_tasks(exposed, manifest.protocol),
     ):
         raise ValueError("manifest differs from the eligible balanced draw")
 
 
-def check_two_round_pool(exposed: tuple[MixedManifest, ...]) -> bool:
+def check_two_round_pool(exposed: tuple[MixedManifest, ...], *, protocol: str = BALANCED_PROTOCOL) -> bool:
     """Check goal and observation capacity with diagnostic seeds excluded from release sampling."""
-    seen = _exposed_tasks(exposed)
+    seen = _exposed_tasks(exposed, protocol)
     eligible = []
     for seed in range(160):
-        manifest = draw_mixed_manifest(seed, protocol=BALANCED_PROTOCOL)
+        manifest = draw_mixed_manifest(seed, protocol=protocol)
         if _eligible(manifest.tasks, seen):
             if any(_eligible(manifest.tasks, seen + prior.tasks) for prior in eligible):
                 return True
@@ -313,9 +395,11 @@ def evaluate_mixed_task(
     task: MixedTask,
     *,
     generation_limit: int = DEFAULT_GENERATION_LIMIT,
-    inference_limit: int = CONFIG.inference_limit,
+    inference_limit: int | None = None,
 ) -> Result:
     """Generate on the task envelope and use the family evaluator with a fixed C layout."""
+    if inference_limit is None:
+        inference_limit = task.inference_limit
     if type(inference_limit) is not int or inference_limit < 0:
         raise ValueError("inference limit must be a nonnegative integer")
     return task._family.evaluate(
@@ -333,7 +417,7 @@ def reference_programmer(*, protocol: str = PROTOCOL) -> FrozenProgrammer:
 
     # Every feature is nonnegative and bounded by the largest possible planning cap.
     # Suppress the entire bank (including its constant channel) on a family mismatch.
-    bound = len(planning.JOBS) * planning.MAX_COST
+    bound = 255 if protocol == HARD_PROTOCOL else len(planning.JOBS) * planning.MAX_COST
     bank_width = ENCODED_SIZE + 1
     gated = []
     for index in range(len(families)):
@@ -437,7 +521,7 @@ def run_round(
     """Close every construction attempt before drawing and scoring a shared manifest."""
     _families(protocol)
     if config is None:
-        config = CONFIG if protocol == PROTOCOL else CANDIDATE_CONFIG
+        config = config_for_protocol(protocol)
     if constructors is None:
         constructors = {"reference": offline_constructor}
     if not constructors or any(
@@ -532,12 +616,13 @@ def main() -> int:
     run = commands.add_parser("run", help="freeze and score the reference B, then save a new report")
     run.add_argument("report", type=Path)
     run.add_argument("--seed", type=int, help="fix the local holdout seed for reproduction")
+    run.add_argument("--hard", action="store_true", help="run the structurally harder calibration mix")
     playback = commands.add_parser("replay", help="verify a report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run":
-            report = run_round(seed=args.seed)
+            report = run_round(seed=args.seed, protocol=HARD_PROTOCOL if args.hard else PROTOCOL)
             with args.report.open("xb") as stream:
                 stream.write(_json_bytes(report) + b"\n")
             summary = _summary(report)

@@ -16,7 +16,7 @@ from .circuit import ENCODED_SIZE
 from .evaluator import DEFAULT_GENERATION_LIMIT
 from .hypernetwork import FitConfig, fit_ridge_readout
 from .mixed_round import (
-    OUTPUT_WIDTH, PROTOCOL as MIXED_PROTOCOL, MixedTask, Result, development_tasks, draw_mixed_manifest,
+    HARD_PROTOCOL, OUTPUT_WIDTH, PROTOCOL as MIXED_PROTOCOL, MixedTask, Result, development_tasks, draw_mixed_manifest,
     evaluate_mixed_task,
 )
 from .neural import (
@@ -43,12 +43,24 @@ class FittedMixedHypernetwork:
     training: dict
 
 
-def _analytical_bundle(task: MixedTask) -> WeightGeneration:
-    envelope = task.envelope
-    template, _ = _STANDALONE[envelope.family]
+def _standalone(task: MixedTask):
+    template, score = _STANDALONE[task.envelope.family]
     if isinstance(task.goal, graph_constraints.GraphConstraintGoal):
         template = graph_constraints.reference_programmer
-    bundle = generate_weights(template(), envelope, task.weight_count)
+    if task.protocol == HARD_PROTOCOL:
+        from . import hard_graph, hard_planning
+
+        return {
+            RELATIONAL: (relational.composition_reference_programmer, relational.score_relational),
+            GRAPH: (hard_graph.reference_programmer, hard_graph.score_graph),
+            PLANNING: (hard_planning.reference_programmer, hard_planning.score_planning),
+        }[task.envelope.family]
+    return template, score
+
+
+def _analytical_bundle(task: MixedTask) -> WeightGeneration:
+    template, _ = _standalone(task)
+    bundle = generate_weights(template(), task.envelope, task.weight_count)
     if bundle.weights is None:
         raise ValueError(f"invalid public analytical bundle: {bundle.failure}")
     return bundle
@@ -185,7 +197,7 @@ def score_fit(fit: FittedMixedHypernetwork, manifest) -> dict:
         started = perf_counter_ns()
         standalone = _analytical_bundle(task)
         preparation = {**asdict(standalone.generation), "elapsed_ns": perf_counter_ns() - started}
-        _, score = _STANDALONE[task.envelope.family]
+        _, score = _standalone(task)
         direct_result = score(standalone.weights, task.goal, task.instances, inference_limit=task.inference_limit)
         standalone_tasks.append({
             **_task_record(task, direct_result, standalone), "direct_construction": preparation,

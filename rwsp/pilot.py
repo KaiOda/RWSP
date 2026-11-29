@@ -70,8 +70,8 @@ def _write(path, document):
                     encoding="utf-8", newline="\n")
 
 
-def _send(request, host, endpoint, credential):
-    connection = HTTPSConnection(host, timeout=TIMEOUT_SECONDS)
+def _send(request, host, endpoint, credential, *, timeout=TIMEOUT_SECONDS):
+    connection = HTTPSConnection(host, timeout=timeout)
     try:
         connection.request("POST", endpoint, json.dumps(request), {
             "Content-Type": "application/json", **credential,

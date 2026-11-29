@@ -4,7 +4,7 @@ import argparse
 import json
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from hashlib import sha256
 from itertools import permutations, product
 from pathlib import Path
@@ -13,7 +13,7 @@ from secrets import randbits
 
 from . import graph, mixed_round, planning, relational
 from .benchmark import generate_weights
-from .mixed_round import BALANCED_PROTOCOL, CANDIDATE_CONFIG, CANDIDATE_PROTOCOL, OUTPUT_WIDTH, MixedManifest, MixedTask
+from .mixed_round import BALANCED_PROTOCOL, CANDIDATE_PROTOCOL, HARD_PROTOCOL, OUTPUT_WIDTH, MixedManifest, MixedTask
 from .neural import FrozenProgrammer, SparseAffine, dump_programmer, unique_fields
 
 PROTOCOL = "rwsp-candidate-controls-v1"
@@ -94,23 +94,23 @@ def _labelings(goal: graph.GraphGoal, instance: graph.Graph) -> tuple[graph.Assi
     )
 
 
-def _feasible_plans(goal: planning.PlanningGoal, scenario: planning.Scenario) -> dict[tuple[int, ...], int]:
+def _feasible_plans(goal, scenario, *, family=planning) -> dict[tuple[int, ...], int]:
     """Build feasible orders by subset, with time, spending and reward determined by its jobs."""
-    required = [0 for _ in planning.JOBS]
-    for (before, after), enabled in zip(planning.PRECEDENCE_PAIRS, goal.precedence, strict=True):
+    required = [0 for _ in family.JOBS]
+    for (before, after), enabled in zip(family.PRECEDENCE_PAIRS, goal.precedence, strict=True):
         if enabled:
             required[after] |= 1 << before
     prefixes = {0: [()]}
     feasible = {}
-    for mask in range(1 << len(planning.JOBS)):
+    for mask in range(1 << len(family.JOBS)):
         if mask not in prefixes:
             continue
-        done = tuple(job for job in planning.JOBS if mask & (1 << job))
+        done = tuple(job for job in family.JOBS if mask & (1 << job))
         time = sum(scenario.durations[job] for job in done)
         spent = sum(goal.costs[job] for job in done)
         reward = sum(scenario.rewards[job] for job in done)
-        feasible.update({(*order, planning.STOP): reward for order in prefixes[mask]})
-        for job in planning.JOBS:
+        feasible.update({(*order, family.STOP): reward for order in prefixes[mask]})
+        for job in family.JOBS:
             if (
                 job not in done and required[job] & mask == required[job]
                 and time + scenario.durations[job] <= goal.deadlines[job]
@@ -142,6 +142,8 @@ def _planning_agreement(goal, scenario, feasible, optimum, accepted) -> bool:
 
 
 def _case(task: MixedTask, instance) -> dict:
+    if task.protocol == HARD_PROTOCOL and task.family in ("graph", "planning"):
+        return _hard_case(task, instance)
     goal = task.goal
     match goal:
         case relational.RelationalGoal():
@@ -180,10 +182,49 @@ def _case(task: MixedTask, instance) -> dict:
     }
 
 
+def _hard_case(task: MixedTask, instance) -> dict:
+    from . import hard_graph, hard_planning
+
+    goal = task.goal
+    if task.family == "graph":
+        hops = {frozenset(edge) for edge, linked in zip(hard_graph.EDGES, instance.hop_mask, strict=True) if linked}
+        constraints = []
+        for (left, right), active, sign in zip(hard_graph.EDGES, instance.edge_mask, instance.edge_sign, strict=True):
+            if active:
+                witness = any(goal.lens[attr] and frozenset((left, node)) in hops
+                              and frozenset((node, right)) in hops for node, attr in enumerate(instance.attributes))
+                constraints.append((left, right, int(bool(sign) != witness)))
+        low, high = goal.ones_quota
+        accepted = tuple(labels for labels in product((0, 1), repeat=len(instance.attributes))
+                         if low <= sum(labels) <= high
+                         and all(goal.allowed_labels[attr][value] for attr, value in zip(instance.attributes, labels, strict=True))
+                         and all((labels[left] != labels[right]) == bool(parity) for left, right, parity in constraints))
+        conventional = hard_graph.solve_graph(goal, instance)
+        agrees = accepted == hard_graph.accepted_assignments(goal, instance) and conventional in accepted
+        simplified = replace(goal, ones_quota=(0, hard_graph.NODE_COUNT)) if task.tier == "signed" else replace(goal, lens=(0, 0))
+        shortcut = hard_graph.solve_graph(simplified, instance)
+        ignored = "quota_ignored" if task.tier == "signed" else "two_hop_ignored"
+        shortcut_failure = None if shortcut in accepted else ignored
+    else:
+        feasible = _feasible_plans(goal, instance, family=hard_planning)
+        optimum = max(feasible.values())
+        accepted = tuple(sorted(actions for actions, reward in feasible.items() if reward == optimum))
+        oracle_reward, oracle_plans = hard_planning.certify_planning(goal, instance)
+        conventional = oracle_plans[0]
+        agrees = oracle_reward == optimum and set(oracle_plans) == set(accepted) and optimum > 0
+        shortcut = hard_planning.greedy_plan(goal, instance)
+        shortcut_failure = hard_planning.score_plan(goal, instance, shortcut).failure
+    return {
+        "instance_id": instance.instance_id, "accepted_outputs": accepted, "independent_agreement": agrees,
+        "conventional": {"output": conventional, "failure": None if conventional in accepted else "independent_disagreement"},
+        "shortcut": {"output": shortcut, "failure": shortcut_failure},
+    }
+
+
 def _outcomes(result) -> dict:
     outcomes = {}
     for row in result.instances:
-        if isinstance(row, planning.PlanningInstanceResult):
+        if hasattr(row, "actions"):
             outcome = {"output": row.actions, "failure": row.failure, "objective_gap": row.objective_gap}
         else:
             failure = row.failure
@@ -206,6 +247,18 @@ def _reference_outcome(row: dict, task: MixedTask) -> dict:
 def _paired_tasks(manifest: MixedManifest, family: str) -> tuple[MixedTask, MixedTask]:
     tasks = tuple(task for task in manifest.tasks if task.family == family)
     tiers = CONDITIONING_TIERS[family]
+    if manifest.protocol == HARD_PROTOCOL:
+        if family == "relational":
+            left, right = (tasks[index] for index in (0, 2))
+        elif family == "graph":
+            left, right = (task for task in tasks if task.tier == "two_hop")
+        else:
+            from .hard_planning import CONDITIONING_TIERS as planning_pair
+
+            left, right = (next(task for task in tasks if task.tier == tier) for tier in planning_pair)
+        if left.instances[0] != right.instances[0]:
+            raise ValueError(f"{family} conditioning tasks do not share their first observation")
+        return left, right
     if tiers[0] == tiers[1]:
         left, right = (task for task in tasks if task.tier == tiers[0])
     else:
@@ -217,16 +270,22 @@ def _paired_tasks(manifest: MixedManifest, family: str) -> tuple[MixedTask, Mixe
 
 def _weight_swaps(manifest: MixedManifest, reference: FrozenProgrammer) -> dict:
     results = {}
+    config = mixed_round.config_for_protocol(manifest.protocol)
     for family in CONDITIONING_TIERS:
         left, right = _paired_tasks(manifest, family)
+        scorer = _SCORERS[family]
+        if manifest.protocol == HARD_PROTOCOL and family in ("graph", "planning"):
+            from . import hard_graph, hard_planning
+
+            scorer = hard_graph.score_graph if family == "graph" else hard_planning.score_planning
         for source, target in ((left, right), (right, left)):
             generated = generate_weights(
                 reference, source.envelope, source.weight_count, output_width=OUTPUT_WIDTH,
-                generation_limit=CANDIDATE_CONFIG.generation_limit,
+                generation_limit=config.generation_limit,
             )
-            result = _SCORERS[family](
+            result = scorer(
                 generated.weights, target.goal, target.instances,
-                inference_limit=min(CANDIDATE_CONFIG.inference_limit, target.inference_limit),
+                inference_limit=min(config.inference_limit, target.inference_limit),
             )
             results[target.task_id] = {"from_task_id": source.task_id, "instances": _outcomes(result)}
     return results
@@ -289,14 +348,15 @@ def _stratum(tasks: list[dict], conditioning_pass: bool) -> dict:
 
 def _evidence(round_report: dict) -> dict:
     protocol = round_report["protocol"]
+    config = mixed_round.config_for_protocol(protocol)
     reference = mixed_round.reference_programmer(protocol=protocol)
     attempt, = round_report["attempts"]
     audit = attempt["construction"]
     receipt = audit["receipt"]
     if (
-        protocol not in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL) or attempt["attempt_id"] != "reference"
+        protocol not in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL, HARD_PROTOCOL) or attempt["attempt_id"] != "reference"
         or receipt is None or receipt["sha256"] != sha256(dump_programmer(reference)).hexdigest()
-        or audit["public_context"]["config"] != asdict(CANDIDATE_CONFIG)
+        or audit["public_context"]["config"] != asdict(config)
     ):
         raise ValueError("candidate controls require the pinned reference and limits")
     seed = int(round_report["manifest"]["seed"], 16)
@@ -308,7 +368,7 @@ def _evidence(round_report: dict) -> dict:
         "random": FrozenProgrammer((SparseAffine(random_rows),)),
     }
     limits = {
-        "generation_limit": CANDIDATE_CONFIG.generation_limit, "inference_limit": CANDIDATE_CONFIG.inference_limit,
+        "generation_limit": config.generation_limit, "inference_limit": config.inference_limit,
     }
     swaps = _weight_swaps(manifest, reference)
     records = {}
@@ -338,9 +398,15 @@ def _evidence(round_report: dict) -> dict:
         records[task.task_id] = record
         tiers.setdefault(task.family, {}).setdefault(task.tier, []).append(record)
     conditioning = _conditioning(manifest, records)
+    methods = METHODS
+    if protocol == HARD_PROTOCOL:
+        methods = {**METHODS, "graph": {
+            "conventional": "Signed constraint verifier and complete assignment search",
+            "shortcut": "Drop the quota on signed tasks and the two-hop lens on composed tasks",
+        }}
     return {
         "protocol": PROTOCOL, "round": round_report,
-        "methods": METHODS, "random_seed": RANDOM_SEED, "constant_weight": 0,
+        "methods": methods, "random_seed": RANDOM_SEED, "constant_weight": 0,
         "tasks": records, "conditioning": conditioning,
         "strata": {
             family: {tier: _stratum(records, conditioning[family]["passed"]) for tier, records in kinds.items()}
@@ -386,12 +452,13 @@ def main() -> int:
     run = commands.add_parser("run", help="run the candidate round and save a new report")
     run.add_argument("report", type=Path)
     run.add_argument("--seed", type=int)
+    run.add_argument("--hard", action="store_true")
     playback = commands.add_parser("replay", help="verify a recorded candidate report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run":
-            report = run_round(seed=args.seed)
+            report = run_round(seed=args.seed, protocol=HARD_PROTOCOL if args.hard else CANDIDATE_PROTOCOL)
             with args.report.open("xb") as stream:
                 stream.write(_json_bytes(report) + b"\n")
             summary = _summary(report)
