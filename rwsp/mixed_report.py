@@ -4,13 +4,13 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
-from . import mixed_round
+from . import graph, graph_round, mixed_round, planning, planning_demo
 from .baselines import _per_task, _price_local
 from .construction import Usage, is_unavailable
-from .direct import PairedTask, RWSP, SOLVER, WEIGHTS, SessionFactory, replay_comparison, run_comparison
+from .direct import PairedInstance, PairedTask, RWSP, SOLVER, WEIGHTS, SessionFactory, replay_comparison, run_comparison
 from .neural import is_finite_number, unique_fields
 from .relational_comparison import offline_session, paired_task as relational_pair
 from .rounds import _totals, _uncertainty
@@ -23,6 +23,44 @@ type Pairing = Callable[[mixed_round.MixedTask, dict], PairedTask]
 
 def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
     return relational_pair(task.goal, task.instances, scored)
+
+
+def _graph_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
+    return PairedTask(
+        task.task_id, task.family_version,
+        {"goal": asdict(task.goal), "criteria": (
+            "Return four node labels in ID order. Respect each attribute's two allowed-label bits, "
+            "the edge compatibility bits for 00, 01, 11, and the inclusive ones quota if supplied."
+        ), "observation_schema": f"Four node attributes, then edge bits for {graph.EDGES}."},
+        f"Return a JSON array of all {graph.WEIGHT_COUNT} finite scalars. " + graph_round.FAMILY_INSTRUCTIONS,
+        tuple(PairedInstance(
+            item.instance_id, graph.graph_observation(item),
+            lambda answer, item=item: None if graph.graph_matches(answer, task.goal, item) else "constraint_mismatch",
+        ) for item in task.instances),
+        scored, lambda weights, limit: asdict(graph.score_graph(weights, task.goal, task.instances, inference_limit=limit)),
+    )
+
+
+def _planning_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
+    return PairedTask(
+        task.task_id, task.family_version,
+        {"goal": asdict(task.goal), "criteria": (
+            "Return a JSON array of job IDs followed by stop action 3. Each job can be dispatched at most "
+            "once, after all predecessors complete, with its completion by its deadline and total cost "
+            f"within the cap. Maximize completed reward. Precedence bits refer to {planning.PRECEDENCE_PAIRS}."
+        ), "observation_schema": "The initial C observation contains time, cost spent, three completed bits, "
+            "then three durations and three rewards, all indexed by job ID."},
+        f"Return a JSON array of all {planning.WEIGHT_COUNT} finite scalars. " + planning_demo.FAMILY_INSTRUCTIONS,
+        tuple(PairedInstance(
+            item.instance_id, (0, 0, 0, 0, 0, *item.durations, *item.rewards),
+            lambda answer, item=item: planning.score_plan(task.goal, item, answer).failure,
+        ) for item in task.instances),
+        scored, lambda weights, limit: asdict(planning.score_planning(weights, task.goal, task.instances,
+                                                                     inference_limit=limit)),
+    )
+
+
+CANDIDATE_DIRECT_PAIRINGS = {"relational": _relational_pair, "graph": _graph_pair, "planning": _planning_pair}
 
 
 def _pairings(families: Mapping[str, Pairing] | None) -> dict[str, Pairing]:

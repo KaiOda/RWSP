@@ -13,7 +13,7 @@ from secrets import randbits
 
 from . import graph, mixed_round, planning, relational
 from .benchmark import generate_weights
-from .mixed_round import CANDIDATE_CONFIG, CANDIDATE_PROTOCOL, OUTPUT_WIDTH, MixedManifest, MixedTask
+from .mixed_round import BALANCED_PROTOCOL, CANDIDATE_CONFIG, CANDIDATE_PROTOCOL, OUTPUT_WIDTH, MixedManifest, MixedTask
 from .neural import FrozenProgrammer, SparseAffine, dump_programmer, unique_fields
 
 PROTOCOL = "rwsp-candidate-controls-v1"
@@ -288,18 +288,19 @@ def _stratum(tasks: list[dict], conditioning_pass: bool) -> dict:
 
 
 def _evidence(round_report: dict) -> dict:
-    reference = mixed_round.reference_programmer(protocol=CANDIDATE_PROTOCOL)
+    protocol = round_report["protocol"]
+    reference = mixed_round.reference_programmer(protocol=protocol)
     attempt, = round_report["attempts"]
     audit = attempt["construction"]
     receipt = audit["receipt"]
     if (
-        round_report["protocol"] != CANDIDATE_PROTOCOL or attempt["attempt_id"] != "reference"
+        protocol not in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL) or attempt["attempt_id"] != "reference"
         or receipt is None or receipt["sha256"] != sha256(dump_programmer(reference)).hexdigest()
         or audit["public_context"]["config"] != asdict(CANDIDATE_CONFIG)
     ):
         raise ValueError("candidate controls require the pinned reference and limits")
     seed = int(round_report["manifest"]["seed"], 16)
-    manifest = mixed_round.draw_mixed_manifest(seed, protocol=CANDIDATE_PROTOCOL)
+    manifest = mixed_round.draw_mixed_manifest(seed, protocol=protocol)
     rng = Random(RANDOM_SEED)
     random_rows = tuple((2 * int(rng.random() * 2) - 1,) for _ in range(OUTPUT_WIDTH))
     fixed = {
@@ -352,9 +353,10 @@ def _json_bytes(value: object) -> bytes:
     return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
-def run_round(*, seed: int | None = None, seed_source: Callable[[int], int] = randbits) -> dict:
+def run_round(*, seed: int | None = None, seed_source: Callable[[int], int] = randbits,
+              protocol: str = CANDIDATE_PROTOCOL) -> dict:
     """Score one frozen reference B with independent and shortcut controls."""
-    round_report = mixed_round.run_round(protocol=CANDIDATE_PROTOCOL, seed=seed, seed_source=seed_source)
+    round_report = mixed_round.run_round(protocol=protocol, seed=seed, seed_source=seed_source)
     return json.loads(_json_bytes(_evidence(round_report)))
 
 

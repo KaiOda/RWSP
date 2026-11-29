@@ -1,0 +1,46 @@
+# Mixed benchmark calibration
+
+Mixed round v3 retains three tasks in each family from the v2 candidate. It keeps the relational interacting, quantifier and exception tasks, the first local graph task and both quota tasks, and all three planning tiers. Each task has eight observations. The relational, graph and planning conditioning pairs retain their shared inputs. The suite drops the invariant relational color-only goal, which prevents goal-disjoint v2 rounds, and the second local graph task to balance the families. The v1 and v2 round commands and replay formats remain supported. [Mixed round](mixed-round.md)
+
+The v3 draw preserves the v2 family seed derivation, then selects the declared tasks in manifest order. A calibration run closes all scheduled construction attempts before drawing one shared manifest. The draw rejects task IDs, encoded goals and observation IDs that appear in development or a supplied exposed manifest. It also compares accepted output signatures over the pooled observations for each family. Relational signatures contain selected entities, graph signatures contain every satisfying labeling, and planning signatures contain every optimal plan. This is a finite witness check. The draw stops after 256 seeds if it cannot find an eligible manifest. For registration, a bounded diagnostic sample checks whether two more disjoint manifests are feasible. Diagnostic seeds are reserved for local probes.
+
+## Named calibration settings
+
+| Profile | A actions per attempt | A output tokens per action | B generation work per task |
+| --- | ---: | ---: | ---: |
+| Standard | 2 | 8,192 | 250,000 |
+| Generous | 3 | 16,384 | 500,000 |
+
+The default schedule runs two independent attempts per model and profile, Astra first and Carbon second, standard before generous within each model. GPT-6.2 Astra uses the Responses API with high reasoning, Standard service, explicit cache mode and storage disabled. Gemini 4 Carbon uses the Interactions API with high thinking and storage disabled. The harness gives both models public development tasks and sends their own previous reply with the latest public test history. It records the requested alias and returned model identifier for every response. The calibration transport uses a 240-second response timeout and zero retries. A provider-wide entitlement or quota failure within a model slot stops further requests for that model in the run and records every skipped slot. [Astra model](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [Gemini Interactions API](https://aistudio.google.com/api-reference/interactions-api?api-version=v1)
+
+B uses the strict graph contract and C uses the fixed family architectures and inference limits in both profiles. Local controls score the known analytical B, conventional solvers, shortcut candidates, constant weights, random weights and weight swaps on the common v3 manifest. The fitted hypernetwork trains only on public development targets and freezes before the draw. The standalone analytical comparison shares the teacher templates. [Construction contract](strict-construction.md) · [Mixed hypernetwork](mixed-hypernetwork.md)
+
+The paid direct comparison takes the first task in each family and pairs it with the first generous attempt for each scheduled model. A-to-C sees the goal and architecture, writes the complete weight vector in one session and is scored by the same C engine. The direct solver has one separate session per observation and uses the same task criterion. The output ceilings are 6,144 tokens for weight writing and 1,024 tokens per direct solve. Reports show the declared three-task coverage and actual request availability. These comparisons are diagnostic because the paired replicate is selected by schedule. [Mixed reporting](mixed-report.md)
+
+## Run and replay
+
+Run in Python 3.12 or later from the repository root. The dry run prints the complete ordered schedule, first-request byte sizes and reservations, output cost ceiling and hard caps without a provider call. For a live run, provide the selected credentials through the local environment as `OPENAI_API_KEY` and `GEMINI_API_KEY`. Use a fresh output directory under the ignored `.rwsp-private/` folder and the same aggregate ledger path for all runs covered by the authorization.
+
+```sh
+python -m rwsp.mixed_calibration dry-run
+python -u -m rwsp.mixed_calibration live .rwsp-private/calibration --ledger .rwsp-private/requests.jsonl
+python -m rwsp.mixed_calibration replay .rwsp-private/calibration/calibration.json --ledger .rwsp-private/requests.jsonl
+```
+
+A dry run or calibration can explicitly select a model or budget with `--model` or `--profile`. GPT-6.2 Sol high is an explicit calibration option with its own recorded settings and rates. Pass previously exposed manifests with `--exclude` when making another draw. The relational pool has three color-pair compositions, so consuming a second disjoint calibration draw can make two future rounds infeasible. Reusing the same results directory fails. For an offline fixture, run `python -m unittest discover -s tests -p test_mixed_calibration.py`.
+
+The shared journal reserves at most one input token per UTF-8 request byte plus 1,024 overhead tokens and the full output ceiling. It writes and syncs the reservation before sending. It applies the higher Carbon tariff to the guard and records the available date-specific rate for the spend estimate. An unknown outcome keeps its full reservation. Reported usage above a token reservation stops subsequent requests. The authorized combined guard is $25 with a $9 calibration subcap. The guard locks the journal while a run is active. The command reports progress through stdout and writes each closed construction audit before opening the holdout. [Astra and Sol rates](https://developers.openai.com/api/docs/pricing) · [Carbon rates](https://aistudio.google.com/docs/pricing#gemini-4-carbon)
+
+Calibration replay refreezes each programmer, checks round identities, verifies admissibility and conditioning controls, refits and scores the trained control, and regrades direct comparisons. It reports scheduled, available and valid attempts separately from exact tasks and behavioral misses. Each exact task requires every observation to pass. A behavioral miss requires a valid frozen B and valid C execution that returns an incorrect result or takes an illegal, nonterminating or suboptimal plan. A numerical inference failure, invalid construction or unavailable request lacks behavioral evidence. Paired reporting uses counts and descriptive means, ranges and sample standard deviations across independent attempts and round means. It keeps missing attempts visible and leaves unsupported rates unset. Include the shared journal to verify request counts, usage, spend and provider statuses against the run.
+
+## Release registration
+
+Generate an immutable registration only from verified observed calibration evidence.
+
+```sh
+python -m rwsp.mixed_calibration register .rwsp-private/calibration/calibration.json .rwsp-private/release-registration.json --ledger .rwsp-private/requests.jsonl
+```
+
+A single observed perfect attempt is a saturation result and blocks registration of this version. Registration also requires admitted controls and two completed, fully valid generous attempts from a named configuration with meaningful exact success and recurrent behavioral misses. The two attempts must have a shared missed task, the same returned model identifier and complete C coverage. If they qualify, their observed lower bounds determine the minimum exact successes, minimum behavioral misses and minimum valid-attempt coverage for that configuration. Both future private rounds must satisfy the frozen criteria. Registration pins the code digest, returned model, eligible profiles, sample sizes, limits, direct coverage, score definitions, overlap and uncertainty rules. Each private round independently draws its own common manifest after construction closes and excludes every previously exposed split. The release transport allows 600 seconds per response and records its zero-retry policy.
+
+An empty cohort, a construction or generation floor, too little valid evidence, a ceiling, or an exhausted draw pool is a calibration blocker. Keep the audited attempts and document the measured blocker. Revise the candidate and recalibrate before registering a new version. Use diagnostic fixtures for harness verification. [Benchmark specification](benchmark-spec.md) · [Frontier headroom decision](adr/0016-validate-frontier-headroom-before-release.md)

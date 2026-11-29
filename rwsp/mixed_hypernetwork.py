@@ -10,8 +10,8 @@ from random import Random
 from secrets import randbits
 from time import perf_counter_ns
 
-from . import graph, planning, relational
-from .benchmark import GRAPH, PLANNING, RELATIONAL, TaskEnvelope, WeightGeneration, generate_weights
+from . import graph, graph_constraints, planning, relational
+from .benchmark import GRAPH, PLANNING, RELATIONAL, WeightGeneration, generate_weights
 from .circuit import ENCODED_SIZE
 from .evaluator import DEFAULT_GENERATION_LIMIT
 from .hypernetwork import FitConfig, fit_ridge_readout
@@ -43,21 +43,24 @@ class FittedMixedHypernetwork:
     training: dict
 
 
-def _analytical_bundle(envelope: TaskEnvelope, weight_count: int) -> WeightGeneration:
+def _analytical_bundle(task: MixedTask) -> WeightGeneration:
+    envelope = task.envelope
     template, _ = _STANDALONE[envelope.family]
-    bundle = generate_weights(template(), envelope, weight_count)
+    if isinstance(task.goal, graph_constraints.GraphConstraintGoal):
+        template = graph_constraints.reference_programmer
+    bundle = generate_weights(template(), envelope, task.weight_count)
     if bundle.weights is None:
         raise ValueError(f"invalid public analytical bundle: {bundle.failure}")
     return bundle
 
 
-def fit_mixed_hypernetwork(*, seed: int = FIT_SEED) -> FittedMixedHypernetwork:
+def fit_mixed_hypernetwork(*, seed: int = FIT_SEED, protocol: str = MIXED_PROTOCOL) -> FittedMixedHypernetwork:
     """Freeze a fitted B. Training can only read the benchmark's public development tasks."""
     if type(seed) is not int or not 0 <= seed < 2**128:
         raise ValueError("fit seed must be a 128-bit unsigned integer")
 
     started = perf_counter_ns()
-    development = development_tasks()
+    development = development_tasks(protocol=protocol)
     encoded = tuple(task.envelope.encoded() for task in development)
     config = FitConfig(seed=seed, input_scale=1 / max(abs(field) for values in encoded for field in values))
     rng = Random(config.seed)
@@ -70,7 +73,7 @@ def fit_mixed_hypernetwork(*, seed: int = FIT_SEED) -> FittedMixedHypernetwork:
     targets = []
     teacher_work = 0
     for task in development:
-        bundle = _analytical_bundle(task.envelope, task.weight_count)
+        bundle = _analytical_bundle(task)
         teacher_work += bundle.generation.work_used
         targets.append(bundle.weights + (0.0,) * (OUTPUT_WIDTH - task.weight_count))
 
@@ -90,7 +93,7 @@ def fit_mixed_hypernetwork(*, seed: int = FIT_SEED) -> FittedMixedHypernetwork:
         "method": config.method,
         "fit_seed": config.seed,
         "development": {
-            "protocol": MIXED_PROTOCOL,
+            "protocol": protocol,
             "split": "development",
             "seed": None,
             "task_ids": [task.task_id for task in development],
@@ -155,11 +158,20 @@ def _scores(task_records: list[dict]) -> dict:
 
 def run_round(
     *, seed: int | None = None, fit_seed: int = FIT_SEED, seed_source: Callable[[int], int] = randbits,
+    protocol: str = MIXED_PROTOCOL,
 ) -> dict:
     """Freeze B before drawing the common holdout and score both methods offline."""
-    fit = fit_mixed_hypernetwork(seed=fit_seed)
+    options = {} if protocol == MIXED_PROTOCOL else {"protocol": protocol}
+    fit = fit_mixed_hypernetwork(seed=fit_seed, **options)
+    manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed, protocol=protocol)
+    return score_fit(fit, manifest)
+
+
+def score_fit(fit: FittedMixedHypernetwork, manifest) -> dict:
+    """Score a development-only freeze and its teacher on the same recorded manifest."""
+    if fit.training["development"]["protocol"] != manifest.protocol:
+        raise ValueError("the fitted hypernetwork and manifest use different mixed protocols")
     frozen = load_programmer(fit.artifact)
-    manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed)
     fitted_tasks = []
     standalone_tasks = []
     for task in manifest.tasks:
@@ -171,7 +183,7 @@ def run_round(
         })
 
         started = perf_counter_ns()
-        standalone = _analytical_bundle(task.envelope, task.weight_count)
+        standalone = _analytical_bundle(task)
         preparation = {**asdict(standalone.generation), "elapsed_ns": perf_counter_ns() - started}
         _, score = _STANDALONE[task.envelope.family]
         direct_result = score(standalone.weights, task.goal, task.instances, inference_limit=task.inference_limit)
@@ -232,6 +244,7 @@ def replay(report: dict) -> dict:
         expected = run_round(
             seed=int(report["manifest"]["seed"], 16),
             fit_seed=report["methods"]["fitted_hypernetwork"]["training"]["fit_seed"],
+            protocol=report["manifest"]["protocol"],
         )
         if _json_bytes(_without_elapsed(report)) != _json_bytes(_without_elapsed(expected)):
             raise ValueError("recorded training, manifest, weights, or scores differ from replay")

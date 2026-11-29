@@ -1,0 +1,115 @@
+import json
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from rwsp import graph, mixed_round, planning, relational
+from rwsp.benchmark import generate_weights
+from rwsp.calibration_requests import SpendLedger
+from rwsp.direct import SOLVER, WEIGHTS
+from rwsp.mixed_calibration import ASTRA, CARBON, GENEROUS, register_release, replay, run_calibration, verify_ledger
+from rwsp.neural import SparseAffine, programmer_document
+
+
+class MixedCalibrationTest(unittest.TestCase):
+    def test_balanced_draw_is_replayable_and_excludes_exposed_goals(self):
+        manifest = mixed_round.draw_mixed_manifest(42, protocol="rwsp-mixed-round-v3")
+        self.assertEqual([task.tier for task in manifest.tasks], [
+            "interacting", "quantifier", "exception", "local", "quota", "quota",
+            "resource", "deadline_precedence", "coupled",
+        ])
+        self.assertEqual(manifest.tasks[4].instances, manifest.tasks[5].instances)
+        self.assertEqual(manifest.tasks[7].instances, manifest.tasks[8].instances)
+        seeds = iter([42, *range(100)])
+        redrawn = mixed_round.draw_disjoint_manifest((manifest,), seed_source=lambda _: next(seeds))
+        first = {task.envelope.encoded() for task in manifest.tasks}
+        self.assertTrue(first.isdisjoint(task.envelope.encoded() for task in redrawn.tasks))
+        round_ = mixed_round.run_round(seed=redrawn.seed, protocol=redrawn.protocol)
+        self.assertEqual(mixed_round.replay(round_)["manifest_sha256"], redrawn.sha256)
+        with self.assertRaisesRegex(ValueError, "eligible"):
+            mixed_round.draw_disjoint_manifest((manifest,), seed_source=lambda _: 42)
+
+    def test_shared_spend_guard_preserves_unknown_reservations_across_runs(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "requests.jsonl"
+            with SpendLedger(journal) as first:
+                first.reserve({"phase": "calibration", "reserved_microusd": 8_000_000})
+            with SpendLedger(journal) as second:
+                self.assertIsNone(second.reserve({"phase": "calibration", "reserved_microusd": 2_000_000}))
+                self.assertIsNone(second.reserve({"phase": "release", "reserved_microusd": 18_000_000}))
+                approved = second.reserve({"phase": "release", "reserved_microusd": 15_000_000})
+                second.close_request(approved, {"event": "returned"}, billed_microusd=1000, guarded_microusd=2000)
+            with SpendLedger(journal) as reopened:
+                self.assertEqual(reopened.summary()["guarded_microusd"], 8_002_000)
+                self.assertEqual(reopened.summary()["unknown_reserved_microusd"], 8_000_000)
+
+    def test_completed_calibration_replays_valid_misses_separately_from_unavailability(self):
+        reference = mixed_round.reference_programmer(protocol=mixed_round.BALANCED_PROTOCOL)
+        readout = reference.layers[-1]
+        planning_bank = 52
+        rows = tuple((row[0], *(part for column, value in zip(row[1::2], row[2::2], strict=True)
+                                if column < planning_bank for part in (column, value))) for row in readout.rows)
+        partial = replace(reference, layers=(*reference.layers[:-1], SparseAffine(rows)))
+        submissions = 0
+        direct_tasks = {}
+
+        def send(provider, request):
+            nonlocal submissions
+            if provider == CARBON.provider:
+                return 429, {}
+            prompt = json.loads(request["input"])
+            if "development_tasks" in prompt:
+                answer = {"action": "submit", "rationale": "Fixture with a fixed planning output.",
+                          "artifact": programmer_document(partial)}
+                if not prompt["history"]:
+                    answer.update(action="test", task_id=next(iter(prompt["development_tasks"])))
+                else:
+                    submissions += 1
+            else:
+                self.assertNotIn("development_tasks", prompt)
+                task = direct_tasks[json.dumps(prompt["task"]["goal"], sort_keys=True)]
+                if "architecture" in prompt:
+                    self.assertNotIn("observation", prompt)
+                    answer = generate_weights(reference, task.envelope, task.weight_count,
+                                              output_width=mixed_round.OUTPUT_WIDTH).weights
+                else:
+                    observation = tuple(prompt["observation"])
+                    if task.family == "graph":
+                        item = next(item for item in task.instances if graph.graph_observation(item) == observation)
+                        answer = graph.solve_graph(task.goal, item)
+                    elif task.family == "relational":
+                        item = next(item for item in task.instances if relational.relational_observation(item) == observation)
+                        answer = relational.relational_expected(task.goal, item)
+                    else:
+                        item = planning.Scenario(observation[5:8], observation[8:11])
+                        answer = planning.certify_planning(task.goal, item)[1][0]
+            return 200, {"model": "offline-fixture", "status": "completed", "output": [
+                {"type": "message", "content": [{"type": "output_text", "text": json.dumps(answer)}]},
+            ], "usage": {"input_tokens": 99, "output_tokens": 72}}
+
+        def draw(_):
+            self.assertEqual(submissions, 2)
+            manifest = mixed_round.draw_mixed_manifest(42, protocol=mixed_round.BALANCED_PROTOCOL)
+            direct_tasks.update((json.dumps(task.document()["goal"], sort_keys=True), task) for task in manifest.tasks)
+            return 42
+
+        with TemporaryDirectory() as work:
+            output, journal = Path(work) / "fixture", Path(work) / "requests.jsonl"
+            report = run_calibration(output, journal, send, models=(ASTRA, CARBON), budgets=(GENEROUS,),
+                                     seed_source=draw, notify=lambda _: None)
+            saved = json.loads((output / "calibration.json").read_bytes())
+            evidence = replay(saved)
+            self.assertEqual(evidence["manifest_sha256"], report["manifest_sha256"])
+            self.assertTrue(evidence["admission"]["admitted"])
+            astra, carbon = evidence["assessment"]["gpt-6.2-astra:generous"], evidence["assessment"]["gemini-4-carbon:generous"]
+            self.assertEqual(astra["finding"], "partial_success_with_recurring_misses")
+            self.assertEqual(carbon["finding"], "provider_or_budget_unavailable")
+            self.assertEqual(len(astra["recurring_behavioral_misses"]), 3)
+            self.assertEqual([len(attempt["exact_tasks"]) for attempt in astra["attempts"]], [6, 6])
+            methods = evidence["summary"]["profiles"][0]["methods"]
+            self.assertEqual(methods[WEIGHTS]["overall"]["exact_tasks"]["numerator"], 3)
+            self.assertEqual(methods[SOLVER]["overall"]["exact_tasks"]["numerator"], 3)
+            self.assertEqual(verify_ledger(saved, journal, output.name)["request_statuses"]["completed"], 31)
+            with self.assertRaisesRegex(ValueError, "blocked"):
+                register_release(saved, journal, output.name)

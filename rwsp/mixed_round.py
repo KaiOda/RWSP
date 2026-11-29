@@ -21,6 +21,8 @@ from .neural import FrozenProgrammer, Matrix, ReLU, SparseAffine, programmer_doc
 
 PROTOCOL = "rwsp-mixed-round-v1"
 CANDIDATE_PROTOCOL = "rwsp-mixed-round-v2"
+BALANCED_PROTOCOL = "rwsp-mixed-round-v3"
+DISJOINT_DRAW_LIMIT = 256
 
 type Goal = relational.RelationalGoal | graph.GraphGoal | planning.PlanningGoal
 type Instance = relational.Scene | graph.Graph | planning.Scenario
@@ -91,7 +93,7 @@ def _json_bytes(value: object) -> bytes:
 def _families(protocol: str) -> dict[int, _Family]:
     if protocol == PROTOCOL:
         return _FAMILIES
-    if protocol == CANDIDATE_PROTOCOL:
+    if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         return {**_FAMILIES, GRAPH: _CANDIDATE_GRAPH}
     raise ValueError("unknown mixed round protocol")
 
@@ -180,7 +182,7 @@ def development_tasks(*, protocol: str = PROTOCOL) -> tuple[MixedTask, ...]:
     """Return the public task and instance split used during construction."""
     _families(protocol)
     relational_tasks = _relational_tasks(relational_demo.round_development_tasks())
-    if protocol == CANDIDATE_PROTOCOL:
+    if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         return relational_tasks + tuple(
             MixedTask(goal, graphs, "local" if goal.ones_quota == graph_round.UNBOUNDED else "quota")
             for goal, graphs in graph_round.graph_development_tasks()
@@ -204,11 +206,12 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
         raise ValueError("mixed round seed must be a 128-bit unsigned integer")
 
     def family_seed(family: int) -> int:
-        digest = sha256(_json_bytes((protocol, seed, family))).digest()
+        generator = CANDIDATE_PROTOCOL if protocol == BALANCED_PROTOCOL else protocol
+        digest = sha256(_json_bytes((generator, seed, family))).digest()
         return int.from_bytes(digest[:16], "big")
 
     relational_tasks = _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL)))
-    if protocol == CANDIDATE_PROTOCOL:
+    if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         graph_tasks = tuple(
             MixedTask(goal, graphs, tier)
             for tier, goal, graphs in graph_round.draw_graph_round(family_seed(GRAPH))
@@ -219,6 +222,9 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
                 planning_round.PLANNING_TIERS, planning_round.draw_planning_round(family_seed(PLANNING)), strict=True,
             )
         )
+        if protocol == BALANCED_PROTOCOL:
+            relational_tasks = relational_tasks[1:]
+            graph_tasks = graph_tasks[:1] + graph_tasks[2:]
         return MixedManifest(seed, relational_tasks + graph_tasks + planning_tasks, protocol)
 
     graph_goal, graphs = graph_demo.draw_graph_holdout(family_seed(GRAPH))
@@ -230,6 +236,76 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
             MixedTask(planning_goal, scenarios, "precedence"),
         ),
     )
+
+
+def draw_disjoint_manifest(
+    exposed: tuple[MixedManifest, ...] = (), *, seed_source: Callable[[int], int] = randbits,
+) -> MixedManifest:
+    """Take the first balanced draw with fresh goals and observations across exposed splits."""
+    seen = _exposed_tasks(exposed)
+    for _ in range(DISJOINT_DRAW_LIMIT):
+        manifest = draw_mixed_manifest(seed_source(128), protocol=BALANCED_PROTOCOL)
+        if _eligible(manifest.tasks, seen):
+            return manifest
+    raise ValueError("could not draw an eligible balanced manifest from the remaining goals and observations")
+
+
+def _exposed_tasks(exposed: tuple[MixedManifest, ...]) -> tuple[MixedTask, ...]:
+    return development_tasks(protocol=BALANCED_PROTOCOL) + tuple(task for suite in exposed for task in suite.tasks)
+
+
+def _eligible(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...]) -> bool:
+    goals = {(task.family, task.envelope.encoded()) for task in seen}
+    task_ids = {task.task_id for task in seen}
+    instances = {(task.family, item.instance_id) for task in seen for item in task.instances}
+    return all(
+        (task.family, task.envelope.encoded()) not in goals and task.task_id not in task_ids
+        and all((task.family, case.instance_id) not in instances for case in task.instances)
+        for task in tasks
+    ) and _distinct_behaviors(tasks, seen)
+
+
+def _accepted_outputs(goal: Goal, case: Instance) -> tuple:
+    if isinstance(goal, relational.RelationalGoal):
+        return relational.relational_expected(goal, case)
+    if isinstance(goal, graph.GraphGoal):
+        return tuple(labels for labels in graph.ASSIGNMENTS if graph.graph_matches(labels, goal, case))
+    return planning.certify_planning(goal, case)[1]
+
+
+def _distinct_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask, ...]) -> bool:
+    for family in _FAMILIES.values():
+        new = tuple(task for task in tasks if task.family == family.name)
+        previous = tuple(task for task in seen if task.family == family.name)
+        witnesses = tuple(dict.fromkeys(case for task in (*new, *previous) for case in task.instances))
+        prior = {tuple(_accepted_outputs(task.goal, case) for case in witnesses) for task in previous}
+        current = {tuple(_accepted_outputs(task.goal, case) for case in witnesses) for task in new}
+        if len(current) != len(new) or not current.isdisjoint(prior):
+            return False
+    return True
+
+
+def validate_disjoint_manifest(manifest: MixedManifest, exposed: tuple[MixedManifest, ...] = ()) -> None:
+    """Check the composition, observation and finite witness exclusions on a saved draw."""
+    if manifest.protocol != BALANCED_PROTOCOL:
+        raise ValueError("disjoint draws require the balanced mixed round protocol")
+    if manifest != draw_mixed_manifest(manifest.seed, protocol=BALANCED_PROTOCOL) or not _eligible(
+        manifest.tasks, _exposed_tasks(exposed),
+    ):
+        raise ValueError("manifest differs from the eligible balanced draw")
+
+
+def check_two_round_pool(exposed: tuple[MixedManifest, ...]) -> bool:
+    """Check goal and observation capacity with diagnostic seeds excluded from release sampling."""
+    seen = _exposed_tasks(exposed)
+    eligible = []
+    for seed in range(160):
+        manifest = draw_mixed_manifest(seed, protocol=BALANCED_PROTOCOL)
+        if _eligible(manifest.tasks, seen):
+            if any(_eligible(manifest.tasks, seen + prior.tasks) for prior in eligible):
+                return True
+            eligible.append(manifest)
+    return False
 
 
 def evaluate_mixed_task(
@@ -290,7 +366,8 @@ def offline_constructor(context: dict) -> ConstructorTurn:
     })
 
 
-def _construct(constructor, config: ConstructionConfig, protocol: str) -> ConstructionResult:
+def close_attempt(constructor, config: ConstructionConfig, protocol: str) -> ConstructionResult:
+    """Run a construction attempt with only the public development material."""
     public_tasks = {task.task_id: task for task in development_tasks(protocol=protocol)}
     development = {}
     for task_id, task in public_tasks.items():
@@ -337,7 +414,8 @@ def _attempt_document(attempt_id: str, attempt: ConstructionResult, manifest: Mi
     }
 
 
-def _report(attempts: Mapping[str, ConstructionResult], manifest: MixedManifest) -> dict:
+def score_attempts(attempts: Mapping[str, ConstructionResult], manifest: MixedManifest) -> dict:
+    """Score a closed cohort on a common manifest, allowing distinct model cohorts to share a draw."""
     if len({attempt.config for attempt in attempts.values()}) != 1:
         raise ValueError("mixed round attempts must share one construction config")
     return json.loads(_json_bytes({
@@ -359,7 +437,7 @@ def run_round(
     """Close every construction attempt before drawing and scoring a shared manifest."""
     _families(protocol)
     if config is None:
-        config = CANDIDATE_CONFIG if protocol == CANDIDATE_PROTOCOL else CONFIG
+        config = CONFIG if protocol == PROTOCOL else CANDIDATE_CONFIG
     if constructors is None:
         constructors = {"reference": offline_constructor}
     if not constructors or any(
@@ -368,10 +446,10 @@ def run_round(
     ):
         raise ValueError("provide constructors with distinct nonempty attempt IDs")
     attempts = {
-        attempt_id: _construct(constructor, config, protocol) for attempt_id, constructor in constructors.items()
+        attempt_id: close_attempt(constructor, config, protocol) for attempt_id, constructor in constructors.items()
     }
     manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed, protocol=protocol)
-    return _report(attempts, manifest)
+    return score_attempts(attempts, manifest)
 
 
 def _recorded_turn(event: dict, terminal_failure: str | None) -> ConstructorTurn:
@@ -436,11 +514,11 @@ def replay(report: dict) -> dict:
                 _recorded_turn(event, audit["failure"] if index == len(events) - 1 else None)
                 for index, event in enumerate(events)
             )
-            attempts[attempt_id] = _construct(lambda _: next(turns), config, protocol)
+            attempts[attempt_id] = close_attempt(lambda _: next(turns), config, protocol)
         if not attempts:
             raise ValueError("mixed round report must contain a construction attempt")
         manifest = draw_mixed_manifest(int(report["manifest"]["seed"], 16), protocol=protocol)
-        expected = _report(attempts, manifest)
+        expected = score_attempts(attempts, manifest)
         if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
             raise ValueError("recorded construction, manifest, or scores differ from replay")
     except (AttributeError, KeyError, TypeError, RecursionError) as error:
