@@ -4,10 +4,11 @@ from dataclasses import dataclass
 from math import isfinite
 
 from .circuit import MAX_GATES, MAX_INPUTS, MAX_WIRES
-from .neural import Matrix, Vector, affine, dot, relu
+from .neural import Matrix, Vector, affine, dot, is_finite_number, relu
 
 GATE_WEIGHT_COUNT = 2 * MAX_WIRES + 6 + 2
 SPECIALIST_WEIGHT_COUNT = MAX_GATES * GATE_WEIGHT_COUNT + MAX_WIRES
+SPECIALIST_INFERENCE_WORK = SPECIALIST_WEIGHT_COUNT + 2 * MAX_GATES + 1
 
 
 @dataclass(frozen=True)
@@ -24,8 +25,13 @@ class SpecialistWeights:
 
 
 def pack(values: Vector) -> SpecialistWeights:
-    if len(values) != SPECIALIST_WEIGHT_COUNT or not all(map(isfinite, values)):
+    if (
+        (type(values) is not tuple and type(values) is not list)
+        or len(values) != SPECIALIST_WEIGHT_COUNT
+        or not all(map(is_finite_number, values))
+    ):
         raise ValueError(f"specialist requires {SPECIALIST_WEIGHT_COUNT} finite weights")
+    values = tuple(map(float, values))
     gates = []
     for gate_index in range(MAX_GATES):
         start = gate_index * GATE_WEIGHT_COUNT

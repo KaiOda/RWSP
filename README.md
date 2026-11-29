@@ -39,4 +39,20 @@ The evaluator packs B's 268 outputs into the fixed specialist (C) parameter layo
 
 C starts with the fresh input bits, pads the input area to four with zeros, and initializes the eight gate signals to zero. It runs all eight slots in order using only its generated parameters and the input assignment.
 
+### Frozen submissions and evaluation budgets
+
+Submit B as UTF-8 JSON with `"format": "rwsp-neural-v1"` and a `layers` array in execution order. The first layer receives the 25 encoded fields. The last layer must emit the 268 finite specialist weights.
+
+| Layer | JSON fields | Output |
+| --- | --- | --- |
+| Dense affine | `"op": "affine"`, `"rows": [[w0, w1, ..., bias], ...]` | One output per row. The row includes a weight for each input, then a bias. |
+| Sparse affine | `"op": "sparse_affine"`, `"rows": [[bias, column, weight, ...], ...]` | One output per row. Include the bias, then zero or more (column, weight) pairs in increasing column order. Omitted columns have weight zero. |
+| ReLU | `"op": "relu"` | The input vector with negative entries set to zero. |
+
+The loader caps artifacts at 2 MiB, 32 layers, 4,096 outputs per layer, and 1,000,000 scalar work units per graph. The evaluator accepts immutable artifact bytes, a frozen programmer from `rwsp.neural.load_programmer`, or `None` for a missing submission. The graph runs in a fresh forward pass for every circuit. Its operation set has no file, network, external model, or callback interface.
+
+The default budgets are 250,000 work units per B generation and 285 per C inference. One unit covers a weight term (including a bias), a ReLU activation, or the C readout threshold. The evaluator checks each stage's work against its own budget before running that stage. Results report the work performed, work limit, and elapsed nanoseconds for the generation and each attempted inference. Timing measures the forward passes.
+
+Missing or invalid artifacts, invalid emitted weights, and rejected generations yield failed tasks with every assignment in the denominator. Inference failures yield a missing observed bit for the affected assignment and also count as incorrect. The `failure` field identifies the stage failure when present, and `generation_success` indicates whether valid specialist weights were available for scoring.
+
 [Pilot specification](docs/rwsp-pilot-spec.md) · [Design decisions](docs/pilot-design.md) · [Glossary](GLOSSARY.md)
