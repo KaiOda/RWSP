@@ -62,7 +62,33 @@ class FrozenProgrammer:
     layers: tuple[Affine | SparseAffine | ReLU, ...]
 
 
-def _unique_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
+def programmer_document(programmer: FrozenProgrammer) -> dict:
+    """Represent a native graph with the same layer names and rows as the artifact."""
+    layers = []
+    for layer in programmer.layers:
+        match layer:
+            case Affine(rows):
+                layers.append({"op": "affine", "rows": rows})
+            case SparseAffine(rows):
+                layers.append({"op": "sparse_affine", "rows": rows})
+            case ReLU():
+                layers.append({"op": "relu"})
+            case _:
+                raise InvalidProgrammer("unsupported neural layer")
+    return {"format": ARTIFACT_FORMAT, "layers": layers}
+
+
+def dump_programmer(programmer: FrozenProgrammer) -> bytes:
+    """Serialize a native graph to a loadable frozen artifact."""
+    validate_programmer(programmer)
+    data = json.dumps(programmer_document(programmer), separators=(",", ":"), allow_nan=False).encode("ascii")
+    if len(data) > MAX_ARTIFACT_BYTES:
+        raise InvalidProgrammer("artifact exceeds the byte limit")
+    return data
+
+
+def unique_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Decode JSON objects without silently overwriting duplicate names."""
     fields = {}
     for key, value in pairs:
         if key in fields:
@@ -82,7 +108,7 @@ def _parse_programmer(data: bytes) -> tuple[FrozenProgrammer, int]:
         raise InvalidProgrammer("artifact exceeds the byte limit")
     try:
         document = json.loads(
-            data.decode("utf-8"), object_pairs_hook=_unique_fields, parse_int=_parse_integer,
+            data.decode("utf-8"), object_pairs_hook=unique_fields, parse_int=_parse_integer,
         )
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
         raise InvalidProgrammer("expected a UTF-8 JSON artifact") from error

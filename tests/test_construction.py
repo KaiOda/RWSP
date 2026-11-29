@@ -11,6 +11,52 @@ from rwsp.fixtures import PUBLIC_CIRCUIT
 
 
 class ConstructionTest(unittest.TestCase):
+    def test_adapter_failure_is_logged_once_with_its_usage(self):
+        turns = iter((
+            ConstructorTurn(None, Usage(2, 3, 0.25)),
+            ConstructorTurn(None, Usage(5, 7, 0.50), failure="provider_http_402"),
+        ))
+        result = run_construction(
+            lambda _: next(turns), {"public-and": PUBLIC_CIRCUIT},
+            config=ConstructionConfig("test", "failure", 3),
+        )
+        self.assertEqual(result.failure, "provider_http_402")
+        self.assertEqual(result.usage, Usage(7, 10, 0.75))
+        self.assertEqual([(x.failure, x.usage) for x in result.events], [
+            ("invalid_action", Usage(2, 3, 0.25)), ("provider_http_402", Usage(5, 7, 0.50)),
+        ])
+
+    def test_compacts_repeated_weights_before_freezing_and_records_the_source(self):
+        program = {"format": "rwsp-neural-v1", "layers": [{
+            "op": "sparse_affine", "rows": [
+                {"repeat": 256, "rows": [[0]]},
+                {"repeat": 2, "rows": [{"repeat": 6, "rows": [[0, ["+", ["*", 6, "i0"], "i1"], 1]]}]},
+            ],
+        }]}
+        result = run_construction(
+            lambda context: ConstructorTurn({
+                "action": "submit", "rationale": "Compute readout edges by index.", "program": program,
+            }),
+            {"public-and": PUBLIC_CIRCUIT}, config=ConstructionConfig("test", "row-template", 1),
+        )
+        event, = result.audit_document()["events"]
+        self.assertIsNone(result.failure)
+        self.assertEqual(event["source"], program)
+        self.assertEqual(event["candidate"]["layers"][0]["rows"][-12:], [[0, i, 1] for i in range(12)])
+        self.assertEqual(result.receipt.sha256, hashlib.sha256(result.artifact).hexdigest())
+
+    def test_rejects_out_of_scope_indexes_and_oversized_expansions(self):
+        for rows in ([["i0"]], [{"repeat": 4097, "rows": [[0]]}], [[["call", 1, 2]]]):
+            with self.subTest(rows=rows):
+                program = {"format": "rwsp-neural-v1", "layers": [{"op": "sparse_affine", "rows": rows}]}
+                result = run_construction(
+                    lambda context: ConstructorTurn({"action": "submit", "rationale": "Test bounds.", "program": program}),
+                    {"public-and": PUBLIC_CIRCUIT}, config=ConstructionConfig("test", "row-template", 1),
+                )
+                self.assertEqual(result.failure, "invalid_program")
+                self.assertEqual(result.audit_document()["events"][0]["source"], program)
+                self.assertIsNone(result.artifact)
+
     def test_offline_constructor_revises_from_public_feedback_and_freezes(self):
         result = run_construction(
             offline_constructor, {"public-and": PUBLIC_CIRCUIT},

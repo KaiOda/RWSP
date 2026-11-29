@@ -11,11 +11,13 @@ from time import perf_counter_ns
 
 from .calibration import compile_weights
 from .circuit import oracle
-from .construction import ConstructionConfig, ConstructorTurn, Usage, offline_constructor, run_construction
+from .construction import (
+    ConstructionConfig, ConstructorTurn, Usage, is_unavailable, offline_constructor, run_construction,
+)
 from .evaluator import AssignmentResult, TaskResult, score_specialist
 from .manifest import Manifest, ManifestTask, draw_evaluation_manifest, load_manifest, save_manifest
 from .neural import is_finite_number
-from .rounds import _measurements, _rate, _scores, _totals, replay_round, run_round
+from .rounds import _attempt_counts, _measurements, _rate, _scores, _totals, replay_round, run_round
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,17 +106,20 @@ def _compare_task(task: ManifestTask, direct_weights: Adapter, direct_solver: Ad
 
 def _summarize_direct(rows: Sequence[dict], *, emits_weights: bool) -> dict:
     results = [row["result"] for row in rows]
-    scores = _scores(results)
+    observed = [row for row in results if not is_unavailable(row["failure"])]
+    scores = _scores(observed)
     stages = {"A": {
         field: _totals((row["A"][field] for row in rows), len(rows))
         for field in ("elapsed_ns", "input_tokens", "output_tokens", "api_spend_usd")
     }}
     if emits_weights:
-        stages["C"] = _measurements((), results)["C"]
-    else:
+        stages["C"] = _measurements((), observed)["C"]
+    elif scores is not None:
         del scores["generation_success"]
     return {
         "scores": scores, "stages": stages,
+        "task_count": len(rows), "available_task_count": len(observed),
+        "unavailable_task_count": len(rows) - len(observed),
         "task_failures": dict(Counter(
             row["failure"] or "behavior_mismatch" for row in results if not row["exact_success"]
         )),
@@ -173,12 +178,16 @@ def _cost_prefixes(rows: Sequence[dict], rate: float | None, *, setup: dict | No
         }
 
 
-def _amortized_costs(report: dict, tasks: Sequence[dict], target: float, local_rate: float | None) -> dict:
+def _amortized_costs(
+    attempts: Sequence[dict], rwsp_tasks: Sequence[dict], tasks: Sequence[dict],
+    target: float, local_rate: float | None,
+) -> dict:
+    tasks = [row for row in tasks if not is_unavailable(row["direct_a_to_c"]["result"]["failure"])]
     weights = [row["direct_a_to_c"] for row in tasks]
     direct_costs = list(_cost_prefixes(weights, local_rate))
-    by_task_attempt = {(row["task_id"], row["attempt_id"]): row for row in report["tasks"]}
+    by_task_attempt = {(row["task_id"], row["attempt_id"]): row for row in rwsp_tasks}
     curves = {}
-    for attempt in report["attempts"]:
+    for attempt in attempts if tasks else ():
         attempt_id = attempt["attempt_id"]
         rwsp = [by_task_attempt[row["task_id"], attempt_id] for row in tasks]
         points = []
@@ -198,7 +207,11 @@ def _amortized_costs(report: dict, tasks: Sequence[dict], target: float, local_r
                 comparison[metric] = {**stages, "status": status}
             points.append(comparison)
         curves[attempt_id] = points
-    return {"target_exact_accuracy": target, "local_cost_per_second_usd": local_rate, "by_attempt": curves}
+    return {
+        "status": "available" if curves else "unavailable",
+        "target_exact_accuracy": target, "local_cost_per_second_usd": local_rate,
+        "task_ids": [row["task_id"] for row in tasks], "by_attempt": curves,
+    }
 
 
 def run_comparison(
@@ -207,6 +220,7 @@ def run_comparison(
     direct_weights: Adapter,
     direct_solver: Adapter,
     *,
+    constructor: tuple[str, str] | None = None,
     task_ids: Sequence[str] | None = None,
     target_accuracy: float = 1.0,
     local_cost_per_second_usd: float | None = None,
@@ -219,6 +233,14 @@ def run_comparison(
     ):
         raise ValueError("local_cost_per_second_usd must be finite and nonnegative")
     report = replay_round(manifest, round_report)
+    models = {(row["provider"], row["model"]) for row in report["attempts"]}
+    if constructor is None and len(models) == 1:
+        constructor, = models
+    if constructor not in models:
+        raise ValueError("select the direct adapters' constructor by (provider, model)")
+    scheduled = [row for row in report["attempts"] if (row["provider"], row["model"]) == constructor]
+    observed = [row for row in scheduled if not is_unavailable(row["failure"])]
+    available_ids = {row["attempt_id"] for row in observed}
     pinned = report["manifest"]["task_ids"]
     requested = set(pinned if task_ids is None else task_ids)
     if not requested or not requested.issubset(pinned) or (
@@ -228,25 +250,35 @@ def run_comparison(
     selected = [task for task in manifest.tasks if task.task_id in requested]
     limit = report["budget_profile"]["C"]["inference_work_limit"]
     tasks = [_compare_task(task, direct_weights, direct_solver, limit) for task in selected]
-    rwsp_results = [row["result"] for row in report["tasks"] if row["task_id"] in requested]
+    rwsp_tasks = [row for row in report["tasks"]
+                  if row["attempt_id"] in available_ids and row["task_id"] in requested]
+    rwsp_results = [row["result"] for row in rwsp_tasks]
     weights = [row["direct_a_to_c"] for row in tasks]
     solver = [row["direct_a_solver"] for row in tasks]
     reference = [item["inference"] for row in tasks for item in row["generic_circuit"]["assignments"]]
     comparison = {
         "version": 1,
         "manifest": report["manifest"],
+        "constructor": {"provider": constructor[0], "model": constructor[1]},
         "task_ids": [row["task_id"] for row in tasks],
         "C_inference_work_limit": limit,
         "tasks": tasks,
-        "amortized": _amortized_costs(report, tasks, target_accuracy, local_cost_per_second_usd),
+        "amortized": _amortized_costs(observed, rwsp_tasks, tasks, target_accuracy, local_cost_per_second_usd),
         "summary": {
-            "rwsp": {"scores": _scores(rwsp_results), "stages": _measurements(report["attempts"], rwsp_results)},
+            "rwsp": {
+                **_attempt_counts(scheduled, len(observed)),
+                "scores": _scores(rwsp_results), "stages": _measurements(scheduled, rwsp_results),
+            },
             "direct_a_to_c": _summarize_direct(weights, emits_weights=True),
             "direct_a_solver": _summarize_direct(solver, emits_weights=False),
-            "generic_circuit": {"stages": {"inference": {
-                field: _totals((row[field] for row in reference), len(reference))
-                for field in ("elapsed_ns", "gate_evaluations")
-            }}},
+            "generic_circuit": {
+                "scores": {"exact_task_success": _rate(len(tasks), len(tasks)),
+                           "per_input_accuracy": _rate(len(reference), len(reference))},
+                "stages": {"inference": {
+                    field: _totals((row[field] for row in reference), len(reference))
+                    for field in ("elapsed_ns", "gate_evaluations")
+                }},
+            },
         },
     }
     return json.loads(json.dumps(comparison, allow_nan=False))

@@ -4,12 +4,20 @@ import unittest
 from rwsp.circuit import ENCODED_SIZE, Circuit
 from rwsp.evaluator import DEFAULT_INFERENCE_LIMIT, evaluate, score_specialist
 from rwsp.fixtures import PUBLIC_CIRCUIT, human_engineered_programmer
-from rwsp.neural import MAX_ARTIFACT_BYTES, Affine, FrozenProgrammer, load_programmer
+from rwsp.neural import (
+    MAX_ARTIFACT_BYTES, Affine, FrozenProgrammer, ReLU, SparseAffine, dump_programmer, load_programmer,
+)
 from rwsp.specialist import SPECIALIST_WEIGHT_COUNT
 
 
 def artifact(*layers):
     return json.dumps({"format": "rwsp-neural-v1", "layers": layers}).encode()
+
+
+class ProgrammerSerializationTest(unittest.TestCase):
+    def test_sparse_affine_survives_freezing(self):
+        programmer = FrozenProgrammer((SparseAffine(((0, 1, 2), (1, 0, 4))), ReLU()))
+        self.assertEqual(load_programmer(dump_programmer(programmer)), programmer)
 
 
 class FrozenEvaluationTest(unittest.TestCase):

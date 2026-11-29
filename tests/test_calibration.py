@@ -1,8 +1,9 @@
 import unittest
+from dataclasses import replace
 
-from rwsp.calibration import calibration_manifest, evaluate_controls
+from rwsp.calibration import LOOKUP_SAMPLE_SEED, calibration_manifest, controls_pass, evaluate_controls
 from rwsp.evaluator import DEFAULT_GENERATION_LIMIT, DEFAULT_INFERENCE_LIMIT
-from rwsp.manifest import generate_development_manifest
+from rwsp.manifest import generate_development_manifest, sample_circuits
 
 
 class CalibrationTest(unittest.TestCase):
@@ -46,10 +47,11 @@ class CalibrationTest(unittest.TestCase):
                 lookup = results["precomputed_lookup"]
                 self.assertGreater(lookup.setup.artifact_bytes, 0)
                 self.assertLessEqual(lookup.setup.artifact_bytes, lookup.setup.artifact_byte_limit)
+                self.assertGreater(lookup.coverage["entries"], len(development.tasks))
+                self.assertEqual(lookup.coverage["hits"] + lookup.coverage["misses"], len(manifest.tasks))
                 for task in lookup.tasks:
                     result = task.result
-                    self.assertEqual(result.exact_success, manifest == development)
-                    self.assertEqual(result.failure, None if manifest == development else "lookup_miss")
+                    self.assertTrue(result.exact_success or (manifest != development and result.failure == "lookup_miss"))
                     self.assertEqual(result.total_assignments, 16)
                     self.assertGreater(result.generation.work_used, 0)
 
@@ -63,3 +65,17 @@ class CalibrationTest(unittest.TestCase):
                     self.assertFalse(rare.exact_success)
                     self.assertEqual((rare.correct_assignments, rare.total_assignments), (15, 16))
                     self.assertEqual(rare.first_mismatch, (1, 1, 1, 1))
+
+    def test_a_precomputed_specification_can_be_a_held_out_hit(self):
+        development = generate_development_manifest()
+        calibration = calibration_manifest(development)
+        excluded = {task.truth_table for suite in (development, calibration) for task in suite.tasks}
+        candidate = next(task for task in sample_circuits(LOOKUP_SAMPLE_SEED, 100) if task.truth_table not in excluded)
+        tasks = list(calibration.tasks)
+        index = next(i for i, task in enumerate(tasks) if task.difficulty == candidate.difficulty)
+        tasks[index] = candidate
+        report = evaluate_controls(development, replace(calibration, tasks=tuple(tasks)))
+        lookup = report.controls["precomputed_lookup"]
+        self.assertTrue(lookup.tasks[index].result.exact_success)
+        self.assertGreaterEqual(lookup.coverage["hits"], 1)
+        self.assertTrue(controls_pass(report))

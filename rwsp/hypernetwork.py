@@ -11,7 +11,9 @@ from time import perf_counter_ns
 from .calibration import calibration_manifest, compile_weights
 from .circuit import ENCODED_SIZE, MAX_WIRES, encode
 from .manifest import Manifest, TaskReplay, load_manifest, replay_manifest, validate_manifest
-from .neural import ARTIFACT_FORMAT, MAX_ARTIFACT_BYTES, Matrix, affine, dot, relu, run, validate_programmer
+from .neural import (
+    MAX_ARTIFACT_BYTES, Affine, FrozenProgrammer, Matrix, ReLU, affine, dot, dump_programmer, relu, run,
+)
 
 
 @dataclass(frozen=True)
@@ -99,10 +101,8 @@ def train_hypernetwork(development: Manifest) -> TrainedHypernetwork:
     targets = tuple(compile_weights(task.circuit) for task in development.tasks)
     features = tuple((*relu(affine(hidden, values)), 1.0) for values in encoded)
     readout = _fit_readout(features, targets, config.ridge)
-    artifact = json.dumps({"format": ARTIFACT_FORMAT, "layers": [
-        {"op": "affine", "rows": hidden}, {"op": "relu"}, {"op": "affine", "rows": readout},
-    ]}, separators=(",", ":"), allow_nan=False).encode("ascii")
-    programmer, _ = validate_programmer(artifact)
+    programmer = FrozenProgrammer((Affine(hidden), ReLU(), Affine(readout)))
+    artifact = dump_programmer(programmer)
 
     target_count = len(targets) * len(targets[0])
     zero_mse = sum(weight**2 for target in targets for weight in target) / target_count

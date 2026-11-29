@@ -1,4 +1,4 @@
-# Strict frontier pilot v1 protocol
+# Strict frontier pilot v2 protocol
 
 The pilot tests whether Gemini 4 Carbon or Gemini 4 Argon can construct a reusable neural programmer for circuit tasks. The primary endpoint is exact success on an entire truth table. The construction attempt is the independent observation. Two attempts per model on one private draw support descriptive results.
 
@@ -12,16 +12,19 @@ Use the public AND, OR, XOR, and NOT grammar, 25-field encoding, fixed 268-weigh
 | B | Apply the same graph loader limits of 2 MiB, 32 layers, width 4,096, and 1,000,000 structural work units. Allow 250,000 work units per generation. Record frozen graph bytes and digest, per-task work, and elapsed generation time. |
 | C | Allow 285 work units per input using the fixed specialist. Record per-input work and elapsed inference time. Each circuit passes only if all 16 predictions match the oracle. |
 
-The constructor receives the public instructions and development suite through the strict construction adapter. Only a declarative test or submit action reaches the local evaluator. The adapter issues fresh, stateless REST calls with no tools. A second action receives its own previous reply and the development feedback. Responses must contain one JSON value, optionally enclosed in a single Markdown JSON block. Record rejected actions, missing submissions and provider unavailability with the scheduled attempts. Report available attempt scores separately from all scheduled outcomes. After a provider-wide HTTP 401 or 402, record later slots as unavailable for that credential without sending more requests. The raw returned text is audit evidence and is never executed. [Construction interface](strict-construction.md)
+The constructor receives the public instructions and development suite through the strict construction adapter. Each declarative test or submit action takes either a literal neural graph or a bounded numerical row program. The local compiler calculates literal weights from the program before a development test or freeze. The audit retains the program source, artifact, and receipt. Each stateless REST call returns one JSON value, optionally enclosed in a single Markdown JSON block, with unique names in every object. A second action receives its own previous reply and the development feedback. Record all scheduled outcomes and restrict scores to observed attempts. After a provider-wide HTTP 401 or 402, record later slots as unavailable for that credential without sending more requests. [Construction interface](strict-construction.md)
 
-Draw a fresh 128-bit seed only after all four attempts have closed. Use the public generator to reject overlap with development truth tables, discard any draw that overlaps the public calibration truth tables, and use the first eligible draw. Reuse the full manifest for all strict attempts, local controls and the trained hypernetwork. After construction closes, both Gemini models receive the same paired direct baseline subset of one circuit per tier, the first eligible task in manifest order. Make one direct weight-writing call and one all-assignment solving call per model and selected task. These calls have output limits of 1,800 and 900 tokens respectively, including thinking. Include the generic evaluator on the same selected circuits. Check amortization at an exact-task target of 100 percent. Local machine cost per second is unpriced, so runtime and known API charges remain visible while unavailable totals stay null. [Reporting and direct comparisons](paired-rounds.md)
+Before construction, fill the lookup artifact from the public development suite and a seeded public circuit sample under its 2 MiB limit. Freeze that table before the private draw and record its setup spend and coverage. Draw a fresh 128-bit seed only after all four attempts have closed. Reject draws that overlap the development or public calibration truth tables and use the first eligible draw. The independent lookup sample can hit eligible circuits. Reuse the full manifest for all strict attempts, local controls and the trained hypernetwork. [Public calibration](calibration.md)
+
+After construction closes, both Gemini models receive the same paired direct baseline subset of one circuit per tier, the first eligible task in manifest order. Make one direct weight-writing call and one all-assignment solving call per model and selected task. These calls have output limits of 1,800 and 900 tokens respectively, including thinking. Include the generic evaluator on the same selected circuits. Compare each model's direct calls with its own observed construction attempts. Check amortization at an exact-task target of 100 percent using only tasks with observed direct weight-writing results. Local machine cost per second is unpriced, so runtime and known API charges remain visible while unavailable totals stay null. [Reporting and direct comparisons](paired-rounds.md)
 
 ## Running the pilot
 
-From the repository root, use Python 3.12 or later with a funded Gemini project configured in the `GEMINI_API_KEY` environment variable. Pass a new local directory to the runner.
+From the repository root, use Python 3.12 or later with a funded Gemini project configured in the `GEMINI_API_KEY` environment variable. Pass a new directory under the Git-ignored `.rwsp-private/` folder or an operator-owned directory outside the checkout.
 
 ```sh
-python -m rwsp.pilot frontier-round
+mkdir .rwsp-private
+python -m rwsp.pilot .rwsp-private/frontier-round
 ```
 
 ## Spend and evidence

@@ -12,7 +12,7 @@ from statistics import mean, stdev
 
 from .construction import (
     PROTOCOL, ArtifactReceipt, ConstructionConfig, ConstructionResult, ConstructorTurn,
-    offline_constructor, run_construction,
+    construction_context, is_unavailable, offline_constructor, run_construction,
 )
 from .evaluator import evaluate
 from .manifest import (
@@ -68,14 +68,17 @@ def run_round(
     manifest: Manifest,
     attempts: Mapping[str, ConstructionResult],
     *,
-    development: Manifest | None = None,
+    development: Manifest,
 ) -> dict:
     """Score completed independent attempts with stable caller-supplied IDs and shared limits."""
     identity = _manifest_identity(manifest)
-    if development is not None:
-        validate_split(development, manifest)
+    validate_split(development, manifest)
     if not attempts or any(type(key) is not str or not key.strip() for key in attempts):
         raise ValueError("provide at least one construction attempt with a nonempty ID")
+    public_tasks = {task.task_id: task.circuit for task in development.tasks}
+    for attempt_id, attempt in attempts.items():
+        if attempt.public_context != construction_context(public_tasks, attempt.config):
+            raise ValueError(f"construction attempt {attempt_id!r} used a different development context")
 
     budgets = {
         (attempt.config.max_actions, attempt.config.generation_limit, attempt.config.inference_limit)
@@ -119,7 +122,9 @@ def _rate(numerator: int, denominator: int) -> dict:
     return {"numerator": numerator, "denominator": denominator, "rate": numerator / denominator}
 
 
-def _scores(rows: Sequence[dict]) -> dict:
+def _scores(rows: Sequence[dict]) -> dict | None:
+    if not rows:
+        return None
     return {
         "exact_task_success": _rate(sum(row["exact_success"] for row in rows), len(rows)),
         "generation_success": _rate(sum(row["generation_success"] for row in rows), len(rows)),
@@ -173,6 +178,15 @@ def _measurements(attempts: Sequence[dict], results: Sequence[dict]) -> dict:
     }
 
 
+def _attempt_counts(attempts: Sequence[dict], available_count: int) -> dict:
+    return {
+        "attempt_count": len(attempts),
+        "available_attempt_count": available_count,
+        "unavailable_attempt_count": len(attempts) - available_count,
+        "construction_failures": dict(Counter(row["failure"] for row in attempts if row["failure"] is not None)),
+    }
+
+
 def aggregate_round(manifest: Manifest, attempts: Sequence[dict], tasks: Sequence[dict]) -> dict:
     """Summarize recorded attempt and task rows without executing any benchmarks."""
     task_ids = _manifest_identity(manifest)["task_ids"]
@@ -187,6 +201,7 @@ def aggregate_round(manifest: Manifest, attempts: Sequence[dict], tasks: Sequenc
     if expected != actual or len(actual) != len(tasks):
         raise ValueError("report must contain exactly one result per attempt and manifest task")
     pinned = dict(zip(task_ids, manifest.tasks, strict=True))
+    available_ids = {row["attempt_id"] for row in attempts if not is_unavailable(row["failure"])}
 
     by_attempt = defaultdict(list)
     by_difficulty = defaultdict(list)
@@ -195,29 +210,32 @@ def aggregate_round(manifest: Manifest, attempts: Sequence[dict], tasks: Sequenc
         result = row["result"]
         if row["difficulty"] != task.difficulty or result["total_assignments"] != 1 << task.circuit.input_count:
             raise ValueError("task result metadata does not match the pinned manifest")
-        by_attempt[row["attempt_id"]].append(result)
-        by_difficulty[task.difficulty].append(result)
+        if row["attempt_id"] in available_ids:
+            by_attempt[row["attempt_id"]].append(result)
+            by_difficulty[task.difficulty].append(result)
 
-    attempt_scores = {attempt_id: _scores(by_attempt[attempt_id]) for attempt_id in attempt_ids}
+    attempt_scores = {attempt_id: _scores(by_attempt[attempt_id]) for attempt_id in attempt_ids
+                      if attempt_id in available_ids}
     models = defaultdict(list)
     for row in attempts:
         models[row["provider"], row["model"]].append(row["attempt_id"])
     by_model = []
     for (provider, model), ids in sorted(models.items()):
-        rows = [result for attempt_id in ids for result in by_attempt[attempt_id]]
+        observed = [attempt_id for attempt_id in ids if attempt_id in available_ids]
+        rows = [result for attempt_id in observed for result in by_attempt[attempt_id]]
         scores = _scores(rows)
         by_model.append({
-            "provider": provider, "model": model, "attempt_ids": ids, "scores": scores,
-            "attempt_uncertainty": {
-                metric: _uncertainty([attempt_scores[attempt_id][metric]["rate"] for attempt_id in ids])
+            "provider": provider, "model": model, "attempt_ids": ids,
+            "available_attempt_ids": observed, "scores": scores,
+            "attempt_uncertainty": None if scores is None else {
+                metric: _uncertainty([attempt_scores[attempt_id][metric]["rate"] for attempt_id in observed])
                 for metric in scores
             },
         })
 
-    results = [row["result"] for row in tasks]
+    results = [row["result"] for row in tasks if row["attempt_id"] in available_ids]
     return {
-        "attempt_count": len(attempts),
-        "construction_failures": dict(Counter(row["failure"] for row in attempts if row["failure"] is not None)),
+        **_attempt_counts(attempts, len(available_ids)),
         "task_failures": dict(Counter(
             row["failure"] or "behavior_mismatch" for row in results if not row["exact_success"]
         )),

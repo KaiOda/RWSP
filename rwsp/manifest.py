@@ -6,8 +6,9 @@ import json
 import random
 import secrets
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
-from itertools import product
+from itertools import cycle, islice, product
 from pathlib import Path
 
 from .circuit import GATE_NAMES, MAX_GATES, MAX_INPUTS, Circuit, Gate, oracle
@@ -140,6 +141,14 @@ def _draw(seed: int, counts: dict, excluded: tuple[ManifestTask, ...]) -> tuple[
             else:
                 raise ValueError(f"could not draw a distinct task at size {size}, depth {depth}")
     return tuple(tasks)
+
+
+def sample_circuits(seed: int, count: int) -> Iterator[ManifestTask]:
+    """Sample from the public circuit generator, cycling through the difficulty tiers."""
+    _validate_seed(seed)
+    rng = random.Random(seed)
+    for size, depth in islice(cycle(DIFFICULTIES), count):
+        yield _candidate(rng, size, depth)
 
 
 def generate_development_manifest() -> Manifest:

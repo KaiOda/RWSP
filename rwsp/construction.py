@@ -17,8 +17,9 @@ from .fixtures import PUBLIC_CIRCUIT, human_engineered_programmer
 from .manifest import draw_evaluation_manifest, load_manifest
 from .neural import (
     ARTIFACT_FORMAT, MAX_ARTIFACT_BYTES, MAX_GRAPH_WORK, MAX_LAYER_WIDTH, MAX_LAYERS,
-    Affine, InvalidProgrammer, is_finite_number, load_programmer,
+    InvalidProgrammer, is_finite_number, load_programmer, programmer_document,
 )
+from .row_program import MAX_COMPILE_STEPS, MAX_EXPRESSION_DEPTH, compile_rows
 from .specialist import SPECIALIST_WEIGHT_COUNT
 
 PROTOCOL = "rwsp-strict-construction-v1"
@@ -30,11 +31,11 @@ performance is prohibited, including choosing weight values with a score sweep.
 Describe how you derived the weights and any design changes in your rationale.
 
 Return one JSON object per action. Use "action": "test", "task_id": an ID in
-development_tasks, "rationale": your design explanation, and "artifact": B to
-test on one public task. Use "action": "submit", "rationale": your final design
-explanation, and "artifact": B to freeze and end construction. The rationale
-has a {MAX_RATIONALE_LENGTH}-character limit. The only local tool is test. The
-actions take artifact data. Code and other commands have no execution interface.
+development_tasks, and "rationale": your design explanation to test on one public
+task. Use "action": "submit" and "rationale": your final design explanation to
+freeze and end construction. Supply either "artifact" with literal B weights or
+"program" with a numerical row program. The rationale has a
+{MAX_RATIONALE_LENGTH}-character limit.
 
 Circuits have 1–{MAX_INPUTS} Boolean inputs and up to {MAX_GATES} ordered gates.
 Inputs are numbered from zero. Each gate creates the next wire and takes one
@@ -62,6 +63,19 @@ artifact bytes, {MAX_LAYERS} layers, {MAX_LAYER_WIDTH} outputs per layer, and
 {MAX_GRAPH_WORK} scalar work units. One unit covers a weight term including
 bias, ReLU activation, or the specialist's readout threshold. The configured
 construction action, generation, and inference limits are in config.
+
+A numerical row program has the same format and layer fields as an artifact.
+In any affine rows list, replace consecutive rows with
+{{"repeat": N, "rows": [row or group, ...]}}. The compiler emits the group's rows
+for each iteration, in order, starting with index 0. Groups can nest four deep
+and bind "i0", "i1", "i2", and "i3" in outer-to-inner order. N is a literal
+integer from 1 to {MAX_LAYER_WIDTH}. Each row term is a finite number, a bound
+index string, or ["+", left, right], ["-", left, right], or ["*", left, right].
+For example, {{"repeat":3,"rows":[[0,["+",5,"i0"],1]]}} expands to the sparse
+rows [[0,5,1],[0,6,1],[0,7,1]]. Computing rows has no task input and runs before
+testing or freezing. Source and compiled artifact are audited. Limits are
+{MAX_ARTIFACT_BYTES} source bytes, {MAX_EXPRESSION_DEPTH} expression depth, and
+{MAX_COMPILE_STEPS} compilation steps (one per row, group visit, or term).
 """
 
 
@@ -103,6 +117,15 @@ class Usage:
 class ConstructorTurn:
     action: object
     usage: Usage = Usage()
+    failure: str | None = None
+
+
+def is_unavailable(failure: str | None) -> bool:
+    """Identify harness or provider failures that leave a scheduled outcome unobserved."""
+    return failure is not None and (
+        failure.startswith("provider_")
+        or failure in ("budget_preflight", "adapter_error", "invalid_adapter_response")
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,10 +144,12 @@ class ConstructionEvent:
     receipt: ArtifactReceipt | None = None
     feedback: TaskResult | None = None
     failure: str | None = None
+    source: bytes | None = None
 
     def _document(self) -> dict:
         document = asdict(self)
         del document["candidate"]
+        del document["source"]
         return json.loads(_json_bytes(document))
 
 
@@ -145,6 +170,8 @@ class ConstructionResult:
         for event in self.events:
             row = event._document()
             row["candidate"] = None if event.candidate is None else json.loads(event.candidate)
+            if event.source is not None:
+                row["source"] = json.loads(event.source)
             events.append(row)
         return {
             "public_context": json.loads(self.public_context),
@@ -169,7 +196,8 @@ def _handle_action(
     name = action.get("action")
     rationale = action.get("rationale")
     task_id = action.get("task_id")
-    fields = {"action", "rationale", "artifact"}
+    artifact_field = "program" if "program" in action else "artifact"
+    fields = {"action", "rationale", artifact_field}
     if name == "test":
         fields.add("task_id")
     event = ConstructionEvent(
@@ -186,14 +214,20 @@ def _handle_action(
         return replace(event, failure="invalid_action")
     if event.action == "test" and event.task_id not in tasks:
         return replace(event, failure="unknown_task")
+    invalid = "invalid_program" if artifact_field == "program" else "invalid_artifact"
     try:
-        if type(action["artifact"]) is not dict:
-            raise ValueError("artifact must be a JSON object")
-        candidate = _json_bytes(action["artifact"])
+        source = action[artifact_field]
+        if type(source) is not dict:
+            raise ValueError("candidate must be a JSON object")
+        candidate = _json_bytes(source)
         if len(candidate) > MAX_ARTIFACT_BYTES:
-            raise ValueError("artifact exceeds the byte limit")
+            raise ValueError("candidate exceeds the byte limit")
+        if artifact_field == "program":
+            event = replace(event, source=candidate)
+            candidate = _json_bytes(compile_rows(source))
+            load_programmer(candidate)
     except (TypeError, ValueError, RecursionError):
-        return replace(event, failure="invalid_artifact")
+        return replace(event, failure=invalid)
     receipt = ArtifactReceipt(hashlib.sha256(candidate).hexdigest(), len(candidate))
     event = replace(event, candidate=candidate, receipt=receipt)
     if event.action == "test":
@@ -202,27 +236,17 @@ def _handle_action(
             inference_limit=config.inference_limit,
         )
         return replace(event, feedback=feedback)
-    try:
-        load_programmer(candidate)
-    except InvalidProgrammer:
-        return replace(event, failure="invalid_artifact")
+    if artifact_field == "artifact":
+        try:
+            load_programmer(candidate)
+        except InvalidProgrammer:
+            return replace(event, failure="invalid_artifact")
     return event
 
 
-def run_construction(
-    adapter: Callable[[dict], ConstructorTurn],
-    development_tasks: Mapping[str, Circuit],
-    *,
-    config: ConstructionConfig,
-) -> ConstructionResult:
-    """Give a trusted adapter only public JSON data and accept declarative actions."""
-    tasks = dict(development_tasks)
-    if not tasks or any(
-        type(task_id) is not str or not 0 < len(task_id) <= 256 or type(circuit) is not Circuit
-        for task_id, circuit in tasks.items()
-    ):
-        raise ValueError("provide public development circuits with nonempty task IDs")
-    public_context = _json_bytes({
+def construction_context(tasks: Mapping[str, Circuit], config: ConstructionConfig) -> bytes:
+    """Serialize the exact public context recorded and supplied to the constructor."""
+    return _json_bytes({
         "protocol": PROTOCOL,
         "instructions": INSTRUCTIONS,
         "config": asdict(config),
@@ -238,6 +262,22 @@ def run_construction(
             for task_id, circuit in tasks.items()
         },
     })
+
+
+def run_construction(
+    adapter: Callable[[dict], ConstructorTurn],
+    development_tasks: Mapping[str, Circuit],
+    *,
+    config: ConstructionConfig,
+) -> ConstructionResult:
+    """Give a trusted adapter only public JSON data and accept declarative actions."""
+    tasks = dict(development_tasks)
+    if not tasks or any(
+        type(task_id) is not str or not 0 < len(task_id) <= 256 or type(circuit) is not Circuit
+        for task_id, circuit in tasks.items()
+    ):
+        raise ValueError("provide public development circuits with nonempty task IDs")
+    public_context = construction_context(tasks, config)
     events = []
     submission = None
     failure = "action_budget"
@@ -247,11 +287,17 @@ def run_construction(
         context["history"] = [event._document() for event in events]
         try:
             turn = adapter(context)
-            if type(turn) is not ConstructorTurn or type(turn.usage) is not Usage:
+            if type(turn) is not ConstructorTurn or type(turn.usage) is not Usage or (
+                turn.failure is not None and (type(turn.failure) is not str or not turn.failure.strip())
+            ):
                 raise TypeError("expected ConstructorTurn with Usage")
         except Exception:
             failure = "adapter_error"
             events.append(ConstructionEvent(None, failure=failure))
+            break
+        if turn.failure is not None:
+            failure = turn.failure
+            events.append(ConstructionEvent(None, usage=turn.usage, failure=failure))
             break
         event = _handle_action(turn, tasks, config)
         events.append(event)
@@ -300,14 +346,8 @@ def offline_constructor(context: dict) -> ConstructorTurn:
         )
     else:
         rationale = "Freeze the gate-template design checked on the public conjunction."
-    layers = [
-        {"op": "affine", "rows": layer.rows} if type(layer) is Affine else {"op": "relu"}
-        for layer in human_engineered_programmer().layers
-    ]
     action = "test" if len(history) == 1 else "submit"
-    data = {"action": action, "rationale": rationale, "artifact": {
-        "format": ARTIFACT_FORMAT, "layers": layers,
-    }}
+    data = {"action": action, "rationale": rationale, "artifact": programmer_document(human_engineered_programmer())}
     if action == "test":
         data["task_id"] = task_id
     return ConstructorTurn(data)

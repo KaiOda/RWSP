@@ -1,5 +1,6 @@
 import json
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from rwsp.construction import (
@@ -13,6 +14,21 @@ DEVELOPMENT_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "developme
 
 
 class RoundTest(unittest.TestCase):
+    def test_round_checks_the_tasks_actually_exposed_to_every_constructor(self):
+        development = load_manifest(DEVELOPMENT_PATH)
+        manifest = draw_evaluation_manifest(development, seed=1)
+        tasks = {task.task_id: task.circuit for task in development.tasks}
+        config = ConstructionConfig("test", "context", 1)
+        good = run_construction(lambda _: ConstructorTurn(None), tasks, config=config)
+        tasks[development.tasks[0].task_id] = manifest.tasks[0].circuit
+        exposed = run_construction(lambda _: ConstructorTurn(None), tasks, config=config)
+        with self.assertRaisesRegex(ValueError, "development context"):
+            run_round(manifest, {"good": good, "exposed": exposed}, development=development)
+
+        relabeled = replace(development, split="evaluation", seed=1)
+        with self.assertRaisesRegex(ValueError, "development truth table"):
+            run_round(relabeled, {"good": good}, development=development)
+
     def test_independent_attempts_share_the_manifest_and_failures_keep_their_denominators(self):
         development = load_manifest(DEVELOPMENT_PATH)
         tasks = {task.task_id: task.circuit for task in development.tasks}
@@ -89,7 +105,7 @@ class RoundTest(unittest.TestCase):
 
         attempt = run_construction(fixed_readout, cases, config=ConstructionConfig("local", "readout", 1))
         manifest = draw_evaluation_manifest(development, seed=1)
-        report = run_round(manifest, {"fixed-readout": attempt})
+        report = run_round(manifest, {"fixed-readout": attempt}, development=development)
 
         self.assertEqual(report["summary"]["task_failures"], {"behavior_mismatch": 9})
         self.assertEqual(report["summary"]["scores"]["generation_success"]["numerator"], 9)

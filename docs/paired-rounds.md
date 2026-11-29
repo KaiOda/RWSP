@@ -22,16 +22,21 @@ common budget profile. After construction, draw or load the pinned evaluation
 manifest. Pass the completed `ConstructionResult` values to
 `rwsp.rounds.run_round(manifest, attempts, development=development)` in a
 mapping keyed by stable attempt IDs. Include each failed attempt in the
-mapping. The optional development manifest checks the split for held-out
-behavior and matched difficulty. The runner checks frozen artifacts against
-their receipts and applies the same budgets on every scored task.
+mapping. The required development manifest checks held-out behavior and
+matched difficulty. The runner also checks each attempt's recorded public
+context against the manifest, instructions, and its configuration. It checks
+frozen artifacts against their receipts and applies the same budgets on every
+scored task.
 
 The JSON report retains each attempt's provider, model, failure, frozen
 artifact receipt, and construction audit. Each task result is keyed by
 attempt ID and manifest task ID. The summary counts exact task success,
 generation success, and per-input accuracy overall, per attempt, per model,
-and by difficulty. Every scheduled task and each of its inputs contribute to
-the applicable denominators. Per-model sample standard deviations and ranges
+and by difficulty. Scheduled attempt and construction failure counts include
+unavailable attempts. Task scores count observed attempts, including failed
+constructions caused by an invalid submission or action exhaustion. Provider,
+adapter, and spend-preflight unavailability stay visible in the audit. Scores
+are null when no attempts are observed. Per-model sample standard deviations and ranges
 use the independent construction attempts as observations. A single attempt
 has a sample size of one and an unavailable sample standard deviation.
 
@@ -84,9 +89,13 @@ in lexicographic order. Each adapter returns `BaselineTurn(data, usage=Usage())`
 Supply the flat 268 weights in the fixed C layout for direct weight writing, or
 one integer bit per assignment in the supplied order for direct task solving.
 An adapter can return `BaselineTurn(None, usage=usage, failure="provider_timeout")`
-to retain usage on a failed call. Invalid outputs and adapter errors count as
-failed tasks and keep all scheduled assignments in the denominator.
+to retain usage on a failed call. Invalid model outputs count as failed tasks
+and keep their assignments in the denominator. Provider, adapter, and
+spend-preflight unavailability appear in scheduled counts and failure totals.
 
+Pass `constructor=(provider, model)` when the round has multiple constructors.
+The comparison uses that constructor's observed attempts. Direct baselines
+and the generic evaluator retain their own scores when strict scores are null.
 The comparison defaults to all manifest tasks. An explicit `task_ids` selection
 restricts every method to those IDs in manifest order. Directly constructed
 specialists use the recorded round's inference limit. The report includes
@@ -94,8 +103,9 @@ their C inference measurements alongside the generic circuit evaluator's wall
 time and gate evaluations on the same inputs. Specialist scalar work and
 Boolean gate evaluations use different units.
 
-The amortization table uses each prefix of the selected tasks, with one curve
-per RWSP construction attempt. It divides the sum of one-time A construction,
+The amortization table uses each prefix of the selected tasks with observed
+direct weight-writing outcomes, with one curve per observed RWSP construction
+attempt. It divides the sum of one-time A construction,
 B generation, and C inference by the number of tasks. The direct path includes
 A weight writing and C inference for each task. Both paths must reach at least
 `target_accuracy` exact task success on the same prefix for a matched

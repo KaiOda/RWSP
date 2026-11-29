@@ -3,18 +3,22 @@
 import argparse
 import json
 import os
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from datetime import UTC, datetime
 from hashlib import sha256
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 
 from .baselines import BaselineTurn, run_comparison
-from .calibration import calibration_manifest, controls_pass, evaluate_controls
+from .calibration import (
+    LOOKUP_ARTIFACT_LIMIT, LOOKUP_SAMPLE_LIMIT, LOOKUP_SAMPLE_SEED, calibration_manifest,
+    controls_pass, evaluate_controls, precompute_lookup,
+)
 from .construction import ConstructionConfig, ConstructorTurn, Usage, run_construction
 from .hypernetwork import evaluate_hypernetwork, train_hypernetwork
 from .manifest import draw_evaluation_manifest, load_manifest, save_manifest
-from .rounds import aggregate_round, run_round
+from .neural import unique_fields
+from .rounds import run_round
 
 MODELS = ("gemini-4-carbon", "gemini-4-argon")
 ATTEMPTS_PER_MODEL = 2
@@ -29,8 +33,8 @@ INPUT_MARGIN_TOKENS = 1024
 
 ACTION_PROMPT = (
     "Return exactly one complete JSON action described in instructions. Use compact JSON, "
-    "with literal numeric rows, so the artifact fits in one reply. On the last available "
-    "action, submit your final graph. The previous reply, if any, is supplied as data."
+    "using the numerical row program to calculate repeated weights when useful. On the last "
+    "available action, submit your final graph. The previous reply, if any, is supplied as data."
 )
 DIRECT_PROMPTS = {
     "direct_a_to_c": (
@@ -67,7 +71,7 @@ def _send(request):
         with connection.getresponse() as response:
             if response.status != 200:
                 return response.status, {}
-            return response.status, json.load(response)
+            return response.status, json.load(response, object_pairs_hook=unique_fields)
     finally:
         connection.close()
 
@@ -177,35 +181,23 @@ def _parse(raw):
     if raw.startswith(("```json\n", "```\n")) and raw.endswith("\n```"):
         raw = raw.split("\n", 1)[1][:-4]
     try:
-        return json.loads(raw)
+        return json.loads(raw, object_pairs_hook=unique_fields)
     except (ValueError, RecursionError):
         return None
 
 
 def _construct(meter, model, attempt_id, tasks):
     previous = None
-    failure = None
-    usage = Usage()
 
     def adapter(context):
-        nonlocal previous, failure, usage
+        nonlocal previous
         previous, usage, failure = meter.request(model, attempt_id, "construction", {
             **context, "request": ACTION_PROMPT, "previous_reply": previous,
         })
-        if failure is not None:
-            raise ConnectionError(failure)
-        return ConstructorTurn(_parse(previous), usage)
+        return ConstructorTurn(_parse(previous), usage, failure)
 
     config = ConstructionConfig("google-gemini", model, ACTIONS_PER_ATTEMPT)
-    result = run_construction(adapter, tasks, config=config)
-    if result.failure == "adapter_error" and failure is not None:
-        events = (*result.events[:-1], replace(result.events[-1], failure=failure, usage=usage))
-        totals = {}
-        for field in Usage.__dataclass_fields__:
-            values = [getattr(event.usage, field) for event in events]
-            totals[field] = None if None in values else sum(values)
-        result = replace(result, events=events, failure=failure, usage=Usage(**totals))
-    return result
+    return run_construction(adapter, tasks, config=config)
 
 
 def _direct(meter, model):
@@ -226,7 +218,7 @@ def run_pilot(output: Path, send, notify=lambda _: None):
     calibration = calibration_manifest(development)
     config = ConstructionConfig("google-gemini", MODELS[0], ACTIONS_PER_ATTEMPT)
     _write(output / "protocol.json", {
-        "version": 1, "models": MODELS, "attempts_per_model": ATTEMPTS_PER_MODEL,
+        "version": 2, "models": MODELS, "attempts_per_model": ATTEMPTS_PER_MODEL,
         "construction_actions": config.max_actions, "generation_work_limit": config.generation_limit,
         "inference_work_limit": config.inference_limit, "max_output_tokens": OUTPUT_TOKENS,
         "thinking_level": "low", "endpoint": f"https://{HOST}{ENDPOINT}", "store": False,
@@ -234,13 +226,16 @@ def run_pilot(output: Path, send, notify=lambda _: None):
         "input_margin_tokens": INPUT_MARGIN_TOKENS, "timeout_seconds": TIMEOUT_SECONDS,
         "development_utf8_lf_sha256": sha256(development_path.read_text(encoding="utf-8").encode()).hexdigest(),
         "calibration_seed": f"{calibration.seed:032x}",
+        "lookup_sample_seed": f"{LOOKUP_SAMPLE_SEED:032x}", "lookup_sample_limit": LOOKUP_SAMPLE_LIMIT,
+        "lookup_artifact_byte_limit": LOOKUP_ARTIFACT_LIMIT,
         "difficulty_counts": {"3-3": 3, "5-4": 3, "8-5": 3},
         "direct_task_selection": "first manifest task in each difficulty",
         "target_exact_accuracy": 1.0, "local_cost_per_second_usd": None,
     })
-    public_checks = evaluate_controls(development, development)
-    calibration_checks = evaluate_controls(development, calibration)
-    passed = controls_pass(public_checks, lookup_hit=True) and controls_pass(calibration_checks, lookup_hit=False)
+    lookup = precompute_lookup(development)
+    public_checks = evaluate_controls(development, development, lookup=lookup)
+    calibration_checks = evaluate_controls(development, calibration, lookup=lookup)
+    passed = controls_pass(public_checks) and controls_pass(calibration_checks)
     _write(output / "preflight-controls.json", {
         "passed": passed, "development": asdict(public_checks), "calibration": asdict(calibration_checks),
     })
@@ -270,22 +265,10 @@ def run_pilot(output: Path, send, notify=lambda _: None):
     save_manifest(manifest, output / "manifest.json")
 
     report = run_round(manifest, attempts, development=development)
-    unavailable = {
-        attempt_id for attempt_id, result in attempts.items()
-        if result.failure is not None and (
-            result.failure.startswith("provider_") or result.failure in ("budget_preflight", "adapter_error")
-        )
-    }
-    available_attempts = [row for row in report["attempts"] if row["attempt_id"] not in unavailable]
-    available_tasks = [row for row in report["tasks"] if row["attempt_id"] not in unavailable]
-    report["available_attempts"] = {
-        "excluded_attempt_ids": sorted(unavailable),
-        "summary": aggregate_round(manifest, available_attempts, available_tasks) if available_attempts else None,
-    }
     _write(output / "strict-round.json", report)
-    controls = evaluate_controls(development, manifest)
+    controls = evaluate_controls(development, manifest, lookup=lookup)
     _write(output / "round-controls.json", {
-        "passed": controls_pass(controls, lookup_hit=False), "results": asdict(controls),
+        "passed": controls_pass(controls), "results": asdict(controls),
     })
     hypernetwork = evaluate_hypernetwork(trained, manifest)
     _write(output / "round-hypernetwork.json", asdict(hypernetwork))
@@ -294,7 +277,10 @@ def run_pilot(output: Path, send, notify=lambda _: None):
         by_difficulty.setdefault(task.difficulty, task.task_id)
     for model in MODELS:
         adapter = _direct(meter, model)
-        comparison = run_comparison(manifest, report, adapter, adapter, task_ids=list(by_difficulty.values()))
+        comparison = run_comparison(
+            manifest, report, adapter, adapter,
+            constructor=(config.provider, model), task_ids=list(by_difficulty.values()),
+        )
         _write(output / f"direct-{model}.json", comparison)
     _write(output / "spend.json", {
         "known_estimated_microusd": meter.known,

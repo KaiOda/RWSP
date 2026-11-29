@@ -4,8 +4,34 @@ import unittest
 from pathlib import Path
 
 from rwsp.calibration import calibration_manifest
+from rwsp.fixtures import GATE_TEMPLATES
 from rwsp.manifest import load_manifest
 from rwsp.pilot import run_pilot
+
+
+def analytical_program():
+    def repeat(count, *rows):
+        return {"repeat": count, "rows": list(rows)}
+
+    def affine_row(base, coefficients):
+        return [0, *(value for col, weight in enumerate(coefficients) if weight
+                     for value in (["+", base, col], weight))]
+
+    gate_offset = ["*", 42, "i0"]
+    selector = (1, -2, 1)
+    gates = [repeat(12, affine_row(["+", ["+", gate_offset, base], "i1"], selector)) for base in (14, 28)]
+    for weights in zip(*GATE_TEMPLATES.values(), strict=True):
+        coefficients = [0] * 7
+        for gate_id, weight in enumerate(weights, 1):
+            coefficients[gate_id] += weight
+            coefficients[gate_id + 1] -= 2 * weight
+            coefficients[gate_id + 2] += weight
+        gates.append(affine_row(gate_offset, coefficients))
+    return {"format": "rwsp-neural-v1", "layers": [
+        {"op": "sparse_affine", "rows": [repeat(25, repeat(14, [["-", 1, "i1"], "i0", 1]))]},
+        {"op": "relu"},
+        {"op": "sparse_affine", "rows": [repeat(8, *gates), repeat(12, affine_row(["+", 336, "i0"], selector))]},
+    ]}
 
 
 class FrontierPilotTests(unittest.TestCase):
@@ -20,13 +46,16 @@ class FrontierPilotTests(unittest.TestCase):
                 return 403, {}
             usage = {"total_input_tokens": 100, "total_output_tokens": 200, "total_thought_tokens": 50}
             if "development_tasks" in context:
+                self.assertIn("numerical row program", context["request"])
+                self.assertIn('"repeat": N', context["instructions"])
                 if len(calls) == 2:
                     output = json.dumps({
-                        "action": "submit", "rationale": "Use an all-zero readout.",
-                        "artifact": {"format": "rwsp-neural-v1", "layers": [
-                            {"op": "sparse_affine", "rows": [[0]] * 268},
-                        ]},
+                        "action": "submit", "rationale": "Construct selectors from adjacent ReLU hinges.",
+                        "program": analytical_program(),
                     })
+                elif len(calls) == 3:
+                    output = ('{"action":"submit","rationale":"Duplicate test",'
+                              '"artifact":{"format":"rwsp-neural-v1","layers":[{"op":"affine","op":"relu"}]}}')
                 else:
                     output = "invalid JSON"
             else:
@@ -57,11 +86,24 @@ class FrontierPilotTests(unittest.TestCase):
             )
             self.assertEqual(len(report["tasks"]), 36)
             self.assertEqual(report["attempts"][1]["A"]["output_tokens"], 250)
+            self.assertEqual(report["attempts"][1]["audit"]["events"][0]["source"], analytical_program())
+            self.assertEqual(report["summary"]["by_attempt"]["gemini-4-carbon-2"]["exact_task_success"]["numerator"], 9)
+            self.assertEqual(report["attempts"][2]["audit"]["events"][0]["failure"], "invalid_action")
             self.assertIn(report["attempts"][1]["A"]["api_spend_usd"], (0.0027, 0.0054))
             baseline_ids = [manifest.tasks[index].task_id for index in (0, 3, 6)]
-            for model in ("gemini-4-carbon", "gemini-4-argon"):
+            expected = {
+                "gemini-4-carbon": (["gemini-4-carbon-2"], {"provider_http_403": 1}, 1),
+                "gemini-4-argon": (["gemini-4-argon-1", "gemini-4-argon-2"], {"action_budget": 2}, 0),
+            }
+            for model, (attempts, failures, success_rate) in expected.items():
                 comparison = json.loads((output / f"direct-{model}.json").read_text())
                 self.assertEqual(comparison["task_ids"], baseline_ids)
+                self.assertEqual(list(comparison["amortized"]["by_attempt"]), attempts)
+                strict = comparison["summary"]["rwsp"]
+                self.assertEqual(strict["attempt_count"], 2)
+                self.assertEqual(strict["unavailable_attempt_count"], 2 - len(attempts))
+                self.assertEqual(strict["construction_failures"], failures)
+                self.assertEqual(strict["scores"]["exact_task_success"]["rate"], success_rate)
             spend = json.loads((output / "spend.json").read_text())
             known = [
                 row["usage"]["api_spend_usd"]
@@ -117,5 +159,13 @@ class FrontierPilotTests(unittest.TestCase):
                 )
                 strict = json.loads((output / "strict-round.json").read_text())
                 self.assertEqual(len(strict["tasks"]), 36)
-                self.assertEqual(strict["available_attempts"]["summary"], None)
-                self.assertEqual(len(strict["available_attempts"]["excluded_attempt_ids"]), 4)
+                self.assertEqual(strict["summary"]["scores"], None)
+                self.assertEqual(strict["summary"]["unavailable_attempt_count"], 4)
+                for model in ("gemini-4-carbon", "gemini-4-argon"):
+                    comparison = json.loads((output / f"direct-{model}.json").read_text())
+                    self.assertEqual(comparison["amortized"]["status"], "unavailable")
+                    summaries = comparison["summary"]
+                    self.assertIsNone(summaries["rwsp"]["scores"])
+                    self.assertIsNone(summaries["direct_a_to_c"]["scores"])
+                    self.assertEqual(summaries["direct_a_to_c"]["unavailable_task_count"], 3)
+                    self.assertEqual(summaries["generic_circuit"]["scores"]["exact_task_success"]["numerator"], 3)

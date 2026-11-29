@@ -80,7 +80,7 @@ class BaselinesTest(unittest.TestCase):
             {task.task_id: task.circuit for task in development.tasks},
             config=ConstructionConfig("test", "measured", 3),
         )
-        round_report = run_round(self.manifest, {"measured": attempt})
+        round_report = run_round(self.manifest, {"measured": attempt}, development=development)
         selected = {task.task_id: task for task in self.manifest.tasks[:3]}
         first, second, third = selected
 
@@ -133,13 +133,34 @@ class BaselinesTest(unittest.TestCase):
         summaries = report["summary"]
         self.assertEqual(summaries["direct_a_to_c"]["task_failures"], {"provider_timeout": 1})
         self.assertEqual(summaries["direct_a_solver"]["task_failures"], {"adapter_error": 2})
+        self.assertEqual(summaries["direct_a_to_c"]["scores"]["exact_task_success"]["denominator"], 1)
+        self.assertIsNone(summaries["direct_a_solver"]["scores"])
         self.assertEqual(summaries["direct_a_to_c"]["stages"]["A"]["api_spend_usd"], {
             "total": 2, "measured": 1, "expected": 2,
         })
-        first_point, second_point = report["amortized"]["by_attempt"]["offline-success"]
-        self.assertEqual(first_point["cost_usd"]["status"], "target_accuracy_not_met")
-        self.assertEqual(second_point["cost_usd"]["status"], "cost_unavailable")
-        self.assertIsNone(second_point["cost_usd"]["direct_a_to_c"]["A"])
+        self.assertEqual(report["amortized"]["task_ids"], [second.task_id])
+        point, = report["amortized"]["by_attempt"]["offline-success"]
+        self.assertEqual(point["cost_usd"]["status"], "cost_unavailable")
+        self.assertIsNone(point["cost_usd"]["direct_a_to_c"]["A"])
+
+    def test_direct_scores_remain_available_when_construction_is_unavailable(self):
+        development = load_manifest(DEVELOPMENT_PATH)
+        attempt = run_construction(
+            lambda _: ConstructorTurn(None, failure="budget_preflight"),
+            {task.task_id: task.circuit for task in development.tasks},
+            config=ConstructionConfig("test", "limited", 1),
+        )
+        round_report = run_round(self.manifest, {"limited": attempt}, development=development)
+        task = self.manifest.tasks[0]
+        report = run_comparison(
+            self.manifest, round_report, lambda _: BaselineTurn(compile_weights(task.circuit)),
+            lambda _: BaselineTurn(task.truth_table), task_ids=[task.task_id],
+        )
+        self.assertIsNone(report["summary"]["rwsp"]["scores"])
+        self.assertEqual(report["amortized"]["status"], "unavailable")
+        self.assertEqual(report["amortized"]["by_attempt"], {})
+        for method in ("direct_a_to_c", "direct_a_solver", "generic_circuit"):
+            self.assertEqual(report["summary"][method]["scores"]["exact_task_success"]["rate"], 1)
 
 
 if __name__ == "__main__":
