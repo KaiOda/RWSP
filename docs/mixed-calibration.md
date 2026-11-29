@@ -61,6 +61,23 @@ The shared journal reserves at most one input token per UTF-8 request byte plus 
 
 Calibration replay refreezes each programmer, checks round identities, verifies admissibility and conditioning controls, refits and scores the trained control, and regrades direct comparisons. It reports scheduled, available and valid attempts separately from exact tasks and behavioral misses. Each exact task requires every observation to pass. A behavioral miss requires a valid frozen B and valid C execution that returns an incorrect result or takes an illegal, nonterminating or suboptimal plan. A numerical inference failure, invalid construction or unavailable request lacks behavioral evidence. Paired reporting uses counts and descriptive means, ranges and sample standard deviations across independent attempts and round means. It keeps missing attempts visible and leaves unsupported rates unset. Include the shared journal to verify request counts, usage, spend and provider statuses against the run.
 
+## Offline provenance audit
+
+Use the original run name for the report's parent directory. The expected sequence file contains a JSON array of canonical manifest SHA-256 digests in exposure order. Prepare it from independent records and use `[]` when the expected history is empty. The audit rejects any difference from that sequence.
+
+```sh
+python -m rwsp.calibration_audit .rwsp-private/calibration/calibration.json \
+  --expected-exposed expected-exposed.json \
+  --ledger .rwsp-private/requests.jsonl --run-root .rwsp-private \
+  --source-dir /path/to/calibration-revision-checkout
+```
+
+The journal and run root work together. For every calibration or release run recorded through the target run, the audit reads the original manifest and redraws it from its recorded seed. It looks for `<run-root>/<run>/manifest.json` or, for a release journal ID ending in `-round-1` or `-round-2`, the runner's nested `<run-root>/<release-directory>/round-<number>/manifest.json`. It rejects a run with manifests at both paths. It requires the target draw to match and all earlier draws to appear in order in the report's exposed sequence. An unavailable run counts if it drew a manifest. A missing original manifest leaves the journal history unverified. Additional exposures outside the journal can be pinned with the expected sequence file. The audit records the literal journal prefix digest, the original manifest file digests and the report file digest. It also checks each recorded direct response against the provider output in the journal. With neither history input, the exposure sequence comes from the report itself.
+
+V5 and later recordings include a source snapshot. The audit validates the snapshot format and uses offline replay to regrade compatible recordings from past revisions. To verify an exact source pin, point the audit at the checkout used for calibration. It compares the complete Python module snapshot under that checkout's `rwsp/` directory, normalizing CRLF line endings. An integration checkout may also include the standalone audit and release commands, which the audit excludes if they are absent from the recording. V3 and v4 recordings lack this source pin. Release registration still requires the exact current evaluator source for v5 and later.
+
+The audit derives direct solver objective gaps from the verified responses and the original instances. For weighted graph tasks it measures the gap for legal assignments. For planning tasks it measures the gap for legal plans that stop within the horizon. Scheduled and available attempts remain visible when a response lacks a measurable gap. Counts, totals and means are grouped by model and budget cohort, family and family version. Weighted graph reward and completed planning reward use separate units.
+
 ## Release registration
 
 Generate an immutable registration only from verified observed calibration evidence.
