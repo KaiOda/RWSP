@@ -1,5 +1,6 @@
 import json
 import unittest
+from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,6 +9,26 @@ from unittest.mock import patch
 from rwsp import mixed_release, mixed_round
 from rwsp.mixed_release import assess_round, preview, replay, run_release
 from rwsp.neural import programmer_document
+
+
+@contextmanager
+def scratch_release(output_name, *, allow_diagnostic_draws=False):
+    repo = Path(__file__).resolve().parents[1]
+    registration = json.loads((repo / "docs" / "release-v7-protocol.json").read_bytes())
+    registration["exposed_manifest_digests"] = []
+    if allow_diagnostic_draws:
+        # Keep all eligible fixture seeds within the range excluded from live release draws.
+        registration["draw"]["diagnostic_seeds_excluded"] = [160, 2**128 - 1]
+    journal_prefix = {"size_bytes": 0, "records": 0, "sha256": sha256(b"").hexdigest()}
+    with (
+        TemporaryDirectory() as folder,
+        patch.object(mixed_release, "_inputs", return_value=(registration, ())),
+        patch.object(mixed_release, "JOURNAL_PREFIX", journal_prefix),
+    ):
+        root = Path(folder)
+        journal = root / "requests.jsonl"
+        journal.touch()
+        yield root / output_name, journal, root / "registration.json", root / "calibration.json"
 
 
 class MixedReleaseTest(unittest.TestCase):
@@ -48,29 +69,16 @@ class MixedReleaseTest(unittest.TestCase):
         self.assertFalse(saturated["passed"])
         self.assertEqual(saturated["attempts"][1]["gate_failures"], ["behavioral_miss_count_below_gate"])
 
-    def test_private_fixture_closes_both_attempts_before_drawing_and_preserves_interruption(self):
-        paid = next(
-            (parent / ".rwsp-private" / "rwsp11-paid" for parent in Path(__file__).resolve().parents
-             if (parent / ".rwsp-private" / "rwsp11-paid" / "release-registration-v7.json").is_file()),
-            None,
-        )
-        if paid is None:
-            self.skipTest("pinned private calibration evidence is not available")
-        registration = paid / "release-registration-v7.json"
-        calibration = paid / "calibration-v7-20261129T211817Z" / "calibration.json"
+    def test_release_closes_both_attempts_before_drawing_and_preserves_interruption(self):
         calls = []
 
         def send(provider, request):
             calls.append((provider, request["model"]))
             return 429, {}
 
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            journal = root / "requests.jsonl"
-            with (paid / "requests.jsonl").open("rb") as stream:
-                journal.write_bytes(b"".join(stream.readline() for _ in range(368)))
-            output = root / "release-fixture"
-            schedule = preview(output, journal, registration, calibration)["plan"]["schedule"]
+        with scratch_release("release-fixture") as paths:
+            output, journal, registration, calibration = paths
+            schedule = preview(*paths)["plan"]["schedule"]
             self.assertEqual([entry["direct_requests"] for entry in schedule], [27, 27])
             rounds = output / "round-1"
 
@@ -82,33 +90,30 @@ class MixedReleaseTest(unittest.TestCase):
                 return 159
 
             with self.assertRaisesRegex(ValueError, "preregistered draw limit"):
-                run_release(output, journal, registration, calibration, send, seed_source=diagnostic_draw, notify=lambda _: None)
+                run_release(*paths, send, seed_source=diagnostic_draw, notify=lambda _: None)
             self.assertEqual(calls, [("openai", "gpt-6.2-astra")])
             self.assertEqual(len((rounds / "draws.jsonl").read_bytes().splitlines()), 256)
             self.assertFalse((rounds / "manifest.json").exists())
             self.assertFalse((output / "round-2").exists())
+            self.assertTrue((output / "interrupted.json").is_file())
 
-            outcome = replay(output, journal, registration, calibration)
+            outcome = replay(*paths)
             self.assertEqual(outcome["status"], "interrupted")
             self.assertFalse(outcome["qualified_for_release"])
             self.assertTrue(outcome["partial_round"]["construction_closed"])
-            release_rows = [json.loads(line) for line in journal.read_bytes().splitlines()[368:]]
+            self.assertIsNone(outcome["partial_round"]["recorded_draw_sha256"])
+            release_rows = [json.loads(line) for line in journal.read_bytes().splitlines()]
             self.assertEqual([(row["phase"], row["event"], row.get("failure")) for row in release_rows], [
                 ("release", "reserved", None),
                 ("release", "returned", "provider_http_429"),
                 ("release", "skipped", "provider_unavailable_after_http_429"),
             ])
             with self.assertRaisesRegex(ValueError, "already has activity"):
-                run_release(root / "another-attempt", journal, registration, calibration, send)
+                run_release(output.with_name("another-attempt"), journal, registration, calibration, send)
+            self.assertEqual(calls, [("openai", "gpt-6.2-astra")])
 
     def test_synthetic_two_round_release_is_replayable_and_binds_direct_requests(self):
-        root = Path(__file__).resolve().parents[1]
-        registration = json.loads((root / "docs" / "release-v7-protocol.json").read_bytes())
-        # Keep the entire fixture within seeds already reserved for diagnostics.
-        registration["draw"] = {**registration["draw"], "diagnostic_seeds_excluded": [160, 2**128 - 1]}
-        registration["exposed_manifest_digests"] = []
-        journal_prefix = {"size_bytes": 0, "records": 0, "sha256": sha256(b"").hexdigest()}
-        reference = programmer_document(mixed_round.reference_programmer(protocol=registration["benchmark"]))
+        reference = programmer_document(mixed_round.reference_programmer(protocol=mixed_round.RECURRENT_PLANNING_PROTOCOL))
         seeds = iter(range(160))
         calls = []
 
@@ -123,13 +128,8 @@ class MixedReleaseTest(unittest.TestCase):
                 "output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps(answer)}]}],
             }
 
-        with TemporaryDirectory() as folder, patch.object(mixed_release, "_inputs", return_value=(registration, ())), \
-                patch.object(mixed_release, "JOURNAL_PREFIX", journal_prefix):
-            directory = Path(folder)
-            journal = directory / "requests.jsonl"
-            journal.touch()
-            output = directory / "synthetic-release"
-            paths = output, journal, directory / "registration.json", directory / "calibration.json"
+        with scratch_release("synthetic-release", allow_diagnostic_draws=True) as paths:
+            _, journal, _, _ = paths
             evidence = run_release(*paths, send, seed_source=lambda _: next(seeds), notify=lambda _: None)
             self.assertEqual(evidence["status"], "complete")
             self.assertEqual(len(evidence["rounds"]), 2)
