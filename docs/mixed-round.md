@@ -67,3 +67,16 @@ For seed 42, the manifest digest begins `fd04d0a3` and the B receipt begins `275
 The nearest-entity shortcut checks only the nearest outgoing neighbor, with entity ID breaking ties because the scene supplies no geometric distance. The local graph method solves the node and edge constraints with the quota removed. The greedy planner chooses the legal job with the largest immediate reward. Its misses were legal but suboptimal plans. On the three conditioning witnesses, the constant and swapped weights passed zero of six evaluations, and random weights passed one graph evaluation.
 
 Across the 64 local checks with seeds 0 through 63, all nine strata passed admission on every draw. The nearest-entity shortcut sometimes solved a whole interacting, quantifier, or exception task. Local-only labeling always missed at least one quota instance, and greedy planning always missed at least one instance in each planning stratum.
+
+## Harder candidate contract
+
+`rwsp-mixed-round-v4` combines three held-out relational compositions, one signed graph task and two two-hop graph tasks, and three planning precedence structures. The planning specialist can choose up to five jobs and must choose a stop action. The evaluator accepts any graph labeling that satisfies the constraints and any legal plan that achieves the certified optimum. B still emits 1,435 finite values. The graph specialist uses 1,072 of them and the planning specialist uses 1,328.
+
+```sh
+python -m rwsp.mixed_round run mixed-v4.json --hard --seed 42
+python -m rwsp.mixed_round replay mixed-v4.json
+python -m rwsp.candidate_controls run controls-v4.json --hard --seed 42
+python -m rwsp.candidate_controls replay controls-v4.json
+```
+
+All 32 diagnostic seeds from 0 through 31 passed admission for every stratum. The reference and conventional solutions agreed on all 2,304 instance evaluations. All eight family strata had instances where their shortcut missed. These checks establish reference feasibility and exercise the controls on sampled inputs. [Paid calibration protocol and release criteria](mixed-calibration.md)

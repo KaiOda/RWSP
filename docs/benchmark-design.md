@@ -12,6 +12,6 @@ The comprehensive benchmark extends the strict constructor → neural programmer
 | [One public specialist architecture per family](adr/0017-fix-a-specialist-architecture-per-task-family.md) | Keep weight generation comparable across constructors. Permit bounded recurrent steps in the public architectures that need them. |
 | [Accept every solution that meets the objective](adr/0018-accept-any-solution-that-meets-the-task-objective.md) | Verify constraints and objective values independently. Award exact task success when all scored instances pass. |
 
-Separate development and calibration data from the release rounds. Use calibration to set the published resource profiles and headroom threshold before scoring the release holdouts. Follow each external benchmark’s native protocol when reporting external scores. [BenchFlow WeightBench scoring](https://www.benchflow.ai/weightbench/docs) · [ARC Prize verified testing policy](https://arcprize.org/policy)
+Separate development and calibration data from the release rounds. Use calibration to set the published resource profiles and headroom threshold before scoring the release holdouts. Follow each external benchmark’s native protocol when reporting external scores. [WeightBench scoring](https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md) · [ARC Prize verified testing policy](https://arcprize.org/policy)
 
 [Implementation specification](benchmark-spec.md)
