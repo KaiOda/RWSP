@@ -35,6 +35,36 @@ def analytical_program():
 
 
 class FrontierPilotTests(unittest.TestCase):
+    def test_hydrogen_only_uses_two_attempts_and_hydrogen_pricing(self):
+        calls = []
+
+        def fixture_send(request):
+            calls.append(request["model"])
+            context = json.loads(request["input"])
+            if "development_tasks" in context:
+                data = {"action": "submit", "rationale": "Use ReLU selectors.", "program": analytical_program()}
+            else:
+                data = [0] * (268 if context["mode"] == "direct_a_to_c" else 16)
+            return 200, {
+                "status": "completed",
+                "usage": {"total_input_tokens": 100, "total_output_tokens": 20, "total_thought_tokens": 30},
+                "steps": [{"type": "model_output", "content": [{"type": "text", "text": json.dumps(data)}]}],
+            }
+
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "release"
+            run_pilot(output, fixture_send, hydrogen=True)
+            self.assertEqual(calls, ["gemini-4-hydrogen"] * 8)
+            protocol = json.loads((output / "protocol.json").read_text())
+            self.assertEqual(protocol["models"], ["gemini-4-hydrogen"])
+            self.assertEqual(protocol["guard_rates_usd_per_million"], [1.5, 7.5])
+            spend = json.loads((output / "spend.json").read_text())
+            self.assertEqual(spend["known_estimated_microusd"], 8 * 525)
+            report = json.loads((output / "strict-round.json").read_text())
+            self.assertEqual(len(report["attempts"]), 2)
+            self.assertEqual(len(report["tasks"]), 18)
+            self.assertEqual([path.name for path in output.glob("direct-*.json")], ["direct-gemini-4-hydrogen.json"])
+
     def test_independent_construction_and_direct_baselines_share_the_private_round(self):
         calls = []
 

@@ -7,6 +7,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from hashlib import sha256
 from http.client import HTTPException, HTTPSConnection
+from math import ceil
 from pathlib import Path
 
 from .baselines import BaselineTurn, run_comparison
@@ -21,6 +22,8 @@ from .neural import unique_fields
 from .rounds import run_round
 
 MODELS = ("gemini-4-carbon", "gemini-4-argon")
+HYDROGEN = "gemini-4-hydrogen"
+HYDROGEN_RATES = (1.5, 7.5)  # Standard paid rates also bound free-tier usage.
 ATTEMPTS_PER_MODEL = 2
 ACTIONS_PER_ATTEMPT = 2
 OUTPUT_TOKENS = {"construction": 8192, "direct_a_to_c": 1800, "direct_a_solver": 900}
@@ -77,10 +80,11 @@ def _send(request):
 
 
 class _Meter:
-    def __init__(self, send, journal, notify):
+    def __init__(self, send, journal, notify, guard_rates):
         self.send = send
         self.journal = journal
         self.notify = notify
+        self.guard_rates = guard_rates
         self.known = 0
         self.unknown = 0
         self.guard = 0
@@ -96,10 +100,12 @@ class _Meter:
         self.sequence += 1
         timestamp = datetime.now(UTC).isoformat()
         rates = (2, 10) if timestamp[:10] < "2026-12-01" else GUARD_RATES
+        if model == HYDROGEN:
+            rates = HYDROGEN_RATES
         prompt = json.dumps(context, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
         input_bound = len(prompt.encode("utf-8")) + INPUT_MARGIN_TOKENS
         output_bound = OUTPUT_TOKENS[mode]
-        reserve = input_bound * GUARD_RATES[0] + output_bound * GUARD_RATES[1]
+        reserve = ceil(input_bound * self.guard_rates[0] + output_bound * self.guard_rates[1])
         row = {
             "sequence": self.sequence, "model": model, "label": label, "mode": mode,
             "started_utc": timestamp, "reserved_microusd": reserve,
@@ -148,8 +154,8 @@ class _Meter:
             thought_tokens = usage_data.get("total_thought_tokens", 0)
             if all(type(count) is int and count >= 0 for count in (input_tokens, output_tokens, thought_tokens)):
                 billed_output = output_tokens + thought_tokens
-                estimate = input_tokens * rates[0] + billed_output * rates[1]
-                guarded = input_tokens * GUARD_RATES[0] + billed_output * GUARD_RATES[1]
+                estimate = ceil(input_tokens * rates[0] + billed_output * rates[1])
+                guarded = ceil(input_tokens * self.guard_rates[0] + billed_output * self.guard_rates[1])
                 self.unknown -= reserve
                 self.guard += guarded - reserve
                 self.known += estimate
@@ -210,19 +216,22 @@ def _direct(meter, model):
     return adapter
 
 
-def run_pilot(output: Path, send, notify=lambda _: None):
+def run_pilot(output: Path, send, notify=lambda _: None, *, hydrogen: bool = False):
     """Run preflight, construct, privately draw, score, and write the closed round."""
     output.mkdir()
     development_path = Path("fixtures/development.json")
     development = load_manifest(development_path)
     calibration = calibration_manifest(development)
-    config = ConstructionConfig("google-gemini", MODELS[0], ACTIONS_PER_ATTEMPT)
+    models = (HYDROGEN,) if hydrogen else MODELS
+    guard_rates = HYDROGEN_RATES if hydrogen else GUARD_RATES
+    config = ConstructionConfig("google-gemini", models[0], ACTIONS_PER_ATTEMPT)
     _write(output / "protocol.json", {
-        "version": 2, "models": MODELS, "attempts_per_model": ATTEMPTS_PER_MODEL,
+        "version": 2, "models": models, "attempts_per_model": ATTEMPTS_PER_MODEL,
         "construction_actions": config.max_actions, "generation_work_limit": config.generation_limit,
         "inference_work_limit": config.inference_limit, "max_output_tokens": OUTPUT_TOKENS,
         "thinking_level": "low", "endpoint": f"https://{HOST}{ENDPOINT}", "store": False,
-        "spend_cap_microusd": SPEND_CAP, "guard_rates_usd_per_million": GUARD_RATES,
+        "spend_cap_microusd": SPEND_CAP, "guard_rates_usd_per_million": guard_rates,
+        "pricing_basis": "standard paid rates, estimated from returned token usage",
         "input_margin_tokens": INPUT_MARGIN_TOKENS, "timeout_seconds": TIMEOUT_SECONDS,
         "development_utf8_lf_sha256": sha256(development_path.read_text(encoding="utf-8").encode()).hexdigest(),
         "calibration_seed": f"{calibration.seed:032x}",
@@ -244,10 +253,10 @@ def run_pilot(output: Path, send, notify=lambda _: None):
 
     trained = train_hypernetwork(development)
     (output / "frozen-trained-hypernetwork.json").write_bytes(trained.artifact)
-    meter = _Meter(send, output / "requests.jsonl", notify)
+    meter = _Meter(send, output / "requests.jsonl", notify, guard_rates)
     tasks = {task.task_id: task.circuit for task in development.tasks}
     attempts = {}
-    for model in MODELS:
+    for model in models:
         for replicate in range(1, ATTEMPTS_PER_MODEL + 1):
             attempt_id = f"{model}-{replicate}"
             result = _construct(meter, model, attempt_id, tasks)
@@ -275,7 +284,7 @@ def run_pilot(output: Path, send, notify=lambda _: None):
     by_difficulty = {}
     for task in manifest.tasks:
         by_difficulty.setdefault(task.difficulty, task.task_id)
-    for model in MODELS:
+    for model in models:
         adapter = _direct(meter, model)
         comparison = run_comparison(
             manifest, report, adapter, adapter,
@@ -295,10 +304,11 @@ def run_pilot(output: Path, send, notify=lambda _: None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new local directory for the pilot release")
+    parser.add_argument("--hydrogen", action="store_true", help="run only Gemini 4 Hydrogen")
     args = parser.parse_args()
     if not os.environ.get("GEMINI_API_KEY"):
         parser.error("GEMINI_API_KEY is required")
-    run_pilot(args.output, _send, lambda message: print(message, flush=True))
+    run_pilot(args.output, _send, lambda message: print(message, flush=True), hydrogen=args.hydrogen)
 
 
 if __name__ == "__main__":
