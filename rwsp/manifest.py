@@ -151,7 +151,7 @@ def generate_development_manifest() -> Manifest:
 
 
 def draw_evaluation_manifest(development: Manifest, *, seed: int | None = None) -> Manifest:
-    _validate_manifest(development)
+    validate_manifest(development)
     if development.split != "development":
         raise ValueError("evaluation draws require a development manifest")
     if seed is None:
@@ -189,7 +189,8 @@ def _validate_seed(seed: int) -> None:
         raise ValueError("manifest seed must be a 128-bit unsigned integer")
 
 
-def _validate_manifest(manifest: Manifest) -> None:
+def validate_manifest(manifest: Manifest) -> None:
+    """Check the domain, difficulty tiers, seed, and distinct task behaviors."""
     if manifest.split not in ("development", "evaluation"):
         raise ValueError("invalid manifest split")
     _validate_seed(manifest.seed)
@@ -207,8 +208,8 @@ def _difficulty_counts(manifest: Manifest) -> Counter:
 
 
 def validate_split(development: Manifest, evaluation: Manifest) -> None:
-    _validate_manifest(development)
-    _validate_manifest(evaluation)
+    validate_manifest(development)
+    validate_manifest(evaluation)
     if (development.split, evaluation.split) != ("development", "evaluation"):
         raise ValueError("split validation requires development and evaluation manifests")
     if evaluation.seed == development.seed:
@@ -233,24 +234,24 @@ def load_manifest(path: str | Path) -> Manifest:
         manifest = Manifest(document["split"], int(document["seed"], 16), tuple(tasks))
     except (KeyError, TypeError) as error:
         raise ValueError("invalid manifest structure") from error
-    _validate_manifest(manifest)
+    validate_manifest(manifest)
     if json.dumps(_document(manifest), sort_keys=True) != json.dumps(document, sort_keys=True):
         raise ValueError("manifest metadata does not match the pinned circuits or protocol")
     return manifest
 
 
 def save_manifest(manifest: Manifest, path: str | Path) -> None:
-    _validate_manifest(manifest)
+    validate_manifest(manifest)
     contents = json.dumps(_document(manifest), indent=2) + "\n"
     with Path(path).open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(contents)
 
 
 def replay_manifest(
-    programmer: FrozenProgrammer, manifest: Manifest, *, development: Manifest | None = None,
+    programmer: FrozenProgrammer | bytes, manifest: Manifest, *, development: Manifest | None = None,
 ) -> tuple[TaskReplay, ...]:
     if development is None:
-        _validate_manifest(manifest)
+        validate_manifest(manifest)
     else:
         validate_split(development, manifest)
     return tuple(
