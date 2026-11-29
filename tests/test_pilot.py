@@ -84,7 +84,8 @@ class FrontierPilotTests(unittest.TestCase):
             output = Path(temp) / "release"
             run_pilot(output, fixture_send, model=OPENAI_SOL, manifest_path=released)
             draw.assert_not_called()
-            self.assertEqual((output / "manifest.json").read_bytes(), released.read_bytes())
+            self.assertEqual((output / "manifest.json").read_text(encoding="utf-8"),
+                             released.read_text(encoding="utf-8"))
             self.assertEqual([len(call["history"]) for call in calls[:4]], [0, 1, 0, 1])
             same_prompt_positions = (0, 2, 4, 5, 6, 7, 8, 9)
             for position in same_prompt_positions:
