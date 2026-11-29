@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from rwsp import mixed_release, mixed_round
+from rwsp.calibration_audit import audit_release
 from rwsp.mixed_release import assess_round, preview, replay, run_release
 from rwsp.neural import programmer_document
 
@@ -121,6 +122,9 @@ class MixedReleaseTest(unittest.TestCase):
             context = json.loads(request["input"])
             construction = "development_tasks" in context
             calls.append(construction)
+            if len(calls) == 1:
+                return 200, {"model": "provider-alias", "status": "incomplete",
+                             "usage": {"input_tokens": 10, "output_tokens": 20}, "output": []}
             answer = {"action": "submit", "rationale": "Diagnostic analytical reference", "artifact": reference} if construction else []
             return 200, {
                 "model": "gpt-6.2-astra", "status": "completed",
@@ -137,8 +141,17 @@ class MixedReleaseTest(unittest.TestCase):
             self.assertEqual(evidence["headroom_uncertainty_counts"]["exact_tasks"]["round_means"]["n"], 2)
             self.assertEqual(evidence["headroom_uncertainty_counts"]["exact_tasks"]["independent_fully_valid_attempts"]["mean"], 9)
             self.assertFalse(evidence["qualified_for_release"])
-            self.assertEqual(calls, ([True] * 2 + [False] * 27) * 2)
-            self.assertEqual(replay(*paths), evidence)
+            self.assertEqual(calls, [True] * 3 + [False] * 27 + [True] * 2 + [False] * 27)
+            audited = audit_release(*paths)
+            self.assertEqual(audited["official"], evidence)
+            supplemental = audited["supplemental"]
+            counts = supplemental["headroom_uncertainty_counts_named_model"]["exact_tasks"]
+            self.assertEqual(counts["independent_fully_valid_attempts"]["n"], 3)
+            self.assertEqual(counts["round_means"]["n"], 2)
+            for round_ in supplemental["rounds"]:
+                self.assertEqual(len(round_["direct_requests"]), 27)
+                gaps = round_["direct_objective_gaps"]
+                self.assertEqual({family: gap["scheduled"] for family, gap in gaps.items()}, {"graph": 8, "planning": 8})
 
             rows = [json.loads(line) for line in journal.read_bytes().splitlines()]
             target = next(row["sequence"] for row in rows if row["mode"] == "direct_a_to_c")
