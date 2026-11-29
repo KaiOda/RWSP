@@ -4,9 +4,10 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from rwsp import graph, hard_graph, hard_planning, mixed_round, planning, relational
+from rwsp import dense_relational, graph, hard_graph, hard_planning, mixed_round, planning, relational
 from rwsp.benchmark import generate_weights
 from rwsp.calibration_requests import SpendLedger
+from rwsp.circuit import ENCODED_SIZE
 from rwsp.direct import SOLVER, WEIGHTS
 from rwsp.mixed_calibration import ASTRA, CARBON, GENEROUS, register_release, replay, run_calibration, verify_ledger
 from rwsp.neural import SparseAffine, programmer_document
@@ -62,18 +63,44 @@ class MixedCalibrationTest(unittest.TestCase):
             exposed += (manifest,)
         self.assertTrue(mixed_round.check_two_round_pool(exposed[:2], protocol=protocol))
 
+    def test_dense_protocol_separates_rounds_after_both_prior_calibrations(self):
+        protocol = mixed_round.DENSE_PROTOCOL
+        exposed = tuple(mixed_round.draw_mixed_manifest(42, protocol=old)
+                        for old in (mixed_round.BALANCED_PROTOCOL, mixed_round.HARD_PROTOCOL))
+        candidates = iter(range(256, 4096))
+        for _ in range(3):
+            manifest = mixed_round.draw_disjoint_manifest(
+                exposed, protocol=protocol, seed_source=lambda _: next(candidates),
+            )
+            mixed_round.validate_disjoint_manifest(manifest, exposed)
+            self.assertEqual([task.family_version for task in manifest.tasks], [
+                *([dense_relational.FAMILY_VERSION] * 3), *([hard_graph.FAMILY_VERSION] * 3),
+                *([hard_planning.FAMILY_VERSION] * 3),
+            ])
+            exposed += (manifest,)
+        self.assertTrue(mixed_round.check_two_round_pool(exposed[:3], protocol=protocol))
+
     def test_completed_calibration_replays_valid_misses_separately_from_unavailability(self):
         self._check_completed_calibration(mixed_round.BALANCED_PROTOCOL)
 
     def test_harder_calibration_scores_and_replays_the_three_new_family_versions(self):
         self._check_completed_calibration(mixed_round.HARD_PROTOCOL)
 
+    def test_dense_calibration_replays_strict_and_direct_results(self):
+        self._check_completed_calibration(mixed_round.DENSE_PROTOCOL)
+
     def _check_completed_calibration(self, protocol):
         reference = mixed_round.reference_programmer(protocol=protocol)
-        graph_family = hard_graph if protocol == mixed_round.HARD_PROTOCOL else graph
-        planning_family = hard_planning if protocol == mixed_round.HARD_PROTOCOL else planning
+        graph_family = hard_graph if protocol in mixed_round.HARD_PROTOCOLS else graph
+        planning_family = hard_planning if protocol in mixed_round.HARD_PROTOCOLS else planning
+        relational_observation = (
+            dense_relational.observation if protocol == mixed_round.DENSE_PROTOCOL else relational.relational_observation
+        )
+        relational_expected = (
+            dense_relational.expected if protocol == mixed_round.DENSE_PROTOCOL else relational.relational_expected
+        )
         readout = reference.layers[-1]
-        planning_bank = 52
+        planning_bank = 2 * (ENCODED_SIZE + 1)
         rows = tuple((row[0], *(part for column, value in zip(row[1::2], row[2::2], strict=True)
                                 if column < planning_bank for part in (column, value))) for row in readout.rows)
         partial = replace(reference, layers=(*reference.layers[:-1], SparseAffine(rows)))
@@ -105,8 +132,8 @@ class MixedCalibrationTest(unittest.TestCase):
                         item = next(item for item in task.instances if graph_family.graph_observation(item) == observation)
                         answer = graph_family.solve_graph(task.goal, item)
                     elif task.family == "relational":
-                        item = next(item for item in task.instances if relational.relational_observation(item) == observation)
-                        answer = relational.relational_expected(task.goal, item)
+                        item = next(item for item in task.instances if relational_observation(item) == observation)
+                        answer = relational_expected(task.goal, item)
                     else:
                         job_count = len(planning_family.JOBS)
                         start = 2 + job_count

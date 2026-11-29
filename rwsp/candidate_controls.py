@@ -13,7 +13,10 @@ from secrets import randbits
 
 from . import graph, mixed_round, planning, relational
 from .benchmark import generate_weights
-from .mixed_round import BALANCED_PROTOCOL, CANDIDATE_PROTOCOL, HARD_PROTOCOL, OUTPUT_WIDTH, MixedManifest, MixedTask
+from .mixed_round import (
+    CALIBRATION_PROTOCOLS, CANDIDATE_PROTOCOL, DENSE_PROTOCOL, HARD_PROTOCOL, HARD_PROTOCOLS,
+    OUTPUT_WIDTH, MixedManifest, MixedTask,
+)
 from .neural import FrozenProgrammer, SparseAffine, dump_programmer, unique_fields
 
 PROTOCOL = "rwsp-candidate-controls-v1"
@@ -145,8 +148,22 @@ def _planning_agreement(goal, scenario, feasible, optimum, accepted) -> bool:
 
 
 def _case(task: MixedTask, instance) -> dict:
-    if task.protocol == HARD_PROTOCOL and task.family in ("graph", "planning"):
+    if task.protocol in HARD_PROTOCOLS and task.family in ("graph", "planning"):
         return _hard_case(task, instance)
+    if task.protocol == DENSE_PROTOCOL:
+        from . import dense_relational
+
+        independent = dense_relational.verify_selection(task.goal, instance)
+        conventional = dense_relational.expected(task.goal, instance)
+        shortcut = dense_relational.shortcut_selection(task.goal, instance)
+        return {
+            "instance_id": instance.instance_id, "accepted_outputs": (independent,),
+            "independent_agreement": conventional == independent,
+            "conventional": {
+                "output": conventional, "failure": None if conventional == independent else "independent_disagreement",
+            },
+            "shortcut": {"output": shortcut, "failure": None if shortcut == independent else "truncated_walk"},
+        }
     goal = task.goal
     match goal:
         case relational.RelationalGoal():
@@ -250,7 +267,7 @@ def _reference_outcome(row: dict, task: MixedTask) -> dict:
 def _paired_tasks(manifest: MixedManifest, family: str) -> tuple[MixedTask, MixedTask]:
     tasks = tuple(task for task in manifest.tasks if task.family == family)
     tiers = CONDITIONING_TIERS[family]
-    if manifest.protocol == HARD_PROTOCOL:
+    if manifest.protocol in HARD_PROTOCOLS:
         if family == "relational":
             left, right = (tasks[index] for index in (0, 2))
         elif family == "graph":
@@ -277,10 +294,14 @@ def _weight_swaps(manifest: MixedManifest, reference: FrozenProgrammer) -> dict:
     for family in CONDITIONING_TIERS:
         left, right = _paired_tasks(manifest, family)
         scorer = _SCORERS[family]
-        if manifest.protocol == HARD_PROTOCOL and family in ("graph", "planning"):
+        if manifest.protocol in HARD_PROTOCOLS and family in ("graph", "planning"):
             from . import hard_graph, hard_planning
 
             scorer = hard_graph.score_graph if family == "graph" else hard_planning.score_planning
+        elif manifest.protocol == DENSE_PROTOCOL:
+            from .dense_relational import score_relational
+
+            scorer = score_relational
         for source, target in ((left, right), (right, left)):
             generated = generate_weights(
                 reference, source.envelope, source.weight_count, output_width=OUTPUT_WIDTH,
@@ -357,7 +378,7 @@ def _evidence(round_report: dict) -> dict:
     audit = attempt["construction"]
     receipt = audit["receipt"]
     if (
-        protocol not in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL, HARD_PROTOCOL) or attempt["attempt_id"] != "reference"
+        protocol not in (CANDIDATE_PROTOCOL, *CALIBRATION_PROTOCOLS) or attempt["attempt_id"] != "reference"
         or receipt is None or receipt["sha256"] != sha256(dump_programmer(reference)).hexdigest()
         or audit["public_context"]["config"] != asdict(config)
     ):
@@ -402,11 +423,16 @@ def _evidence(round_report: dict) -> dict:
         tiers.setdefault(task.family, {}).setdefault(task.tier, []).append(record)
     conditioning = _conditioning(manifest, records)
     methods = METHODS
-    if protocol == HARD_PROTOCOL:
+    if protocol in HARD_PROTOCOLS:
         methods = {**METHODS, "graph": {
             "conventional": "Signed constraint verifier and complete assignment search",
             "shortcut": "Drop the quota on signed tasks and the two-hop lens on composed tasks",
         }}
+    if protocol == DENSE_PROTOCOL:
+        methods["relational"] = {
+            "conventional": "Reachability in the product of the scene and the automaton",
+            "shortcut": "Exact evaluation limited to four edge traversals",
+        }
     return {
         "protocol": PROTOCOL, "round": round_report,
         "methods": methods, "random_seed": RANDOM_SEED, "constant_weight": 0,
@@ -455,13 +481,15 @@ def main() -> int:
     run = commands.add_parser("run", help="run the candidate round and save a new report")
     run.add_argument("report", type=Path)
     run.add_argument("--seed", type=int)
-    run.add_argument("--hard", action="store_true")
+    variants = run.add_mutually_exclusive_group()
+    variants.add_argument("--hard", action="store_const", const=HARD_PROTOCOL, dest="protocol")
+    variants.add_argument("--dense", action="store_const", const=DENSE_PROTOCOL, dest="protocol")
     playback = commands.add_parser("replay", help="verify a recorded candidate report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run":
-            report = run_round(seed=args.seed, protocol=HARD_PROTOCOL if args.hard else CANDIDATE_PROTOCOL)
+            report = run_round(seed=args.seed, protocol=args.protocol or CANDIDATE_PROTOCOL)
             with args.report.open("xb") as stream:
                 stream.write(_json_bytes(report) + b"\n")
             summary = _summary(report)

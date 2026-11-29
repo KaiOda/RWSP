@@ -80,3 +80,18 @@ python -m rwsp.candidate_controls replay controls-v4.json
 ```
 
 All 32 diagnostic seeds from 0 through 31 passed admission for every stratum. The reference and conventional solutions agreed on all 2,304 instance evaluations. All eight family strata had instances where their shortcut missed. These checks establish reference feasibility and exercise the controls on sampled inputs. [Paid calibration protocol and release criteria](mixed-calibration.md)
+
+## Dense recurrent candidate contract
+
+`rwsp-mixed-round-v5` applies a typed-walk query to three-entity relational scenes. The task specification supplies an automaton over edge labels and positive and forbidden target predicates. A source is selected when it satisfies the positive reachability condition and avoids the forbidden condition. Walks can revisit entities in different automaton states.
+
+The relational specialist uses 1,417 B-supplied weights and 19,581 inference work units per scene. A shared dense neural update runs for five steps. C receives the scene and the fixed source index for each evaluation. The scoring oracle checks reachability in the scene and automaton product graph. The independent control enumerates typed walks, and a four-edge shortcut tests whether the fifth step can change the result.
+
+```sh
+python -m rwsp.mixed_round run mixed-v5.json --dense --seed 42
+python -m rwsp.mixed_round replay mixed-v5.json
+python -m rwsp.candidate_controls run controls-v5.json --dense --seed 42
+python -m rwsp.candidate_controls replay controls-v5.json
+```
+
+All strata passed admission on the 32 diagnostic seeds from 0 through 31. Every relational task had at least one instance where the four-edge shortcut disagreed with the exact answer. The v5 generator also left room for two disjoint draws after excluding the exposed v3 and v4 calibration manifests and a v5 diagnostic draw.

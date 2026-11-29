@@ -79,7 +79,7 @@ def _protocol(models, budgets, phase, benchmark=mixed_round.BALANCED_PROTOCOL):
             "google-gemini": {"endpoint": ENDPOINT}, "store": False, "retries": 0,
         },
     }
-    if benchmark == mixed_round.HARD_PROTOCOL:
+    if benchmark in mixed_round.HARD_PROTOCOLS:
         document["transport"]["http_timeout_seconds"] = HARD_TIMEOUT_SECONDS
     return document
 
@@ -187,9 +187,10 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
             or any(model not in MODELS.values() for model in models)
             or any(budget not in PROFILES.values() for budget in budgets)):
         raise ValueError("choose distinct named models and budget profiles")
-    if benchmark not in (mixed_round.BALANCED_PROTOCOL, mixed_round.HARD_PROTOCOL):
+    if benchmark not in mixed_round.CALIBRATION_PROTOCOLS:
         raise ValueError("benchmark is not eligible for mixed calibration")
     protocol = _protocol(models, budgets, "calibration", benchmark)
+    harness = _harness_snapshot() if benchmark == mixed_round.DENSE_PROTOCOL else None
     output.mkdir()
     _write(output / "protocol.json", protocol)
     trained = mixed_hypernetwork.fit_mixed_hypernetwork(protocol=benchmark)
@@ -245,6 +246,8 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
         "controls": controls, "hypernetwork": fitted, "admission": admission, "direct_task_ids": selected,
         "comparisons": comparisons, "spend": spend,
     }
+    if harness is not None:
+        report["harness"] = harness
     report["assessment"] = _assessment(report)
     _write(output / "calibration.json", report)
     _write(output / "spend.json", spend)
@@ -263,7 +266,7 @@ def _transport(benchmark=mixed_round.BALANCED_PROTOCOL):
         if not key:
             return 401, {}
         value = f"Bearer {key}" if provider == "openai" else key
-        if benchmark == mixed_round.HARD_PROTOCOL:
+        if benchmark in mixed_round.HARD_PROTOCOLS:
             return _send(request, host, endpoint, {header: value}, timeout=HARD_TIMEOUT_SECONDS)
         return _send(request, host, endpoint, {header: value})
     return send
@@ -288,7 +291,7 @@ def replay(report):
     models = tuple(MODELS[entry["model"]] for entry in protocol["models"])
     budgets = tuple(PROFILES[entry["name"]] for entry in protocol["profiles"])
     if (not models or not budgets or len(set(models)) != len(models) or len(set(budgets)) != len(budgets)
-            or phase != "calibration" or benchmark not in (mixed_round.BALANCED_PROTOCOL, mixed_round.HARD_PROTOCOL)):
+            or phase != "calibration" or benchmark not in mixed_round.CALIBRATION_PROTOCOLS):
         raise ValueError("invalid mixed calibration cohort or phase")
     expected = _protocol(models, budgets, phase, benchmark)
     if not _same_json(protocol, expected):
@@ -410,10 +413,13 @@ def verify_ledger(report, ledger_path, run_id):
     return {"spend": report["spend"], "request_statuses": dict(counts), "constructor_requests": constructor_requests}
 
 
+def _harness_snapshot():
+    return {path.name: sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for path in sorted(Path(__file__).parent.glob("*.py"))}
+
+
 def _harness_digest():
-    files = sorted(Path(__file__).parent.glob("*.py"))
-    source = {path.name: sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for path in files}
-    return sha256(json.dumps(source, sort_keys=True).encode("utf-8")).hexdigest()
+    return sha256(json.dumps(_harness_snapshot(), sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def register_release(report, ledger_path, run_id):
@@ -454,9 +460,12 @@ def register_release(report, ledger_path, run_id):
 
     exposed = tuple(_manifest(document) for document in (*report["exposed"], report["manifest"]))
     benchmark = report["protocol"]["benchmark"]
+    harness = _harness_snapshot()
+    if benchmark == mixed_round.DENSE_PROTOCOL and report.get("harness") != harness:
+        raise ValueError("release registration requires the source used for calibration")
     if not mixed_round.check_two_round_pool(exposed, protocol=benchmark):
         raise ValueError("release registration blocked by the remaining two-round goal and observation pool")
-    return {
+    registration = {
         "protocol": RELEASE_PROTOCOL, "calibration_run_id": run_id,
         "calibration_report_sha256": sha256(json.dumps(report, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest(),
         "benchmark": benchmark, "harness_sha256": _harness_digest(),
@@ -479,6 +488,9 @@ def register_release(report, ledger_path, run_id):
             "eligibility": "Require admitted reference and conditioning controls and all model gates in both rounds",
         },
     }
+    if benchmark == mixed_round.DENSE_PROTOCOL:
+        registration["harness"] = harness
+    return registration
 
 
 def _dry_run(models, budgets, benchmark=mixed_round.BALANCED_PROTOCOL):
@@ -520,11 +532,13 @@ def main():
     live.add_argument("--model", choices=tuple(MODELS), action="append")
     live.add_argument("--profile", choices=tuple(PROFILES), action="append")
     live.add_argument("--exclude", type=Path, action="append", default=[])
-    live.add_argument("--hard", action="store_true")
     dry = commands.add_parser("dry-run")
     dry.add_argument("--model", choices=tuple(MODELS), action="append")
     dry.add_argument("--profile", choices=tuple(PROFILES), action="append")
-    dry.add_argument("--hard", action="store_true")
+    for command in (live, dry):
+        variants = command.add_mutually_exclusive_group()
+        variants.add_argument("--hard", action="store_const", const=mixed_round.HARD_PROTOCOL, dest="benchmark")
+        variants.add_argument("--dense", action="store_const", const=mixed_round.DENSE_PROTOCOL, dest="benchmark")
     playback = commands.add_parser("replay")
     playback.add_argument("report", type=Path)
     playback.add_argument("--ledger", type=Path)
@@ -549,7 +563,7 @@ def main():
             return 0
         models = tuple(MODELS[model] for model in args.model) if args.model else (ASTRA, CARBON)
         budgets = tuple(PROFILES[profile] for profile in args.profile) if args.profile else (STANDARD, GENEROUS)
-        benchmark = mixed_round.HARD_PROTOCOL if args.hard else mixed_round.BALANCED_PROTOCOL
+        benchmark = args.benchmark or mixed_round.BALANCED_PROTOCOL
         if len(set(models)) != len(models) or len(set(budgets)) != len(budgets):
             raise ValueError("choose each named model and budget profile at most once")
         if args.command == "dry-run":

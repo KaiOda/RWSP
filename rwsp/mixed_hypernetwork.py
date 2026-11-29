@@ -16,8 +16,8 @@ from .circuit import ENCODED_SIZE
 from .evaluator import DEFAULT_GENERATION_LIMIT
 from .hypernetwork import FitConfig, fit_ridge_readout
 from .mixed_round import (
-    HARD_PROTOCOL, OUTPUT_WIDTH, PROTOCOL as MIXED_PROTOCOL, MixedTask, Result, development_tasks, draw_mixed_manifest,
-    evaluate_mixed_task,
+    DENSE_PROTOCOL, HARD_PROTOCOLS, OUTPUT_WIDTH, PROTOCOL as MIXED_PROTOCOL, MixedTask, Result, development_tasks,
+    draw_mixed_manifest, evaluate_mixed_task,
 )
 from .neural import (
     MAX_ARTIFACT_BYTES, Affine, FrozenProgrammer, ReLU, affine, dump_programmer, load_programmer, relu, run,
@@ -48,7 +48,11 @@ def _standalone(task: MixedTask):
     template, score = _STANDALONE[task.envelope.family]
     if isinstance(task.goal, graph_constraints.GraphConstraintGoal):
         template = graph_constraints.reference_programmer
-    if task.protocol == HARD_PROTOCOL:
+    if task.protocol == DENSE_PROTOCOL and task.envelope.family == RELATIONAL:
+        from . import dense_relational
+
+        return dense_relational.reference_programmer, dense_relational.score_relational
+    if task.protocol in HARD_PROTOCOLS:
         from . import hard_graph, hard_planning
 
         return {

@@ -24,11 +24,37 @@ type Pairing = Callable[[mixed_round.MixedTask, dict], PairedTask]
 
 
 def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
+    if task.protocol == mixed_round.DENSE_PROTOCOL:
+        from . import dense_relational
+
+        return PairedTask(
+            task.task_id, task.family_version,
+            {"goal": asdict(task.goal), "criteria": (
+                "Return the selected entity IDs. Select sources of source_color with a walk to a different "
+                "entity of positive_color ending in a state in positive_states, and no such walk ending "
+                "at an entity of forbidden_color in forbidden_states. Walks can repeat vertices. "
+                "Start in state 0 and follow a transition T[label,from,to] for each edge label. "
+                "Test up to five edges. Empty masks match no states."
+            ), "observation_schema": (
+                "Three entity color bits followed by twelve link bits in source, target, label order "
+                "with no self-links and labels 0 then 1."
+            )},
+            dense_relational.FAMILY_INSTRUCTIONS,
+            tuple(PairedInstance(
+                scene.instance_id, dense_relational.observation(scene),
+                lambda answer, scene=scene: relational.selection_failure(
+                    answer, dense_relational.expected(task.goal, scene), None,
+                ),
+            ) for scene in task.instances),
+            scored, lambda weights, limit: asdict(dense_relational.score_relational(
+                weights, task.goal, task.instances, inference_limit=limit,
+            )),
+        )
     return relational_pair(task.goal, task.instances, scored)
 
 
 def _graph_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
-    if task.protocol == mixed_round.HARD_PROTOCOL:
+    if task.protocol in mixed_round.HARD_PROTOCOLS:
         from . import hard_graph
 
         return PairedTask(
@@ -61,7 +87,7 @@ def _graph_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
 
 
 def _planning_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
-    if task.protocol == mixed_round.HARD_PROTOCOL:
+    if task.protocol in mixed_round.HARD_PROTOCOLS:
         from . import hard_planning
 
         return PairedTask(

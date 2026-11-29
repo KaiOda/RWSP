@@ -2,6 +2,12 @@
 
 [Mixed v3 calibration results](calibration-v3-results.md) · [Mixed v4 calibration results](calibration-v4-results.md)
 
+## Dense recurrent v5 candidate
+
+Mixed round v5 retains the v4 graph and planning families. It replaces v4 relational selection with typed-walk reachability and state-dependent exceptions. The relational specialist uses a fixed, dense residual recurrent architecture. B supplies every affine coefficient. Its wiring specifies the dimensions and update schedule, leaving the mapping between hidden units and task semantics to the submission. [Local v5 fixture](mixed-round.md#dense-recurrent-candidate-contract)
+
+Select v5 with `--dense` on the `dry-run` and `live` commands. Pass exposed v3 and v4 manifests with separate `--exclude` options. V5 uses the profiles below and the same 600-second timeout as v4. Its paid report records the evaluation source digest of every Python module in the calibrated harness.
+
 ## Harder v4 candidate
 
 Mixed round v4 keeps three tasks per family and eight observations per task. It reserves compositions of relational quantifiers and exceptions for evaluation, adds signed graph constraints that depend on permitted two-hop paths, and uses five-job planning with precedence, deadlines and a shared resource cap. Each family keeps a shared-input pair with disjoint acceptable outputs. The C work limits per observation are pinned by the family architecture. The construction profiles below also apply to v4. The v4 calibration transport uses a 600-second timeout and zero retries.
