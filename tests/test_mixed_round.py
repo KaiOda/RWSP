@@ -7,6 +7,23 @@ from rwsp.neural import ARTIFACT_FORMAT
 
 
 class MixedRoundTest(unittest.TestCase):
+    def test_replay_accepts_nonnegative_timing_measurements_and_rejects_boolean_values(self):
+        def constructor(_context):
+            return ConstructorTurn({
+                "action": "submit", "rationale": "An invalid numerical row program.",
+                "program": {"format": ARTIFACT_FORMAT, "layers": [{"op": "relu", "elapsed_ns": 12}]},
+            })
+
+        report = run_round({"invalid": constructor}, seed=42)
+        audit = report["attempts"][0]["construction"]
+        self.assertEqual(audit["failure"], "invalid_program")
+        self.assertEqual(audit["events"][0]["source"]["layers"][0]["elapsed_ns"], 12)
+        audit["elapsed_ns"] = 42
+        replay(report)
+        audit["elapsed_ns"] = True
+        with self.assertRaisesRegex(ValueError, "differ from replay"):
+            replay(report)
+
     def test_one_freeze_per_attempt_and_a_shared_private_manifest(self):
         prompts = {}
 

@@ -17,6 +17,7 @@ from .graph import (
     reference_programmer, solve_graph,
 )
 from .neural import programmer_document, unique_fields
+from .replay import normalize_elapsed
 
 PROTOCOL = "rwsp-graph-fixture-v1"
 HOLDOUT_SIZE = 8
@@ -129,17 +130,6 @@ def run_fixture(*, seed: int | None = None, constructor=offline_constructor, see
     return _report(attempt, seed_source(128) if seed is None else seed)
 
 
-def _without_elapsed(value: object) -> object:
-    if type(value) is dict:
-        return {
-            key: 0 if key == "elapsed_ns" and type(field) is int and field >= 0 else _without_elapsed(field)
-            for key, field in value.items()
-        }
-    if type(value) in (list, tuple):
-        return [_without_elapsed(item) for item in value]
-    return value
-
-
 def _replay(report: dict, construct, report_for_seed) -> dict:
     try:
         event, = report["construction"]["events"]
@@ -154,7 +144,9 @@ def _replay(report: dict, construct, report_for_seed) -> dict:
         if attempt.artifact is None:
             raise ValueError("recorded construction did not freeze an artifact")
         expected = report_for_seed(attempt, int(report["manifest"]["seed"], 16))
-        if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
+        if _json_bytes(normalize_elapsed(expected, traverse_tuples=True)) != _json_bytes(
+            normalize_elapsed(report, traverse_tuples=True)
+        ):
             raise ValueError("recorded artifact, manifest, or outcome differs from replay")
     except (KeyError, TypeError, RecursionError) as error:
         raise ValueError("invalid graph fixture report") from error

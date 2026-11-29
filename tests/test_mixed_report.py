@@ -8,13 +8,27 @@ from pathlib import Path
 
 from rwsp.baselines import BaselineTurn
 from rwsp.construction import ConstructorTurn, Usage
-from rwsp.direct import SOLVER, WEIGHTS
+from rwsp.direct import SOLVER, WEIGHTS, run_comparison
 from rwsp.mixed_report import build_report, replay, run_direct_comparison
-from rwsp.mixed_round import CONFIG, offline_constructor, run_round
-from rwsp.relational_comparison import offline_session
+from rwsp.mixed_round import CONFIG, OUTPUT_WIDTH, draw_mixed_manifest, offline_constructor, run_round
+from rwsp.neural import FrozenProgrammer, SparseAffine, programmer_document
+from rwsp.relational_comparison import offline_session, paired_task
 
 
 class MixedReportTest(unittest.TestCase):
+    def test_a_second_budget_profile_cannot_relabel_one_execution_as_another(self):
+        recursive = run_round(seed=42)
+        standard = {"budget_profile": "standard", "recursive": recursive}
+        copied = json.loads(json.dumps(recursive))
+        copied["attempts"][0]["attempt_id"] = "relabelled"
+        with self.assertRaisesRegex(ValueError, "duplicate execution"):
+            build_report([standard, {"budget_profile": "generous", "recursive": copied}])
+
+        independent = run_round(seed=42)
+        summary = build_report([standard, {"budget_profile": "same-limits", "recursive": independent}])["summary"]
+        self.assertEqual(len(summary["profiles"]), 2)
+        self.assertEqual(summary["matched_cost"], [])
+
     def test_invalid_and_unavailable_constructions_have_different_denominators(self):
         recursive = run_round({
             "reference": offline_constructor,
@@ -31,17 +45,42 @@ class MixedReportTest(unittest.TestCase):
             "planned": 18, "scheduled": 18, "observed": 12, "unavailable": 6,
         })
         self.assertEqual(overall["exact_tasks"], {"numerator": 6, "denominator": 12, "rate": 0.5})
-        self.assertEqual(overall["valid_generations"], overall["exact_tasks"])
+        self.assertEqual(overall["valid_generations"], {"numerator": 6, "denominator": 6, "rate": 1.0})
+        self.assertEqual(overall["generation_coverage"], {
+            "planned": 18, "scheduled": 6, "observed": 6, "unavailable": 0,
+        })
         tier = method["by_family"]["relational"]["by_tier"]["simple"]
         self.assertEqual(tier["correct_instances"], {"numerator": 8, "denominator": 16, "rate": 0.5})
         self.assertEqual(method["stages"]["A"]["input_tokens"], {"total": None, "measured": 0, "expected": 4})
         self.assertEqual(method["stages"]["A"]["statuses"], {"ok": 1, "invalid_action": 2, "provider_timeout": 1})
         self.assertEqual(method["stages"]["B"]["artifact_bytes"]["measured"], 1)
         self.assertEqual(method["stages"]["B"]["work_used"]["measured"], 6)
+        self.assertEqual(method["stages"]["B"]["work_used"]["expected"], 6)
         self.assertEqual(method["stages"]["C"]["work_used"]["measured"], 48)
         self.assertEqual(profile["methods"]["direct_a_to_c"]["overall"]["task_coverage"], {
             "planned": 18, "scheduled": 0, "observed": 0, "unavailable": 0,
         })
+
+    def test_frozen_attempts_that_exhaust_the_generation_budget_are_observed_at_b(self):
+        recursive = run_round(seed=42, config=replace(CONFIG, generation_limit=0))
+        report = build_report([{"budget_profile": "limited", "recursive": recursive}])
+        method = report["summary"]["profiles"][0]["methods"]["rwsp"]
+        self.assertEqual(method["overall"]["valid_generations"], {"numerator": 0, "denominator": 6, "rate": 0.0})
+        self.assertEqual(method["stages"]["B"]["statuses"], {"generation_budget": 6})
+
+    def test_stage_c_status_counts_semantic_selection_failures_from_valid_weights(self):
+        def constant(context):
+            turn = offline_constructor(context)
+            artifact = programmer_document(FrozenProgrammer((SparseAffine(((0,),) * OUTPUT_WIDTH),)))
+            return ConstructorTurn({**turn.action, "artifact": artifact})
+
+        recursive = run_round({"constant": constant}, seed=42)
+        report = build_report([{"budget_profile": "standard", "recursive": recursive}])
+        method = report["summary"]["profiles"][0]["methods"]["rwsp"]
+        score = method["by_family"]["relational"]["correct_instances"]
+        misses = score["denominator"] - score["numerator"]
+        self.assertGreater(misses, 0)
+        self.assertEqual(method["stages"]["C"]["statuses"]["selection_mismatch"], misses)
 
     def test_direct_rows_regrade_on_the_manifest_and_retain_partial_availability(self):
         recursive = run_round(seed=42)
@@ -77,6 +116,33 @@ class MixedReportTest(unittest.TestCase):
         forged["summary"]["profiles"][0]["methods"]["rwsp"]["overall"]["exact_tasks"]["rate"] = 0.5
         with self.assertRaises(ValueError):
             replay(forged)
+
+    def test_nested_direct_comparison_preserves_the_construction_unavailability(self):
+        recursive = run_round({"missing": lambda _: ConstructorTurn(None, failure="provider_timeout")}, seed=42)
+        task_id = recursive["manifest"]["tasks"][0]["task_id"]
+        direct = run_direct_comparison(recursive, "missing", offline_session, task_ids=(task_id,))
+        summary = direct[task_id]["summary"]["rwsp"]
+        self.assertEqual(summary["exact_task_success"], {"numerator": 0, "denominator": 0, "rate": None})
+        self.assertEqual(summary["task_failures"], {"provider_timeout": 1})
+        self.assertEqual(direct[task_id]["summary"][WEIGHTS]["available_task_count"], 1)
+
+        source = {"budget_profile": "standard", "recursive": recursive, "comparisons": {"missing": direct}}
+        report = build_report([source])
+        self.assertEqual(replay(report), report)
+        direct[task_id]["recursive_unavailability"] = "provider_rate_limit"
+        with self.assertRaisesRegex(ValueError, "differs from replay"):
+            build_report([source])
+
+        task = draw_mixed_manifest(42).tasks[0]
+        scored = recursive["attempts"][0]["tasks"][0]
+        legacy = run_comparison(
+            (paired_task(task.goal, task.instances, scored),), offline_session, inference_limit=task.inference_limit,
+        )
+        self.assertEqual(legacy["summary"]["rwsp"]["exact_task_success"]["rate"], 0.0)
+        source["comparisons"]["missing"][task_id] = legacy
+        archive = build_report([source])
+        self.assertEqual(replay(archive), archive)
+        self.assertIsNone(archive["summary"]["profiles"][0]["methods"]["rwsp"]["overall"]["exact_tasks"]["rate"])
 
     def test_uncertainty_uses_independent_attempts_and_equal_weight_round_means(self):
         sources = [
@@ -136,6 +202,13 @@ class MixedReportTest(unittest.TestCase):
         all_tasks = [task["task_id"] for task in recursive["manifest"]["tasks"]]
         point, = [row for row in profiles["matched_cost"] if row["metric"] == "estimated_usd" and row["task_ids"] == all_tasks]
         self.assertEqual({row["budget_profile"] for row in point["operating_points"]}, {"standard", "generous"})
+        limits = {row["budget_profile"]: row["resource_profile"] for row in point["operating_points"]}
+        self.assertEqual(limits["standard"]["A"]["max_actions"], CONFIG.max_actions)
+        self.assertEqual(limits["generous"]["A"]["max_actions"], 4)
+        self.assertEqual(limits["standard"]["B"]["generation_work_limit"], CONFIG.generation_limit)
+        self.assertEqual(limits["standard"]["C"]["inference_work_limits"], [
+            task["inference_limit"] for task in recursive["manifest"]["tasks"]
+        ])
 
     def test_amortized_points_require_both_methods_to_meet_the_exact_accuracy_target(self):
         recursive = run_round(seed=42)
@@ -164,7 +237,7 @@ class MixedReportTest(unittest.TestCase):
             playback = self.command("replay", path)
             self.assertEqual(playback.returncode, 0, playback.stderr)
             self.assertEqual(json.loads(playback.stdout), json.loads(result.stdout))
-            self.assertEqual(report["protocol"], "rwsp-mixed-report-v1")
+            self.assertEqual(report["protocol"], "rwsp-mixed-report-v2")
             profile, = report["summary"]["profiles"]
             self.assertEqual(profile["methods"]["rwsp"]["stages"]["A"]["api_spend_usd"]["total"], 0)
             self.assertEqual(profile["methods"][WEIGHTS]["overall"]["task_coverage"]["scheduled"], 4)

@@ -23,6 +23,7 @@ from .neural import (
     MAX_ARTIFACT_BYTES, Affine, FrozenProgrammer, ReLU, affine, dump_programmer, load_programmer, relu, run,
     unique_fields,
 )
+from .replay import normalize_elapsed
 
 PROTOCOL = "rwsp-mixed-hypernetwork-v1"
 _STANDALONE = {
@@ -231,17 +232,6 @@ def score_fit(fit: FittedMixedHypernetwork, manifest) -> dict:
     }))
 
 
-def _without_elapsed(value: object) -> object:
-    if type(value) is dict:
-        return {
-            key: 0 if key == "elapsed_ns" and type(field) is int and field >= 0 else _without_elapsed(field)
-            for key, field in value.items()
-        }
-    if type(value) is list:
-        return [_without_elapsed(item) for item in value]
-    return value
-
-
 def _summary(report: dict) -> dict:
     return {
         "manifest_sha256": report["manifest_sha256"],
@@ -258,7 +248,7 @@ def replay(report: dict) -> dict:
             fit_seed=report["methods"]["fitted_hypernetwork"]["training"]["fit_seed"],
             protocol=report["manifest"]["protocol"],
         )
-        if _json_bytes(_without_elapsed(report)) != _json_bytes(_without_elapsed(expected)):
+        if _json_bytes(normalize_elapsed(report)) != _json_bytes(normalize_elapsed(expected)):
             raise ValueError("recorded training, manifest, weights, or scores differ from replay")
     except (KeyError, TypeError, RecursionError) as error:
         raise ValueError("invalid mixed hypernetwork report") from error

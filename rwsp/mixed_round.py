@@ -18,6 +18,7 @@ from .construction import (
 )
 from .evaluator import DEFAULT_GENERATION_LIMIT
 from .neural import FrozenProgrammer, Matrix, ReLU, SparseAffine, programmer_document, unique_fields
+from .replay import normalize_elapsed
 
 PROTOCOL = "rwsp-mixed-round-v1"
 CANDIDATE_PROTOCOL = "rwsp-mixed-round-v2"
@@ -554,21 +555,6 @@ def _recorded_turn(event: dict, terminal_failure: str | None) -> ConstructorTurn
     return ConstructorTurn(action, usage)
 
 
-def _without_elapsed(value: object) -> object:
-    if type(value) is dict:
-        return {
-            key: (
-                0 if key == "elapsed_ns" and type(field) is int and field >= 0
-                else field if key in ("candidate", "source", "public_context")
-                else _without_elapsed(field)
-            )
-            for key, field in value.items()
-        }
-    if type(value) is list:
-        return [_without_elapsed(item) for item in value]
-    return value
-
-
 def _summary(report: dict) -> dict:
     return {
         "manifest_sha256": report["manifest_sha256"],
@@ -603,7 +589,9 @@ def replay(report: dict) -> dict:
             raise ValueError("mixed round report must contain a construction attempt")
         manifest = draw_mixed_manifest(int(report["manifest"]["seed"], 16), protocol=protocol)
         expected = score_attempts(attempts, manifest)
-        if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
+        if _json_bytes(normalize_elapsed(expected, preserve_submissions=True)) != _json_bytes(
+            normalize_elapsed(report, preserve_submissions=True)
+        ):
             raise ValueError("recorded construction, manifest, or scores differ from replay")
     except (AttributeError, KeyError, TypeError, RecursionError) as error:
         raise ValueError("invalid mixed round report") from error

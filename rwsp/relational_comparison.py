@@ -6,12 +6,14 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .baselines import BaselineTurn
+from .benchmark import generate_weights
 from .construction import Usage
 from .direct import WEIGHTS, PairedInstance, PairedTask, SessionFactory, replay_comparison, run_comparison
 from .neural import unique_fields
 from .relational import (
-    ENTITY_COUNT, FAMILY_VERSION, LINKS, ROUND_FAMILY_VERSION, ROUND_WEIGHT_COUNT, WEIGHT_COUNT,
-    RelationalGoal, RelationalRule, Scene, relational_expected, relational_matches, relational_observation, score_relational,
+    COMPOSITION_FAMILY_VERSION, ENTITY_COUNT, FAMILY_VERSION, LINKS, ROUND_FAMILY_VERSION, ROUND_WEIGHT_COUNT,
+    WEIGHT_COUNT, RelationalCompositionGoal, RelationalGoal, RelationalRule, Scene, composition_reference_programmer,
+    relational_expected, relational_matches, relational_observation, score_relational,
 )
 from .relational_demo import ROUND_CONFIG, ROUND_PROTOCOL, draw_relational_round
 from .relational_demo import replay as replay_relational
@@ -34,6 +36,12 @@ ROUND_GOAL = (
     "outgoing targets to have target_color. Under unless, require the any condition and exclude an "
     "entity if it has a reciprocal link with an entity of the other target color."
 )
+COMPOSITION_GOAL = (
+    "Select entities of source_color. Under color, that is the only condition. Under any, require an "
+    "outgoing target of target_color. Under all, require at least one outgoing target and require every "
+    "outgoing target to have target_color. When exclude_reciprocal is true, exclude a source if any "
+    "outgoing target of target_color has a link back to it."
+)
 ROUND_ARCHITECTURE = (
     f"Return {ROUND_WEIGHT_COUNT} finite scalars. For each directed pair in observation order emit three "
     "affine rows, each with target color, outgoing link, reverse link and bias coefficients. Apply ReLU. "
@@ -51,7 +59,9 @@ def _answer_failure(answer: object, goal: RelationalGoal, scene: Scene) -> str |
 def paired_task(goal: RelationalGoal, scenes: tuple[Scene, ...], recursive_result: dict) -> PairedTask:
     """Pair the live relational result with the same goal and ordered scenes."""
     fields = asdict(goal)
-    if goal.rule is None:
+    if isinstance(goal, RelationalCompositionGoal):
+        version, criteria, architecture = COMPOSITION_FAMILY_VERSION, COMPOSITION_GOAL, ROUND_ARCHITECTURE
+    elif goal.rule is None:
         del fields["rule"]
         version, criteria, architecture = FAMILY_VERSION, GOAL, ARCHITECTURE
     else:
@@ -90,8 +100,16 @@ def offline_session(method: str, _session_id: str, _profile: dict):
     """Create a local fixture session that uses only its supplied public context."""
     def request(context):
         fields = context["task"]["goal"]
-        goal = RelationalGoal(fields["source_color"], fields["target_color"], RelationalRule(fields["rule"]))
+        colors = (fields["source_color"], fields["target_color"])
+        rule = RelationalRule(fields["rule"])
+        if context["task"]["family_version"] == COMPOSITION_FAMILY_VERSION:
+            goal = RelationalCompositionGoal(*colors, rule, fields["exclude_reciprocal"])
+        else:
+            goal = RelationalGoal(*colors, rule)
         if method == WEIGHTS:
+            if isinstance(goal, RelationalCompositionGoal):
+                weights = generate_weights(composition_reference_programmer(), goal.envelope(), ROUND_WEIGHT_COUNT).weights
+                return BaselineTurn(weights, Usage(0, 0, 0))
             return BaselineTurn(_round_weights(goal), Usage(0, 0, 0))
         bits = context["observation"]
         scene = Scene(

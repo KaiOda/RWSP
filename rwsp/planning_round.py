@@ -19,6 +19,7 @@ from .planning import (
 from .planning_demo import (
     DEVELOPMENT_GOAL, DEVELOPMENT_SCENARIO, INSTRUCTIONS, _json_bytes, _task_record, offline_constructor,
 )
+from .replay import normalize_elapsed
 
 ROUND_PROTOCOL = "rwsp-planning-round-v1"
 ROUND_CONFIG = ConstructionConfig("local", "planning-round", 1, inference_limit=INFERENCE_WORK)
@@ -212,17 +213,6 @@ def run_round(*, seed: int | None = None, constructor=offline_constructor, seed_
     return _report(attempt, seed_source(128) if seed is None else seed)
 
 
-def _without_elapsed(value: object) -> object:
-    if type(value) is dict:
-        return {
-            key: 0 if key == "elapsed_ns" and type(item) is int and item >= 0 else _without_elapsed(item)
-            for key, item in value.items()
-        }
-    if type(value) in (tuple, list):
-        return [_without_elapsed(item) for item in value]
-    return value
-
-
 def _summary(report: dict) -> dict:
     return {
         "artifact_sha256": report["construction"]["receipt"]["sha256"],
@@ -245,7 +235,9 @@ def replay(report: dict) -> dict:
         if attempt.artifact is None:
             raise ValueError("recorded construction did not freeze an artifact")
         expected = _report(attempt, int(report["manifest"]["seed"], 16))
-        if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
+        if _json_bytes(normalize_elapsed(expected, traverse_tuples=True)) != _json_bytes(
+            normalize_elapsed(report, traverse_tuples=True)
+        ):
             raise ValueError("recorded artifact, manifest, or outcome differs from replay")
     except (KeyError, TypeError, RecursionError) as error:
         raise ValueError("invalid planning round report") from error

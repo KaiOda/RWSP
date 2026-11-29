@@ -11,6 +11,7 @@ from .construction import Usage, is_unavailable
 from .rounds import _totals
 
 PROTOCOL = "rwsp-paired-direct-v1"
+UNAVAILABILITY_PROTOCOL = "rwsp-paired-direct-v2"
 RWSP = "rwsp"
 WEIGHTS = "direct_a_to_c"
 SOLVER = "direct_a_solver"
@@ -125,8 +126,10 @@ def _rate(correct: int, available: int) -> dict:
     return {"numerator": correct, "denominator": available, "rate": correct / available if available else None}
 
 
-def _summary(rows: list[dict], method: str) -> dict:
+def _summary(rows: list[dict], method: str, recursive_unavailability: str | None) -> dict:
     results = [row[method]["result"] for row in rows]
+    if method == RWSP and recursive_unavailability is not None:
+        results = [{**result, "failure": recursive_unavailability} for result in results]
     available = [result for result in results if not is_unavailable(result["failure"])]
     available_instances = (
         sum(result["available_instances"] for result in results) if method == SOLVER
@@ -158,11 +161,18 @@ def _summary(rows: list[dict], method: str) -> dict:
     return summary
 
 
-def _comparison(tasks: Sequence[PairedTask], request, inference_limit: int) -> dict:
+def _comparison(
+    tasks: Sequence[PairedTask], request, inference_limit: int, recursive_unavailability: str | None,
+) -> dict:
     if type(inference_limit) is not int or inference_limit < 0:
         raise ValueError("inference limit must be a nonnegative integer")
     if not tasks or len({task.task_id for task in tasks}) != len(tasks):
         raise ValueError("provide distinct paired tasks")
+    if recursive_unavailability is not None and (
+        type(recursive_unavailability) is not str or not is_unavailable(recursive_unavailability)
+        or any(task.recursive_result["result"]["failure"] != "missing_artifact" for task in tasks)
+    ):
+        raise ValueError("recursive unavailability requires an unavailable construction")
     for task in tasks:
         ids = tuple(instance.instance_id for instance in task.instances)
         if not ids or len(set(ids)) != len(ids):
@@ -171,23 +181,35 @@ def _comparison(tasks: Sequence[PairedTask], request, inference_limit: int) -> d
             raise ValueError("recursive result does not match the paired task ID")
         _check_pairing(task.recursive_result["result"], ids, inference_limit)
     rows = [_compare(task, request, inference_limit) for task in tasks]
+    availability = (
+        {"protocol": PROTOCOL} if recursive_unavailability is None
+        else {"protocol": UNAVAILABILITY_PROTOCOL, "recursive_unavailability": recursive_unavailability}
+    )
     return _json_value({
-        "protocol": PROTOCOL,
+        **availability,
         "budget_profile": {"A": _session_profile(), "C": {"inference_work_limit": inference_limit}},
-        "tasks": rows, "summary": {method: _summary(rows, method) for method in (RWSP, WEIGHTS, SOLVER)},
+        "tasks": rows,
+        "summary": {method: _summary(rows, method, recursive_unavailability) for method in (RWSP, WEIGHTS, SOLVER)},
     })
 
 
 def run_comparison(
-    tasks: Sequence[PairedTask], open_session: SessionFactory, *, inference_limit: int,
+    tasks: Sequence[PairedTask], open_session: SessionFactory, *,
+    inference_limit: int, recursive_unavailability: str | None = None,
 ) -> dict:
     """Open a fresh isolated session per task for weights and per instance for answers."""
-    return _comparison(tasks, lambda *args: _request(open_session, *args), inference_limit)
+    return _comparison(tasks, lambda *args: _request(open_session, *args), inference_limit, recursive_unavailability)
 
 
-def replay_comparison(tasks: Sequence[PairedTask], report: dict, *, inference_limit: int) -> dict:
+def replay_comparison(
+    tasks: Sequence[PairedTask], report: dict, *, inference_limit: int, recursive_unavailability: str | None = None,
+) -> dict:
     """Regrade recorded responses with the caller's pinned family tasks and verified recursive results."""
     try:
+        if report["protocol"] == PROTOCOL:
+            recursive_unavailability = None
+        elif report["protocol"] != UNAVAILABILITY_PROTOCOL:
+            raise ValueError("unsupported paired direct protocol")
         recorded = iter(
             request for row in report["tasks"] for method in (WEIGHTS, SOLVER) for request in row[method]["requests"]
         )
@@ -203,7 +225,7 @@ def replay_comparison(tasks: Sequence[PairedTask], report: dict, *, inference_li
             Usage(**row["usage"])
             return row
 
-        expected = _comparison(tasks, request, inference_limit)
+        expected = _comparison(tasks, request, inference_limit, recursive_unavailability)
         for replayed, saved in zip(expected["tasks"], report["tasks"], strict=True):
             replayed_instances = replayed[WEIGHTS]["result"]["instances"]
             saved_instances = saved[WEIGHTS]["result"]["instances"]

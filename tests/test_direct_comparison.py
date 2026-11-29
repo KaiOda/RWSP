@@ -11,12 +11,26 @@ from rwsp.benchmark import generate_weights
 from rwsp.construction import Usage
 from rwsp.direct import replay_comparison, run_comparison
 from rwsp.relational import (
-    INFERENCE_WORK, WEIGHT_COUNT, RelationalGoal, Scene, evaluate_relational, reference_programmer,
+    COMPOSITION_FAMILY_VERSION, INFERENCE_WORK, ROUND_INFERENCE_WORK, WEIGHT_COUNT, RelationalCompositionGoal,
+    RelationalGoal, RelationalRule, Scene, composition_reference_programmer, evaluate_relational, reference_programmer,
 )
-from rwsp.relational_comparison import paired_task
+from rwsp.relational_comparison import offline_session, paired_task
 
 
 class PairedDirectComparisonTest(unittest.TestCase):
+    def test_composition_adapter_shares_the_new_goal_with_both_direct_methods(self):
+        goal = RelationalCompositionGoal(0, 1, RelationalRule.ALL, True)
+        scenes = (Scene((0, 0, 1, 1), ((0, 2), (1, 3), (3, 1))),)
+        result = evaluate_relational(composition_reference_programmer(), goal, scenes)
+        tasks = (paired_task(goal, scenes, {"task_id": goal.task_id, "result": asdict(result)}),)
+        report = run_comparison(tasks, offline_session, inference_limit=ROUND_INFERENCE_WORK)
+        row, = report["tasks"]
+        self.assertEqual(row["family_version"], COMPOSITION_FAMILY_VERSION)
+        self.assertEqual(row["direct_a_solver"]["requests"][0]["response"], [0])
+        self.assertTrue(row["direct_a_to_c"]["result"]["exact_success"])
+        self.assertTrue(row["direct_a_solver"]["result"]["exact_success"])
+        self.assertEqual(replay_comparison(tasks, report, inference_limit=ROUND_INFERENCE_WORK), report)
+
     def test_relational_round_cli_replays_the_frozen_artifact_and_all_three_methods(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "direct.json"

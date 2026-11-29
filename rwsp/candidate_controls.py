@@ -64,7 +64,10 @@ def _relational_set(goal: relational.RelationalGoal, scene: relational.Scene) ->
         relational.RelationalRule.ALL: has_other,
         relational.RelationalRule.UNLESS: has_reciprocal_other,
     }
-    return tuple(sorted((sources & has_match) - excluded[goal.rule]))
+    exceptions = excluded[goal.rule]
+    if isinstance(goal, relational.RelationalCompositionGoal) and goal.exclude_reciprocal:
+        exceptions = exceptions | {source for source, target in links if target in targets and (target, source) in links}
+    return tuple(sorted((sources & has_match) - exceptions))
 
 
 def _nearest(goal: relational.RelationalGoal, scene: relational.Scene) -> tuple[int, ...]:
@@ -228,8 +231,8 @@ def _outcomes(result) -> dict:
             outcome = {"output": row.actions, "failure": row.failure, "objective_gap": row.objective_gap}
         else:
             failure = row.failure
-            if isinstance(row, relational.RelationalInstanceResult) and failure is None and row.observed != row.expected:
-                failure = "selection_mismatch"
+            if isinstance(row, relational.RelationalInstanceResult):
+                failure = relational.selection_failure(row.observed, row.expected, failure)
             outcome = {"output": row.observed, "failure": failure}
         outcomes[row.instance_id] = outcome
     return outcomes
@@ -239,8 +242,8 @@ def _reference_outcome(row: dict, task: MixedTask) -> dict:
     field = "actions" if task.family == "planning" else "observed"
     output = row[field]
     failure = row["failure"]
-    if task.family == "relational" and failure is None and output != row["expected"]:
-        failure = "selection_mismatch"
+    if task.family == "relational":
+        failure = relational.selection_failure(output, row["expected"], failure)
     return {"output": tuple(output) if output is not None else None, "failure": failure}
 
 

@@ -13,6 +13,7 @@ from .neural import FrozenProgrammer, Matrix, SparseAffine, Vector, dot, relu
 
 FAMILY_VERSION = "rwsp-relational-selection-v1"
 ROUND_FAMILY_VERSION = "rwsp-relational-selection-v2"
+COMPOSITION_FAMILY_VERSION = "rwsp-relational-selection-v3"
 ENTITY_COUNT = 4
 LINKS = tuple((i, j) for i in range(ENTITY_COUNT) for j in range(ENTITY_COUNT) if i != j)
 HIDDEN_WEIGHT_COUNT = 4 * len(LINKS)
@@ -56,6 +57,27 @@ class RelationalGoal:
     @property
     def task_id(self) -> str:
         return "relational-" + sha256(bytes(self.envelope().encoded())).hexdigest()
+
+
+@dataclass(frozen=True)
+class RelationalCompositionGoal(RelationalGoal):
+    exclude_reciprocal: bool = False
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.rule not in (RelationalRule.COLOR, RelationalRule.ANY, RelationalRule.ALL):
+            raise ValueError("composition goals require a color, any, or all rule")
+        if type(self.exclude_reciprocal) is not bool or (
+            self.rule is RelationalRule.COLOR and self.exclude_reciprocal
+        ):
+            raise ValueError("the reciprocal exception applies only to quantified goals")
+
+    def envelope(self) -> TaskEnvelope:
+        rules = (RelationalRule.COLOR, RelationalRule.ANY, RelationalRule.ALL)
+        return TaskEnvelope(RELATIONAL, (
+            self.source_color, self.target_color, *(int(self.rule is rule) for rule in rules),
+            int(self.exclude_reciprocal), 1,
+        ))
 
 
 @dataclass(frozen=True)
@@ -105,6 +127,10 @@ def relational_expected(goal: RelationalGoal, scene: Scene) -> tuple[int, ...]:
                 (target, source) in scene.links for target in neighbors - matches
             ):
                 continue
+            if isinstance(goal, RelationalCompositionGoal) and goal.exclude_reciprocal and any(
+                (target, source) in scene.links for target in matches
+            ):
+                continue
         selected.append(source)
     return tuple(selected)
 
@@ -113,10 +139,17 @@ def relational_matches(values: object, goal: RelationalGoal, scene: Scene) -> bo
     return _matches(values, relational_expected(goal, scene))
 
 
-def _matches(values: object, expected: tuple[int, ...]) -> bool:
+def _matches(values: object, expected: tuple[int, ...] | list[int]) -> bool:
     if type(values) not in (tuple, list) or any(type(value) is not int for value in values):
         return False
     return set(values) == set(expected)
+
+
+def selection_failure(
+    observed: object, expected: tuple[int, ...] | list[int], failure: str | None,
+) -> str | None:
+    """Report a recorded execution failure or a semantic selection mismatch."""
+    return failure or (None if _matches(observed, expected) else "selection_mismatch")
 
 
 def _predict(weights: Vector, observation: tuple[int, ...]) -> tuple[int, ...]:
@@ -265,17 +298,26 @@ def reference_programmer() -> FrozenProgrammer:
     return FrozenProgrammer((SparseAffine(pair * len(LINKS) + readout * ENTITY_COUNT),))
 
 
-def round_reference_rows() -> Matrix:
-    """Map the v2 goal fields to C weights with one sparse affine layer."""
+def _quantified_reference_rows(reciprocal: Matrix) -> Matrix:
     pair = (
         (-1, 2, 2), (1,), (0,), (0, 2, -1),  # Matching target and outgoing link.
         (1, 2, -2), (1,), (0,), (-1, 2, 1),  # Nonmatching target and outgoing link.
-        (1, 2, -2), (1,), (1,), (-2, 2, 1),  # Nonmatching target and reciprocal links.
-    )
+    ) + reciprocal
     neighbor = ((1, 3, -1), (0, 5, -3), (0, 6, -3))
     readout = ((-4, 1, 8),) + neighbor * (ENTITY_COUNT - 1) + ((0, 1, -4, 3, 1),)
     return pair * len(LINKS) + readout * ENTITY_COUNT
 
 
+def round_reference_rows() -> Matrix:
+    """Map v2 goal fields to C weights with one sparse affine layer."""
+    return _quantified_reference_rows(((1, 2, -2), (1,), (1,), (-2, 2, 1)))
+
+
 def round_reference_programmer() -> FrozenProgrammer:
     return FrozenProgrammer((SparseAffine(round_reference_rows()),))
+
+
+def composition_reference_programmer() -> FrozenProgrammer:
+    """Generate the v3 specialist by composing quantifier and exception coefficients."""
+    reciprocal_matching = ((-1, 2, 2), (1,), (1,), (-1, 2, -1))
+    return FrozenProgrammer((SparseAffine(_quantified_reference_rows(reciprocal_matching)),))

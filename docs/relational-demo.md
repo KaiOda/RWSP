@@ -9,6 +9,23 @@ python -m rwsp.benchmark replay relational-round.json
 
 Both commands print the frozen artifact and manifest digests, exact task and instance counts overall and by tier, and the scores from swapping the paired tasks' weights. The reference solves all four tasks and all 32 task-scene cases. The report records the construction receipt, the versioned manifest, each task's generated weight digest and work, and the expected and observed entity sets. Replay freezes the recorded submission locally, redraws the manifest from the recorded seed, and verifies the full report, including both weight swaps. It recomputes work and scores while allowing elapsed times to differ.
 
+## Version 3 composition split
+
+Use the version 3 fixture to evaluate rules that combine quantification and a reciprocal exception.
+
+```sh
+python -m rwsp.benchmark run relational-composition.json --composition-round --seed 42
+python -m rwsp.benchmark replay relational-composition.json
+```
+
+`rwsp-relational-fixture-v3` publishes worked goals for `color` and `any`, both with the exception disabled. The public contract explains the primitives. The private draw uses four tasks in order: `color`, `any` with the exception, `all`, and `all` with the exception. The same color pair can appear in development and in a held-out composition. The reciprocal exception excludes a source whenever an outgoing target of the specified target color links back to it. Under `all`, the source must still have an outgoing link and every outgoing target must have that color.
+
+`rwsp-relational-selection-v3` uses family ID 1, the two colors, and rule bits in `color`, `any`, `all` order. Index 6 is the exception bit, index 7 is the version marker 1, and indices 8 through 24 are zero. The specialist uses the same 188-weight layout and 228-unit per-scene limit as v2. The v3 reference detects reciprocal matching targets in one of the three pair rows. The interpreter walks links directly to check the quantifier and exception independently.
+
+Each task has eight fresh scenes. The two exception tasks share a batch whose first scene makes the quantifier affect the selected set. The plain `all` batch begins with a scene where applying the exception would shrink the selected set. The sampler checks for distinct observed signatures across all six public and held-out goals using the union of their scenes. A distinct signature supplies a concrete witness that two goals differ. The reference solves all 32 task-scene cases, and swapping the two exception specialists fails in both directions.
+
+A later mixed protocol can use `rwsp.relational_demo.composition_development_tasks()`, `draw_relational_composition_round(seed)`, `composition_tier(goal)`, and `COMPOSITION_FAMILY_INSTRUCTIONS`. `rwsp.relational` supplies `RelationalCompositionGoal`, `composition_reference_programmer()`, and the shared evaluator and interpreter. `rwsp.relational_comparison.paired_task` handles direct comparisons under the v3 contract. Existing mixed protocols and relational v1 and v2 use their original contracts.
+
 ## Version 2 task and split contract
 
 In `rwsp-relational-selection-v2`, a scene contains four indexed entities with binary colors and up to 12 distinct directed links. Self-links are outside the schema. The goal specifies binary source and target colors and one rule. The interpreter selects sources of the specified source color using the following conditions.

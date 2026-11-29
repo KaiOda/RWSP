@@ -3,20 +3,70 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 from rwsp.benchmark import GRAPH, RELATIONAL, TaskEnvelope, generate_weights
 from rwsp.construction import ConstructorTurn
-from rwsp.neural import Affine, FrozenProgrammer, SparseAffine
+from rwsp.neural import Affine, FrozenProgrammer, SparseAffine, dump_programmer
 from rwsp.relational import (
-    INFERENCE_WORK, ROUND_INFERENCE_WORK, ROUND_WEIGHT_COUNT, WEIGHT_COUNT, RelationalGoal, RelationalRule,
-    Scene, evaluate_relational, reference_programmer, relational_matches, round_reference_programmer,
-    round_reference_rows, score_relational,
+    INFERENCE_WORK, ROUND_INFERENCE_WORK, ROUND_WEIGHT_COUNT, WEIGHT_COUNT, RelationalCompositionGoal,
+    RelationalGoal, RelationalRule, Scene, composition_reference_programmer, evaluate_relational,
+    reference_programmer, relational_matches, round_reference_programmer, round_reference_rows, score_relational,
 )
 from rwsp.relational_demo import offline_constructor, replay, run_fixture
 
 
 class RelationalFixtureTest(unittest.TestCase):
+    def test_historical_split_fixtures_keep_their_evidence_at_seed_42(self):
+        def without_timings(value):
+            if type(value) is dict:
+                return {key: 0 if key == "elapsed_ns" else without_timings(item) for key, item in value.items()}
+            if type(value) in (list, tuple):
+                return [without_timings(item) for item in value]
+            return value
+
+        for full_round, expected in (
+            (False, "07319d30659dda0b51ca7c89e73c8eb52f9967a0791ed9baf007939b511a7e7c"),
+            (True, "b0e182fd56c934e12941c49d7170b4566b31a2ddda5e5b8c5888ac9e3ae49485"),
+        ):
+            with self.subTest(full_round=full_round):
+                report = run_fixture(seed=42, full_round=full_round)
+                fixture = json.dumps(without_timings(report), sort_keys=True, separators=(",", ":")).encode("ascii")
+                self.assertEqual(sha256(fixture).hexdigest(), expected)
+                self.assertTrue(replay(json.loads(fixture))["exact_success"])
+
+    def test_composition_round_freezes_before_drawing_unworked_rules(self):
+        contexts = []
+
+        def constructor(context):
+            contexts.append(context)
+            return offline_constructor(context)
+
+        def seed_source(bits):
+            self.assertEqual((len(contexts), bits), (1, 128))
+            return 42
+
+        report = run_fixture(
+            protocol="rwsp-relational-fixture-v3", constructor=constructor, seed_source=seed_source,
+        )
+        public = contexts[0]["development_tasks"]
+        self.assertEqual({(row["goal"]["rule"], row["goal"]["exclude_reciprocal"]) for row in public.values()}, {
+            ("color", False), ("any", False),
+        })
+        heldout = report["manifest"]["tasks"]
+        self.assertEqual([(row["goal"]["rule"], row["goal"]["exclude_reciprocal"]) for row in heldout], [
+            ("color", False), ("any", True), ("all", False), ("all", True),
+        ])
+        public_scenes = {scene["instance_id"] for row in public.values() for scene in row["instances"]}
+        for task in heldout:
+            self.assertEqual(task["family_version"], "rwsp-relational-selection-v3")
+            self.assertNotIn(task["task_id"], public)
+            self.assertTrue(public_scenes.isdisjoint(scene["instance_id"] for scene in task["instances"]))
+        self.assertEqual(replay(json.loads(json.dumps(report)))["correct_instances"], 32)
+        self.assertTrue(all(not swap["result"]["exact_success"] for swap in report["result"]["weight_swaps"]))
+
     def test_offline_round_replays_exact_and_instance_outcomes_for_every_tier(self):
         with tempfile.TemporaryDirectory() as temporary:
             report = Path(temporary) / "round.json"
@@ -149,6 +199,30 @@ class RelationalFixtureTest(unittest.TestCase):
 
 
 class RelationalEvaluationTest(unittest.TestCase):
+    def test_composed_quantifier_and_exception_both_affect_specialist_behavior(self):
+        mixed = Scene((0, 0, 1, 1), ((0, 2), (0, 1), (1, 2), (2, 1)))
+        all_match = Scene((0, 0, 1, 1), ((0, 2), (1, 3), (3, 1)))
+        programmer = composition_reference_programmer()
+        for rule, exception, expected in (
+            (RelationalRule.ANY, False, ((0, 1), (0, 1))),
+            (RelationalRule.ALL, False, ((1,), (0, 1))),
+            (RelationalRule.ANY, True, ((0,), (0,))),
+            (RelationalRule.ALL, True, ((), (0,))),
+        ):
+            with self.subTest(rule=rule, exception=exception):
+                goal = RelationalCompositionGoal(0, 1, rule, exception)
+                result = evaluate_relational(programmer, goal, (mixed, all_match))
+                self.assertTrue(result.exact_success)
+                self.assertEqual(tuple(row.expected for row in result.instances), expected)
+                self.assertEqual(tuple(row.observed for row in result.instances), expected)
+
+    def test_generation_timing_includes_validation_when_work_budget_blocks_execution(self):
+        artifact = dump_programmer(reference_programmer())
+        with patch("rwsp.benchmark.perf_counter_ns", side_effect=(100, 130)):
+            result = generate_weights(artifact, RelationalGoal(0, 1).envelope(), WEIGHT_COUNT, generation_limit=0)
+        self.assertEqual(result.failure, "generation_budget")
+        self.assertEqual((result.generation.work_used, result.generation.elapsed_ns), (0, 30))
+
     def test_one_frozen_programmer_generates_each_rule_on_the_same_scene(self):
         scene = Scene((0, 0, 0, 1), ((0, 1), (0, 3), (1, 0), (1, 3), (2, 1), (3, 1)))
         no_match = Scene((0, 1, 0, 1), ((0, 1),))

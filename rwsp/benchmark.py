@@ -67,14 +67,16 @@ def generate_weights(
         raise ValueError("generation limit must be a nonnegative integer")
     if programmer is None:
         return WeightGeneration(failure="missing_artifact")
+    started = perf_counter_ns()
     try:
         frozen, work = validate_programmer(programmer)
     except InvalidProgrammer:
         return WeightGeneration(failure="invalid_artifact")
     if work > generation_limit:
-        return WeightGeneration(failure="generation_budget", generation=StageMeasurement(0, generation_limit, 0))
+        return WeightGeneration(
+            failure="generation_budget", generation=StageMeasurement(0, generation_limit, perf_counter_ns() - started),
+        )
 
-    started = perf_counter_ns()
     values = run(frozen, envelope.encoded())
     generation = StageMeasurement(work, generation_limit, perf_counter_ns() - started)
     try:

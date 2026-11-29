@@ -5,9 +5,10 @@ import json
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, replace
+from hashlib import sha256
 from pathlib import Path
 
-from . import graph, graph_round, mixed_round, planning, planning_demo
+from . import graph, graph_round, mixed_round, planning, planning_demo, relational
 from .baselines import _per_task, _price_local
 from .construction import Usage, is_unavailable
 from .direct import PairedInstance, PairedTask, RWSP, SOLVER, WEIGHTS, SessionFactory, replay_comparison, run_comparison
@@ -15,7 +16,8 @@ from .neural import is_finite_number, unique_fields
 from .relational_comparison import offline_session, paired_task as relational_pair
 from .rounds import _totals, _uncertainty
 
-PROTOCOL = "rwsp-mixed-report-v1"
+HISTORICAL_PROTOCOL = "rwsp-mixed-report-v1"
+PROTOCOL = "rwsp-mixed-report-v2"
 METHODS = (RWSP, WEIGHTS, SOLVER)
 UNCERTAINTY_METRICS = ("exact_tasks", "correct_instances")
 type Pairing = Callable[[mixed_round.MixedTask, dict], PairedTask]
@@ -139,23 +141,30 @@ def run_direct_comparison(
         task_ids is not None and len(selected) != len(task_ids)
     ):
         raise ValueError("select distinct task IDs from the recorded manifest")
-    limit = attempt["construction"]["public_context"]["config"]["inference_limit"]
+    audit = attempt["construction"]
+    limit = audit["public_context"]["config"]["inference_limit"]
+    unavailable = audit["failure"] if is_unavailable(audit["failure"]) else None
     pairs = [(task, _paired_task(task, scored, families))
              for task, scored in zip(tasks, attempt["tasks"], strict=True) if task.task_id in selected]
-    return {task.task_id: run_comparison((paired,), open_session, inference_limit=min(limit, task.inference_limit))
-            for task, paired in pairs}
+    return {task.task_id: run_comparison(
+        (paired,), open_session, inference_limit=min(limit, task.inference_limit), recursive_unavailability=unavailable,
+    ) for task, paired in pairs}
 
 
 def _rate(numerator: int, denominator: int) -> dict:
     return {"numerator": numerator, "denominator": denominator, "rate": numerator / denominator if denominator else None}
 
 
-def _outcome(task: dict, result: dict | None = None, requests=(), *, unavailable: str | None = None) -> dict:
+def _outcome(
+    task: dict, result: dict | None = None, requests=(), *,
+    unavailable: str | None = None, direct_budget: dict | None = None, generation_scheduled: bool = False,
+) -> dict:
     if result is not None and is_unavailable(result["failure"]):
         unavailable = result["failure"]
     return {
         "task": task, "result": result, "requests": requests,
         "observed": result is not None and unavailable is None, "unavailability": unavailable,
+        "direct_budget": direct_budget, "generation_scheduled": generation_scheduled,
     }
 
 
@@ -163,7 +172,7 @@ def _coverage(planned: int, scheduled: int, observed: int) -> dict:
     return {"planned": planned, "scheduled": scheduled, "observed": observed, "unavailable": scheduled - observed}
 
 
-def _scores(rows: list[dict], method: str) -> dict:
+def _scores(rows: list[dict], method: str, *, legacy: bool) -> dict:
     scheduled = [row for row in rows if row["result"] is not None]
     observed = [row["result"] for row in scheduled if row["observed"]]
     if method == SOLVER:
@@ -172,6 +181,12 @@ def _scores(rows: list[dict], method: str) -> dict:
     else:
         instances = sum(result["total_instances"] for result in observed)
         correct = sum(result["correct_instances"] for result in observed)
+    generations = observed
+    coverage = {}
+    if method == RWSP and not legacy:
+        eligible = [row for row in scheduled if row["generation_scheduled"]]
+        generations = [row["result"] for row in eligible if row["observed"]]
+        coverage["generation_coverage"] = _coverage(len(rows), len(eligible), len(generations))
     score = {
         "task_coverage": _coverage(len(rows), len(scheduled), len(observed)),
         "instance_coverage": _coverage(
@@ -181,8 +196,9 @@ def _scores(rows: list[dict], method: str) -> dict:
         "exact_tasks": _rate(sum(result["exact_success"] for result in observed), len(observed)),
         "correct_instances": _rate(correct, instances),
         "valid_generations": None if method == SOLVER else _rate(
-            sum(result["generation_success"] for result in observed), len(observed),
+            sum(result["generation_success"] for result in generations), len(generations),
         ),
+        **coverage,
         "task_failures": dict(Counter(
             (row["result"]["failure"] or "behavior_mismatch")
             for row in scheduled if row["observed"] and not row["result"]["exact_success"]
@@ -202,7 +218,7 @@ def _statuses(failures) -> dict:
     return dict(Counter(failure or "ok" for failure in failures))
 
 
-def _stages(constructions: list[dict], rows: list[dict], method: str) -> dict:
+def _stages(constructions: list[dict], rows: list[dict], method: str, *, legacy: bool) -> dict:
     scheduled = [row for row in rows if row["result"] is not None]
     results = [row["result"] for row in scheduled]
     if method == RWSP:
@@ -224,26 +240,37 @@ def _stages(constructions: list[dict], rows: list[dict], method: str) -> dict:
     local_usage = {field: 0 for field in Usage.__dataclass_fields__}
     b = c = None
     if method == RWSP:
-        generations = [result for result in results if result.get("generation") is not None]
+        attempted = results if legacy else [row["result"] for row in scheduled if row["generation_scheduled"]]
+        generations = [result for result in attempted if result["generation"] is not None]
         b = {
             **local_usage,
-            "statuses": _statuses(None if result["generation_success"] else result["failure"] for result in generations),
+            "statuses": _statuses(
+                None if result["generation_success"] else result["failure"]
+                for result in (generations if legacy else attempted)
+            ),
             "artifact_bytes": _totals(
                 (audit["receipt"]["size_bytes"] for audit in constructions if audit["receipt"]), len(constructions),
             ),
             **{
-                field: _totals((result["generation"][field] for result in generations), len(results))
+                field: _totals((result["generation"][field] for result in generations), len(attempted))
                 for field in ("work_used", "elapsed_ns")
             },
         }
     if method != SOLVER:
-        inferences = [instance for result in results for instance in result["instances"]]
+        inferences = [
+            (row["task"]["family"], instance) for row in scheduled for instance in row["result"]["instances"]
+        ]
         c = {
             **local_usage,
-            "statuses": _statuses(instance["failure"] for instance in inferences),
+            "statuses": _statuses(
+                instance["failure"] if legacy or family != "relational" else relational.selection_failure(
+                    instance["observed"], instance["expected"], instance["failure"],
+                )
+                for family, instance in inferences
+            ),
             "artifact_bytes": _totals((), len(results)),
             **{
-                field: _totals((instance["inference"][field] for instance in inferences),
+                field: _totals((instance["inference"][field] for _, instance in inferences),
                                sum(result["total_instances"] for result in results))
                 for field in ("work_used", "elapsed_ns")
             },
@@ -251,7 +278,7 @@ def _stages(constructions: list[dict], rows: list[dict], method: str) -> dict:
     return {"A": a, "B": b, "C": c}
 
 
-def _method_summary(attempts: list[dict], method: str) -> dict:
+def _method_summary(attempts: list[dict], method: str, *, legacy: bool) -> dict:
     rows = [row for attempt in attempts for row in attempt["methods"][method]]
     constructions = [attempt["construction"] for attempt in attempts] if method == RWSP else []
     families = defaultdict(list)
@@ -263,8 +290,8 @@ def _method_summary(attempts: list[dict], method: str) -> dict:
         for row in family_rows:
             tiers[row["task"]["tier"]].append(row)
         by_family[family] = {
-            **_scores(family_rows, method),
-            "by_tier": {tier: _scores(tier_rows, method) for tier, tier_rows in tiers.items()},
+            **_scores(family_rows, method, legacy=legacy),
+            "by_tier": {tier: _scores(tier_rows, method, legacy=legacy) for tier, tier_rows in tiers.items()},
         }
     observed = [audit for audit in constructions if not is_unavailable(audit["failure"])]
     return {
@@ -274,9 +301,9 @@ def _method_summary(attempts: list[dict], method: str) -> dict:
         "valid_constructions": _rate(sum(audit["receipt"] is not None for audit in observed), len(observed))
         if method == RWSP else None,
         "construction_failures": dict(Counter(audit["failure"] for audit in constructions if audit["failure"])),
-        "overall": _scores(rows, method),
+        "overall": _scores(rows, method, legacy=legacy),
         "by_family": by_family,
-        "stages": _stages(constructions, rows, method),
+        "stages": _stages(constructions, rows, method, legacy=legacy),
     }
 
 
@@ -305,23 +332,49 @@ def _prepare_round(source: dict, families: Mapping[str, Pairing]) -> dict:
         tasks = zip(manifest["tasks"], attempt["tasks"], strict=True)
         methods = {method: [] for method in METHODS}
         for task, scored in tasks:
-            methods[RWSP].append(_outcome(task, scored["result"], unavailable=unavailable))
+            methods[RWSP].append(_outcome(
+                task, scored["result"], unavailable=unavailable, generation_scheduled=audit["receipt"] is not None,
+            ))
             direct = None
+            budget = None
             if task["task_id"] in by_task:
                 spec = pinned[task["task_id"]]
                 paired = _paired_task(spec, scored, families)
-                direct, = replay_comparison(
+                verified = replay_comparison(
                     (paired,), by_task[task["task_id"]], inference_limit=min(limit, spec.inference_limit),
-                )["tasks"]
+                    recursive_unavailability=unavailable,
+                )
+                direct, = verified["tasks"]
+                budget = verified["budget_profile"]
             for method in (WEIGHTS, SOLVER):
                 evidence = direct[method] if direct is not None else {}
-                methods[method].append(_outcome(task, evidence.get("result"), evidence.get("requests", ())))
+                methods[method].append(_outcome(
+                    task, evidence.get("result"), evidence.get("requests", ()), direct_budget=budget,
+                ))
         attempts.append({"attempt_id": attempt["attempt_id"], "construction": audit, "methods": methods})
     return {
         "budget_profile": profile, "manifest_sha256": recursive["manifest_sha256"], "attempts": attempts,
         "benchmark_protocol": recursive["protocol"],
         "configuration": attempts[0]["construction"]["public_context"]["config"],
     }
+
+
+def _reject_duplicate_executions(rounds: list[dict]) -> None:
+    owners = {}
+    for round_ in rounds:
+        profile = round_["budget_profile"]
+        manifest = round_["manifest_sha256"]
+        for attempt in round_["attempts"]:
+            methods = attempt["methods"]
+            evidence = [(RWSP, attempt["construction"], [row["result"] for row in methods[RWSP]])]
+            evidence.extend(
+                (method, row["task"]["task_id"], row["requests"])
+                for method in (WEIGHTS, SOLVER) for row in methods[method] if row["result"] is not None
+            )
+            for record in evidence:
+                digest = sha256(_json((manifest, record)).encode("ascii")).digest()
+                if owners.setdefault(digest, profile) != profile:
+                    raise ValueError("duplicate execution evidence across budget profiles")
 
 
 def _distribution(values) -> dict:
@@ -331,11 +384,11 @@ def _distribution(values) -> dict:
     }
 
 
-def _round_summary(round_: dict) -> dict:
+def _round_summary(round_: dict, *, legacy: bool) -> dict:
     attempts = [{
         "attempt_id": attempt["attempt_id"],
         "construction_failure": attempt["construction"]["failure"],
-        "methods": {method: _scores(attempt["methods"][method], method) for method in METHODS},
+        "methods": {method: _scores(attempt["methods"][method], method, legacy=legacy) for method in METHODS},
     } for attempt in round_["attempts"]]
     return {
         "manifest_sha256": round_["manifest_sha256"], "attempts": attempts,
@@ -374,7 +427,26 @@ def _cost(rows: list[dict], method: str, audit: dict, local_rate: float | None) 
     }
 
 
-def _cost_curves(rounds: list[dict], target: float, local_rate: float | None) -> tuple[list[dict], list[dict]]:
+def _resource_profile(configuration: dict, rows: list[dict], method: str) -> dict:
+    if method == RWSP:
+        return {
+            "A": {field: configuration[field] for field in ("provider", "model", "max_actions")},
+            "B": {"generation_work_limit": configuration["generation_limit"]},
+            "C": {"inference_work_limits": [
+                min(configuration["inference_limit"], row["task"]["inference_limit"]) for row in rows
+            ]},
+        }
+    profile = {"A": rows[0]["direct_budget"]["A"]}
+    if method == WEIGHTS:
+        profile["C"] = {"inference_work_limits": [
+            row["direct_budget"]["C"]["inference_work_limit"] for row in rows
+        ]}
+    return profile
+
+
+def _cost_curves(
+    rounds: list[dict], target: float, local_rate: float | None, *, legacy: bool,
+) -> tuple[list[dict], list[dict]]:
     catalog = defaultdict(dict)
     amortized = []
     for round_ in rounds:
@@ -392,9 +464,11 @@ def _cost_curves(rounds: list[dict], target: float, local_rate: float | None) ->
                     points.append(point)
                     catalog[identity["manifest_sha256"], task_ids][
                         identity["budget_profile"], attempt["attempt_id"], method
-                    ] = {**group, "method": method, "exact_tasks": point["exact_tasks"], **{
-                        metric: _complete_sum(point[metric].values()) for metric in ("elapsed_ns", "estimated_usd")
-                    }}
+                    ] = {
+                        **group, "method": method, "exact_tasks": point["exact_tasks"],
+                        "resource_profile": _resource_profile(round_["configuration"], rows[:count], method),
+                        **{metric: _complete_sum(point[metric].values()) for metric in ("elapsed_ns", "estimated_usd")},
+                    }
                 return points
 
             methods = attempt["methods"]
@@ -426,13 +500,17 @@ def _cost_curves(rounds: list[dict], target: float, local_rate: float | None) ->
                 })
 
     matched = []
+    fields = ("budget_profile", "attempt_id", "method", "exact_tasks")
+    if not legacy:
+        fields += ("resource_profile",)
     for (manifest, task_ids), group in catalog.items():
         for metric in ("elapsed_ns", "estimated_usd"):
-            costs = [{key: row[key] for key in ("budget_profile", "attempt_id", "method", "exact_tasks")}
+            costs = [{key: row[key] for key in fields}
                      | {"cost": row[metric]} for row in group.values() if row[metric] is not None]
             for budget in sorted({row["cost"] for row in costs}):
                 affordable = [row for row in costs if row["cost"] <= budget]
-                if len({(row["budget_profile"], row["method"]) for row in affordable}) >= 2:
+                profile = "budget_profile" if legacy else "resource_profile"
+                if len({(_json(row[profile]), row["method"]) for row in affordable}) >= 2:
                     matched.append({
                         "manifest_sha256": manifest, "task_ids": list(task_ids), "metric": metric,
                         "budget": budget, "operating_points": affordable,
@@ -440,11 +518,11 @@ def _cost_curves(rounds: list[dict], target: float, local_rate: float | None) ->
     return amortized, matched
 
 
-def build_report(
-    rounds: Sequence[dict], *, target_accuracy: float = 1.0, local_cost_per_second_usd: float | None = None,
-    paired_families: Mapping[str, Pairing] | None = None,
+def _build_report(
+    rounds: Sequence[dict], *, target_accuracy: float, local_cost_per_second_usd: float | None,
+    paired_families: Mapping[str, Pairing] | None, protocol: str,
 ) -> dict:
-    """Verify the recorded rounds and summarize all scheduled outcomes and measurements."""
+    legacy = protocol == HISTORICAL_PROTOCOL
     if not is_finite_number(target_accuracy) or not 0 <= target_accuracy <= 1:
         raise ValueError("target accuracy must be between zero and one")
     if local_cost_per_second_usd is not None and (
@@ -457,33 +535,46 @@ def build_report(
     by_profile = defaultdict(list)
     families = _pairings(paired_families)
     prepared = [_prepare_round(source, families) for source in sources]
+    if not legacy:
+        _reject_duplicate_executions(prepared)
     for round_ in prepared:
         by_profile[round_["budget_profile"]].append(round_)
     profiles = []
     for name, group in by_profile.items():
         config = group[0]["configuration"]
-        protocol = group[0]["benchmark_protocol"]
-        if any(round_["configuration"] != config or round_["benchmark_protocol"] != protocol for round_ in group):
+        benchmark_protocol = group[0]["benchmark_protocol"]
+        if any(round_["configuration"] != config or round_["benchmark_protocol"] != benchmark_protocol for round_ in group):
             raise ValueError("a budget profile must pin one construction configuration and benchmark protocol")
         if len({round_["manifest_sha256"] for round_ in group}) != len(group):
             raise ValueError("include each manifest once per budget profile")
         attempts = [attempt for round_ in group for attempt in round_["attempts"]]
-        round_summaries = [_round_summary(round_) for round_ in group]
+        round_summaries = [_round_summary(round_, legacy=legacy) for round_ in group]
         profiles.append({
-            "budget_profile": name, "configuration": config, "benchmark_protocol": protocol,
-            "methods": {method: _method_summary(attempts, method) for method in METHODS},
+            "budget_profile": name, "configuration": config, "benchmark_protocol": benchmark_protocol,
+            "methods": {method: _method_summary(attempts, method, legacy=legacy) for method in METHODS},
             "rounds": round_summaries,
             "round_uncertainty": {method: {
                 metric: _distribution(round_["attempt_uncertainty"][method][metric]["mean"] for round_ in round_summaries)
                 for metric in UNCERTAINTY_METRICS
             } for method in METHODS},
         })
-    amortized, matched = _cost_curves(prepared, target_accuracy, local_cost_per_second_usd)
+    amortized, matched = _cost_curves(prepared, target_accuracy, local_cost_per_second_usd, legacy=legacy)
     return {
-        "protocol": PROTOCOL, "rounds": sources,
+        "protocol": protocol, "rounds": sources,
         "options": {"target_accuracy": target_accuracy, "local_cost_per_second_usd": local_cost_per_second_usd},
         "summary": {"profiles": profiles, "amortized": amortized, "matched_cost": matched},
     }
+
+
+def build_report(
+    rounds: Sequence[dict], *, target_accuracy: float = 1.0, local_cost_per_second_usd: float | None = None,
+    paired_families: Mapping[str, Pairing] | None = None,
+) -> dict:
+    """Verify the recorded rounds and summarize all scheduled outcomes and measurements."""
+    return _build_report(
+        rounds, target_accuracy=target_accuracy, local_cost_per_second_usd=local_cost_per_second_usd,
+        paired_families=paired_families, protocol=PROTOCOL,
+    )
 
 
 def _json(document: object) -> str:
@@ -493,9 +584,10 @@ def _json(document: object) -> str:
 def replay(report: dict, *, paired_families: Mapping[str, Pairing] | None = None) -> dict:
     """Regrade saved outcomes and reject changes to the derived report."""
     try:
-        if report["protocol"] != PROTOCOL:
+        protocol = report["protocol"]
+        if protocol not in (HISTORICAL_PROTOCOL, PROTOCOL):
             raise ValueError("unsupported mixed report protocol")
-        expected = build_report(report["rounds"], paired_families=paired_families, **report["options"])
+        expected = _build_report(report["rounds"], paired_families=paired_families, protocol=protocol, **report["options"])
         if _json(report) != _json(expected):
             raise ValueError("mixed report summary differs from replay")
     except (AttributeError, KeyError, RecursionError, TypeError) as error:
