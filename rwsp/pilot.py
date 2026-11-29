@@ -1,0 +1,302 @@
+"""Run the pinned strict frontier pilot with a shared private round."""
+
+import argparse
+import json
+import os
+from dataclasses import asdict, replace
+from datetime import UTC, datetime
+from hashlib import sha256
+from http.client import HTTPException, HTTPSConnection
+from pathlib import Path
+
+from .baselines import BaselineTurn, run_comparison
+from .calibration import calibration_manifest, controls_pass, evaluate_controls
+from .construction import ConstructionConfig, ConstructorTurn, Usage, run_construction
+from .hypernetwork import evaluate_hypernetwork, train_hypernetwork
+from .manifest import draw_evaluation_manifest, load_manifest, save_manifest
+from .rounds import run_round
+
+MODELS = ("gemini-4-carbon", "gemini-4-argon")
+ATTEMPTS_PER_MODEL = 2
+ACTIONS_PER_ATTEMPT = 2
+OUTPUT_TOKENS = {"construction": 8192, "direct_a_to_c": 1800, "direct_a_solver": 900}
+HOST = "generativelanguage.googleapis.com"
+ENDPOINT = "/v1/interactions"
+TIMEOUT_SECONDS = 240
+SPEND_CAP = 2_000_000  # USD millionths
+GUARD_RATES = (4, 20)  # USD per million tokens
+INPUT_MARGIN_TOKENS = 1024
+
+ACTION_PROMPT = (
+    "Return exactly one complete JSON action described in instructions. Use compact JSON, "
+    "with literal numeric rows, so the artifact fits in one reply. On the last available "
+    "action, submit your final graph. The previous reply, if any, is supplied as data."
+)
+DIRECT_PROMPTS = {
+    "direct_a_to_c": (
+        "Return only a JSON array of 268 finite numeric weights for the circuit below. "
+        "Use eight fixed slots, one per gate, with unused slots padded. The fresh input "
+        "assignment initializes signal wires 0 to 3 and wires 4 to 11 start at zero. "
+        "Gate slots are topologically ordered and write wires 4 to 11. Per slot, emit "
+        "two consecutive vectors of 12 routing weights (dot products against the current "
+        "signals), then two rows [w_left,w_right,bias] applied to the routed pair with "
+        "ReLU, then two coefficients applied linearly to the two activations. After the "
+        "eight slots, emit 12 final weights; their dot product against the final signals "
+        "is thresholded at >= 0.5 to return a bit. NOT uses only its left operand. Use "
+        "the circuit's selected output wire. Supply every weight in flat row-major order."
+    ),
+    "direct_a_solver": (
+        "Evaluate this Boolean circuit on each supplied bit assignment in order. Gates "
+        "are topologically ordered and output wires start at input_count. NOT uses only "
+        "its left operand. Return only one JSON array with one integer 0 or 1 per assignment."
+    ),
+}
+
+
+def _write(path, document):
+    path.write_text(json.dumps(document, ensure_ascii=True, separators=(",", ":"), allow_nan=False) + "\n",
+                    encoding="utf-8", newline="\n")
+
+
+def _send(request):
+    connection = HTTPSConnection(HOST, timeout=TIMEOUT_SECONDS)
+    try:
+        connection.request("POST", ENDPOINT, json.dumps(request), {
+            "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"],
+        })
+        with connection.getresponse() as response:
+            if response.status != 200:
+                return response.status, {}
+            return response.status, json.load(response)
+    finally:
+        connection.close()
+
+
+class _Meter:
+    def __init__(self, send, journal, notify):
+        self.send = send
+        self.journal = journal
+        self.notify = notify
+        self.known = 0
+        self.unknown = 0
+        self.guard = 0
+        self.sequence = 0
+        self.stopped = False
+
+    def _log(self, document):
+        with self.journal.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps(document, ensure_ascii=True, allow_nan=False) + "\n")
+
+    def request(self, model, label, mode, context):
+        self.sequence += 1
+        timestamp = datetime.now(UTC).isoformat()
+        rates = (2, 10) if timestamp[:10] < "2026-12-01" else GUARD_RATES
+        prompt = json.dumps(context, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
+        input_bound = len(prompt.encode("utf-8")) + INPUT_MARGIN_TOKENS
+        output_bound = OUTPUT_TOKENS[mode]
+        reserve = input_bound * GUARD_RATES[0] + output_bound * GUARD_RATES[1]
+        row = {
+            "sequence": self.sequence, "model": model, "label": label, "mode": mode,
+            "started_utc": timestamp, "reserved_microusd": reserve,
+            "request_input_sha256": sha256(prompt.encode("utf-8")).hexdigest(),
+            "estimated_rates_usd_per_million": rates,
+        }
+        if self.stopped or self.guard + reserve > SPEND_CAP:
+            failure = "budget_preflight"
+            self._log({**row, "event": "skipped", "failure": failure})
+            self.notify(f"{label} {mode}: {failure}")
+            return None, Usage(), failure
+
+        self.guard += reserve
+        self.unknown += reserve
+        self._log({**row, "event": "reserved"})
+        self.notify(f"{label} {mode}: request {self.sequence} started")
+        failure = None
+        status = None
+        try:
+            code, response = self.send({
+                "model": model, "input": prompt, "store": False,
+                "generation_config": {"thinking_level": "low", "max_output_tokens": output_bound},
+            })
+        except (OSError, HTTPException, ValueError):
+            code, response = None, {}
+            failure = "provider_transport"
+        if code is not None and code != 200:
+            failure = f"provider_http_{code}"
+        elif code == 200 and type(response) is not dict:
+            response = {}
+        if code == 200:
+            status = response.get("status")
+            if status not in ("completed", "incomplete"):
+                failure = "provider_" + status if status in ("failed", "cancelled", "requires_action",
+                                                               "in_progress", "requires_continuation") else "provider_response"
+
+        usage = Usage()
+        usage_data = response.get("usage")
+        if type(usage_data) is dict:
+            input_tokens = usage_data.get("total_input_tokens")
+            output_tokens = usage_data.get("total_output_tokens")
+            thought_tokens = usage_data.get("total_thought_tokens", 0)
+            if all(type(count) is int and count >= 0 for count in (input_tokens, output_tokens, thought_tokens)):
+                billed_output = output_tokens + thought_tokens
+                estimate = input_tokens * rates[0] + billed_output * rates[1]
+                guarded = input_tokens * GUARD_RATES[0] + billed_output * GUARD_RATES[1]
+                self.unknown -= reserve
+                self.guard += guarded - reserve
+                self.known += estimate
+                usage = Usage(input_tokens, billed_output, estimate / 1_000_000)
+                self.stopped |= input_tokens > input_bound or billed_output > output_bound
+
+        raw = None
+        steps = response.get("steps")
+        if failure is None and type(steps) is list:
+            raw = "".join(
+                content["text"] for step in steps
+                if type(step) is dict and step.get("type") == "model_output" and type(step.get("content")) is list
+                for content in step["content"]
+                if type(content) is dict and content.get("type") == "text" and type(content.get("text")) is str
+            )
+        self._log({
+            **row, "event": "returned", "http_status": code, "provider_status": status,
+            "returned_model": response.get("model"), "failure": failure, "usage": asdict(usage),
+            "output": raw, "guarded_microusd": self.guard,
+        })
+        self.notify(f"{label} {mode}: {failure or status}, guarded {self.guard} millionths USD")
+        return raw, usage, failure
+
+
+def _parse(raw):
+    if raw is None:
+        return None
+    raw = raw.strip()
+    if raw.startswith(("```json\n", "```\n")) and raw.endswith("\n```"):
+        raw = raw.split("\n", 1)[1][:-4]
+    try:
+        return json.loads(raw)
+    except (ValueError, RecursionError):
+        return None
+
+
+def _construct(meter, model, attempt_id, tasks):
+    previous = None
+    failure = None
+    usage = Usage()
+
+    def adapter(context):
+        nonlocal previous, failure, usage
+        previous, usage, failure = meter.request(model, attempt_id, "construction", {
+            **context, "request": ACTION_PROMPT, "previous_reply": previous,
+        })
+        if failure is not None:
+            raise ConnectionError(failure)
+        return ConstructorTurn(_parse(previous), usage)
+
+    config = ConstructionConfig("google-gemini", model, ACTIONS_PER_ATTEMPT)
+    result = run_construction(adapter, tasks, config=config)
+    if result.failure == "adapter_error" and failure is not None:
+        events = (*result.events[:-1], replace(result.events[-1], failure=failure, usage=usage))
+        totals = {}
+        for field in Usage.__dataclass_fields__:
+            values = [getattr(event.usage, field) for event in events]
+            totals[field] = None if None in values else sum(values)
+        result = replace(result, events=events, failure=failure, usage=Usage(**totals))
+    return result
+
+
+def _direct(meter, model):
+    def adapter(context):
+        mode = context["mode"]
+        raw, usage, failure = meter.request(model, context["task_id"], mode, {
+            **context, "request": DIRECT_PROMPTS[mode],
+        })
+        return BaselineTurn(_parse(raw), usage, failure)
+    return adapter
+
+
+def run_pilot(output: Path, send, notify=lambda _: None):
+    """Run preflight, construct, privately draw, score, and write the closed round."""
+    output.mkdir()
+    development_path = Path("fixtures/development.json")
+    development = load_manifest(development_path)
+    calibration = calibration_manifest(development)
+    config = ConstructionConfig("google-gemini", MODELS[0], ACTIONS_PER_ATTEMPT)
+    _write(output / "protocol.json", {
+        "version": 1, "models": MODELS, "attempts_per_model": ATTEMPTS_PER_MODEL,
+        "construction_actions": config.max_actions, "generation_work_limit": config.generation_limit,
+        "inference_work_limit": config.inference_limit, "max_output_tokens": OUTPUT_TOKENS,
+        "thinking_level": "low", "endpoint": f"https://{HOST}{ENDPOINT}", "store": False,
+        "spend_cap_microusd": SPEND_CAP, "guard_rates_usd_per_million": GUARD_RATES,
+        "input_margin_tokens": INPUT_MARGIN_TOKENS, "timeout_seconds": TIMEOUT_SECONDS,
+        "development_sha256": sha256(development_path.read_bytes()).hexdigest(),
+        "calibration_seed": f"{calibration.seed:032x}",
+        "difficulty_counts": {"3-3": 3, "5-4": 3, "8-5": 3},
+        "direct_task_selection": "first manifest task in each difficulty",
+        "target_exact_accuracy": 1.0, "local_cost_per_second_usd": None,
+    })
+    public_checks = evaluate_controls(development, development)
+    calibration_checks = evaluate_controls(development, calibration)
+    passed = controls_pass(public_checks, lookup_hit=True) and controls_pass(calibration_checks, lookup_hit=False)
+    _write(output / "preflight-controls.json", {
+        "passed": passed, "development": asdict(public_checks), "calibration": asdict(calibration_checks),
+    })
+    if not passed:
+        raise ValueError("the public controls failed preflight")
+
+    trained = train_hypernetwork(development)
+    (output / "frozen-trained-hypernetwork.json").write_bytes(trained.artifact)
+    meter = _Meter(send, output / "requests.jsonl", notify)
+    tasks = {task.task_id: task.circuit for task in development.tasks}
+    attempts = {}
+    for model in MODELS:
+        for replicate in range(1, ATTEMPTS_PER_MODEL + 1):
+            attempt_id = f"{model}-{replicate}"
+            result = _construct(meter, model, attempt_id, tasks)
+            attempts[attempt_id] = result
+            if result.artifact is not None:
+                (output / f"frozen-{attempt_id}.json").write_bytes(result.artifact)
+            notify(f"{attempt_id}: {result.failure or 'frozen'}")
+
+    public_tables = {task.truth_table for task in calibration.tasks}
+    while True:
+        manifest = draw_evaluation_manifest(development)
+        if public_tables.isdisjoint(task.truth_table for task in manifest.tasks):
+            break
+    notify("All construction attempts closed. The private manifest has been drawn.")
+    save_manifest(manifest, output / "manifest.json")
+
+    report = run_round(manifest, attempts, development=development)
+    _write(output / "strict-round.json", report)
+    controls = evaluate_controls(development, manifest)
+    _write(output / "round-controls.json", {
+        "passed": controls_pass(controls, lookup_hit=False), "results": asdict(controls),
+    })
+    hypernetwork = evaluate_hypernetwork(trained, manifest)
+    _write(output / "round-hypernetwork.json", asdict(hypernetwork))
+    by_difficulty = {}
+    for task in manifest.tasks:
+        by_difficulty.setdefault(task.difficulty, task.task_id)
+    for model in MODELS:
+        adapter = _direct(meter, model)
+        comparison = run_comparison(manifest, report, adapter, adapter, task_ids=list(by_difficulty.values()))
+        _write(output / f"direct-{model}.json", comparison)
+    _write(output / "spend.json", {
+        "known_estimated_microusd": meter.known,
+        "unknown_reserved_microusd": meter.unknown,
+        "guarded_microusd": meter.guard,
+        "cap_microusd": SPEND_CAP,
+        "total_operations": meter.sequence,
+        "closed_utc": datetime.now(UTC).isoformat(),
+    })
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="new local directory for the pilot release")
+    args = parser.parse_args()
+    if not os.environ.get("GEMINI_API_KEY"):
+        parser.error("GEMINI_API_KEY is required")
+    run_pilot(args.output, _send, lambda message: print(message, flush=True))
+
+
+if __name__ == "__main__":
+    main()

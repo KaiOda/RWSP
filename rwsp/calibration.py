@@ -177,7 +177,7 @@ def evaluate_controls(development: Manifest, manifest: Manifest) -> ControlRepor
     })
 
 
-def _passed(report: ControlReport, *, lookup_hit: bool) -> bool:
+def controls_pass(report: ControlReport, *, lookup_hit: bool) -> bool:
     controls = report.controls
     positive = (controls["human_engineered"], controls["conventional_compiler"])
     if not all(task.result.exact_success for run in positive for task in run.tasks):
@@ -213,7 +213,7 @@ def main() -> int:
         unseen = evaluate_controls(development, calibration_manifest(development))
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    passed = _passed(public, lookup_hit=True) and _passed(unseen, lookup_hit=False)
+    passed = controls_pass(public, lookup_hit=True) and controls_pass(unseen, lookup_hit=False)
     print(json.dumps({
         "version": 1, "passed": passed, "development": asdict(public), "calibration": asdict(unseen),
     }))
