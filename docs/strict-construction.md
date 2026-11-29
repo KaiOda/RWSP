@@ -9,8 +9,9 @@ python -m rwsp.construction --artifact frozen-b.json --audit construction-audit.
 The first development check exposes a flaw in the constructor's fixed output
 selector. The fixture derives a replacement from the public gate and routing
 formulas, checks the replacement, and submits it. The command then evaluates
-the frozen artifact on a different circuit. The output paths are optional
-and must be new files.
+the frozen artifact on the first task drawn using the public demo seed
+`00000000000000000000000000000001`. The draw runs after construction returns.
+The output paths are optional and must be new files.
 
 `run_construction(adapter, development_tasks, config=...)` takes a mapping
 from public task IDs to circuits. The trusted adapter receives a fresh

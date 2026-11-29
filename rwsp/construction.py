@@ -10,10 +10,11 @@ from pathlib import Path
 from time import perf_counter_ns
 
 from .circuit import (
-    ENCODED_SIZE, GATE_NAMES, MAX_GATES, MAX_INPUTS, MAX_WIRES, Circuit, Gate, encode, oracle,
+    ENCODED_SIZE, GATE_NAMES, MAX_GATES, MAX_INPUTS, MAX_WIRES, Circuit, encode, oracle,
 )
 from .evaluator import DEFAULT_GENERATION_LIMIT, DEFAULT_INFERENCE_LIMIT, TaskResult, evaluate
 from .fixtures import PUBLIC_CIRCUIT, human_engineered_programmer
+from .manifest import draw_evaluation_manifest, load_manifest
 from .neural import (
     ARTIFACT_FORMAT, MAX_ARTIFACT_BYTES, MAX_GRAPH_WORK, MAX_LAYER_WIDTH, MAX_LAYERS,
     Affine, InvalidProgrammer, is_finite_number, load_programmer,
@@ -317,8 +318,11 @@ def main() -> int:
     parser.add_argument("--artifact", type=Path, help="save the frozen artifact to a new path")
     parser.add_argument("--audit", type=Path, help="save the construction audit to a new path")
     args = parser.parse_args()
+    development = load_manifest(Path("fixtures/development.json"))
+    if development.split != "development":
+        parser.error("the fixture must contain only development tasks")
     result = run_construction(
-        offline_constructor, {"public-conjunction": PUBLIC_CIRCUIT},
+        offline_constructor, {task.task_id: task.circuit for task in development.tasks},
         config=ConstructionConfig("local", "offline-fixture", 3),
     )
     if args.audit is not None:
@@ -328,12 +332,13 @@ def main() -> int:
     if result.artifact is not None and args.artifact is not None:
         with args.artifact.open("xb") as stream:
             stream.write(result.artifact)
-    held_out = Circuit(2, (Gate("XOR", 0, 1),), 2)
-    scored = evaluate(result.artifact, held_out)
+    held_out = draw_evaluation_manifest(development, seed=1).tasks[0]
+    scored = evaluate(result.artifact, held_out.circuit)
     print(json.dumps({
         "construction_failure": result.failure,
         "receipt": None if result.receipt is None else asdict(result.receipt),
         "actions": [event.action for event in result.events],
+        "evaluation_task_id": held_out.task_id,
         "evaluation": asdict(scored),
     }))
     return int(result.failure is not None or not scored.exact_success)
