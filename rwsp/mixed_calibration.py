@@ -67,7 +67,7 @@ def _config(model, budget, benchmark=mixed_round.BALANCED_PROTOCOL):
 
 
 def _calibration_cap(benchmark):
-    return EXTENDED_CALIBRATION_CAP if benchmark == mixed_round.RECURRENT_PROTOCOL else CALIBRATION_CAP
+    return EXTENDED_CALIBRATION_CAP if benchmark in mixed_round.RECURRENT_GRAPH_PROTOCOLS else CALIBRATION_CAP
 
 
 def _protocol(models, budgets, phase, benchmark=mixed_round.BALANCED_PROTOCOL):
@@ -546,6 +546,8 @@ def main():
         variants.add_argument("--hard", action="store_const", const=mixed_round.HARD_PROTOCOL, dest="benchmark")
         variants.add_argument("--dense", action="store_const", const=mixed_round.DENSE_PROTOCOL, dest="benchmark")
         variants.add_argument("--recurrent", action="store_const", const=mixed_round.RECURRENT_PROTOCOL, dest="benchmark")
+        variants.add_argument("--schedule", action="store_const", const=mixed_round.RECURRENT_PLANNING_PROTOCOL,
+                              dest="benchmark")
     playback = commands.add_parser("replay")
     playback.add_argument("report", type=Path)
     playback.add_argument("--ledger", type=Path)

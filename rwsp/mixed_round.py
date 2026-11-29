@@ -26,7 +26,9 @@ BALANCED_PROTOCOL = "rwsp-mixed-round-v3"
 HARD_PROTOCOL = "rwsp-mixed-round-v4"
 DENSE_PROTOCOL = "rwsp-mixed-round-v5"
 RECURRENT_PROTOCOL = "rwsp-mixed-round-v6"
-DENSE_RELATIONAL_PROTOCOLS = (DENSE_PROTOCOL, RECURRENT_PROTOCOL)
+RECURRENT_PLANNING_PROTOCOL = "rwsp-mixed-round-v7"
+RECURRENT_GRAPH_PROTOCOLS = (RECURRENT_PROTOCOL, RECURRENT_PLANNING_PROTOCOL)
+DENSE_RELATIONAL_PROTOCOLS = (DENSE_PROTOCOL, *RECURRENT_GRAPH_PROTOCOLS)
 HARD_PROTOCOLS = (HARD_PROTOCOL, *DENSE_RELATIONAL_PROTOCOLS)
 CALIBRATION_PROTOCOLS = (BALANCED_PROTOCOL, *HARD_PROTOCOLS)
 DISJOINT_DRAW_LIMIT = 256
@@ -119,10 +121,15 @@ def _families(protocol: str) -> dict[int, _Family]:
                 dense_relational.evaluate_relational, dense_relational.expected, dense_relational.reference_programmer,
             )
         graph_family = hard_graph
-        if protocol == RECURRENT_PROTOCOL:
+        if protocol in RECURRENT_GRAPH_PROTOCOLS:
             from . import recurrent_graph
 
             graph_family = recurrent_graph
+        planning_family = hard_planning
+        if protocol == RECURRENT_PLANNING_PROTOCOL:
+            from . import recurrent_planning
+
+            planning_family = recurrent_planning
         return {
             RELATIONAL: relational_family,
             GRAPH: _Family(
@@ -131,9 +138,9 @@ def _families(protocol: str) -> dict[int, _Family]:
                 graph_family.reference_programmer,
             ),
             PLANNING: _Family(
-                "planning", hard_planning.FAMILY_VERSION, hard_planning.WEIGHT_COUNT, hard_planning.INFERENCE_WORK,
-                hard_planning.FAMILY_INSTRUCTIONS, hard_planning.evaluate_planning, hard_planning.optimal_reward,
-                hard_planning.reference_programmer,
+                "planning", planning_family.FAMILY_VERSION, planning_family.WEIGHT_COUNT,
+                planning_family.INFERENCE_WORK, planning_family.FAMILY_INSTRUCTIONS, planning_family.evaluate_planning,
+                hard_planning.optimal_reward, planning_family.reference_programmer,
             ),
         }
     raise ValueError("unknown mixed round protocol")
@@ -245,14 +252,20 @@ def development_tasks(*, protocol: str = PROTOCOL) -> tuple[MixedTask, ...]:
             relational_tasks = tuple((relational_demo.composition_tier(goal), goal, scenes)
                                      for goal, scenes in relational_demo.composition_development_tasks())
         graph_tasks = hard_graph.graph_development_tasks
-        if protocol == RECURRENT_PROTOCOL:
+        if protocol in RECURRENT_GRAPH_PROTOCOLS:
             from .recurrent_graph import development_tasks as graph_tasks
+        if protocol == RECURRENT_PLANNING_PROTOCOL:
+            from .recurrent_planning import development_tasks as planning_development
+
+            planning_tasks = planning_development()
+        else:
+            planning_tasks = tuple((tier, goal, scenarios) for tier, (goal, scenarios) in zip(
+                hard_planning.DEVELOPMENT_TIERS, hard_planning.round_development_tasks(), strict=True,
+            ))
         return tuple(MixedTask(goal, scenes, tier, protocol) for tier, goal, scenes in relational_tasks) + tuple(
             MixedTask(goal, graphs, tier, protocol)
             for tier, goal, graphs in graph_tasks()
-        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
-            hard_planning.DEVELOPMENT_TIERS, hard_planning.round_development_tasks(), strict=True,
-        ))
+        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, goal, scenarios in planning_tasks)
     relational_tasks = _relational_tasks(relational_demo.round_development_tasks())
     if protocol in (CANDIDATE_PROTOCOL, BALANCED_PROTOCOL):
         return relational_tasks + tuple(
@@ -293,14 +306,20 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
             old_tasks = relational_demo.draw_relational_composition_round(family_seed(RELATIONAL))[1:]
             relational_tasks = tuple((relational_demo.composition_tier(goal), goal, scenes) for goal, scenes in old_tasks)
         draw_graph = hard_graph.draw_graph_round
-        if protocol == RECURRENT_PROTOCOL:
+        if protocol in RECURRENT_GRAPH_PROTOCOLS:
             from .recurrent_graph import draw_round as draw_graph
+        if protocol == RECURRENT_PLANNING_PROTOCOL:
+            from .recurrent_planning import draw_round as draw_planning
+
+            planning_tasks = draw_planning(family_seed(PLANNING))
+        else:
+            planning_tasks = tuple((tier, goal, scenarios) for tier, (goal, scenarios) in zip(
+                hard_planning.PLANNING_TIERS, hard_planning.draw_planning_round(family_seed(PLANNING)), strict=True,
+            ))
         tasks = tuple(MixedTask(goal, scenes, tier, protocol) for tier, goal, scenes in relational_tasks) + tuple(
             MixedTask(goal, graphs, tier, protocol)
             for tier, goal, graphs in draw_graph(family_seed(GRAPH))
-        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
-            hard_planning.PLANNING_TIERS, hard_planning.draw_planning_round(family_seed(PLANNING)), strict=True,
-        ))
+        ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, goal, scenarios in planning_tasks)
         return MixedManifest(seed, tasks, protocol)
 
     relational_tasks = _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL)))
@@ -390,16 +409,21 @@ def _distinct_hard_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask
         if task.family == "relational":
             return task._family.oracle(task.goal, case)
         if task.family == "graph":
-            if task.protocol == RECURRENT_PROTOCOL:
+            if task.protocol in RECURRENT_GRAPH_PROTOCOLS:
                 from .recurrent_graph import accepted_assignments
 
                 return accepted_assignments(task.goal, case)
             return hard_graph.accepted_assignments(task.goal, case)
         return hard_planning.certify_planning(task.goal, case)[1]
 
-    for version in {task.family_version for task in tasks}:
-        current = tuple(task for task in tasks if task.family_version == version)
-        prior = tuple(task for task in seen if task.family_version == version)
+    def behavior_group(task):
+        if task.family == "planning" and task.protocol in HARD_PROTOCOLS:
+            return hard_planning.FAMILY_VERSION
+        return task.family_version
+
+    for version in {behavior_group(task) for task in tasks}:
+        current = tuple(task for task in tasks if behavior_group(task) == version)
+        prior = tuple(task for task in seen if behavior_group(task) == version)
         witnesses = tuple(dict.fromkeys(case for task in (*current, *prior) for case in task.instances))
         current_signatures = {tuple(accepted(task, case) for case in witnesses) for task in current}
         prior_signatures = {tuple(accepted(task, case) for case in witnesses) for task in prior}
@@ -451,6 +475,10 @@ def evaluate_mixed_task(
 
 def reference_programmer(*, protocol: str = PROTOCOL) -> FrozenProgrammer:
     """Combine the analytical family readouts in one feed-forward neural graph."""
+    if protocol == RECURRENT_PLANNING_PROTOCOL:
+        from .recurrent_planning import mixed_reference
+
+        return mixed_reference(reference_programmer(protocol=RECURRENT_PROTOCOL))
     families = _families(protocol)
     # The two activations per family sum to the absolute distance from its ID.
     identity = tuple((0, column, 1) for column in range(ENCODED_SIZE))
@@ -648,6 +676,7 @@ def main() -> int:
     variants.add_argument("--hard", action="store_const", const=HARD_PROTOCOL, dest="protocol")
     variants.add_argument("--dense", action="store_const", const=DENSE_PROTOCOL, dest="protocol")
     variants.add_argument("--recurrent", action="store_const", const=RECURRENT_PROTOCOL, dest="protocol")
+    variants.add_argument("--schedule", action="store_const", const=RECURRENT_PLANNING_PROTOCOL, dest="protocol")
     playback = commands.add_parser("replay", help="verify a report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()

@@ -15,7 +15,8 @@ from . import graph, mixed_round, planning, relational
 from .benchmark import generate_weights
 from .mixed_round import (
     CALIBRATION_PROTOCOLS, CANDIDATE_PROTOCOL, DENSE_PROTOCOL, DENSE_RELATIONAL_PROTOCOLS, HARD_PROTOCOL,
-    HARD_PROTOCOLS, OUTPUT_WIDTH, RECURRENT_PROTOCOL, MixedManifest, MixedTask,
+    HARD_PROTOCOLS, OUTPUT_WIDTH, RECURRENT_GRAPH_PROTOCOLS, RECURRENT_PLANNING_PROTOCOL, RECURRENT_PROTOCOL,
+    MixedManifest, MixedTask,
 )
 from .neural import FrozenProgrammer, SparseAffine, dump_programmer, unique_fields
 
@@ -148,7 +149,7 @@ def _planning_agreement(goal, scenario, feasible, optimum, accepted) -> bool:
 
 
 def _case(task: MixedTask, instance) -> dict:
-    if task.protocol == RECURRENT_PROTOCOL and task.family == "graph":
+    if task.protocol in RECURRENT_GRAPH_PROTOCOLS and task.family == "graph":
         from . import recurrent_graph
 
         accepted = recurrent_graph.verify_assignments(task.goal, instance)
@@ -285,7 +286,7 @@ def _paired_tasks(manifest: MixedManifest, family: str) -> tuple[MixedTask, Mixe
     if manifest.protocol in HARD_PROTOCOLS:
         if family == "relational":
             left, right = (tasks[index] for index in (0, 2))
-        elif family == "graph":
+        elif family == "graph" or manifest.protocol == RECURRENT_PLANNING_PROTOCOL:
             left, right = tasks[1:]
         else:
             from .hard_planning import CONDITIONING_TIERS as planning_pair
@@ -309,7 +310,11 @@ def _weight_swaps(manifest: MixedManifest, reference: FrozenProgrammer) -> dict:
     for family in CONDITIONING_TIERS:
         left, right = _paired_tasks(manifest, family)
         scorer = _SCORERS[family]
-        if manifest.protocol == RECURRENT_PROTOCOL and family == "graph":
+        if manifest.protocol == RECURRENT_PLANNING_PROTOCOL and family == "planning":
+            from .recurrent_planning import score_planning
+
+            scorer = score_planning
+        elif manifest.protocol in RECURRENT_GRAPH_PROTOCOLS and family == "graph":
             from .recurrent_graph import score_graph
 
             scorer = score_graph
@@ -452,7 +457,7 @@ def _evidence(round_report: dict) -> dict:
             "conventional": "Reachability in the product of the scene and the automaton",
             "shortcut": "Exact evaluation limited to four edge traversals",
         }
-    if protocol == RECURRENT_PROTOCOL:
+    if protocol in RECURRENT_GRAPH_PROTOCOLS:
         methods["graph"] = {
             "conventional": "Exact search for maximal reward over all feasible labels",
             "shortcut": "Greedy feasible immediate-reward labeling",
@@ -509,6 +514,7 @@ def main() -> int:
     variants.add_argument("--hard", action="store_const", const=HARD_PROTOCOL, dest="protocol")
     variants.add_argument("--dense", action="store_const", const=DENSE_PROTOCOL, dest="protocol")
     variants.add_argument("--recurrent", action="store_const", const=RECURRENT_PROTOCOL, dest="protocol")
+    variants.add_argument("--schedule", action="store_const", const=RECURRENT_PLANNING_PROTOCOL, dest="protocol")
     playback = commands.add_parser("replay", help="verify a recorded candidate report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()

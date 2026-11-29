@@ -54,7 +54,7 @@ def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
 
 
 def _graph_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
-    if task.protocol == mixed_round.RECURRENT_PROTOCOL:
+    if task.protocol in mixed_round.RECURRENT_GRAPH_PROTOCOLS:
         from . import recurrent_graph
 
         return PairedTask(
@@ -108,6 +108,11 @@ def _planning_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
     if task.protocol in mixed_round.HARD_PROTOCOLS:
         from . import hard_planning
 
+        specialist = hard_planning
+        if task.protocol == mixed_round.RECURRENT_PLANNING_PROTOCOL:
+            from . import recurrent_planning
+
+            specialist = recurrent_planning
         return PairedTask(
             task.task_id, task.family_version,
             {"goal": asdict(task.goal), "criteria": (
@@ -115,12 +120,12 @@ def _planning_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
                 "dispatched job within its deadline, after all predecessors, and within the resource cap. "
                 f"Maximize total reward. Precedence bits correspond to {hard_planning.PRECEDENCE_PAIRS}."
             ), "observation_schema": "Initial time and cost spent, five completed bits, then five durations and five rewards."},
-            hard_planning.FAMILY_INSTRUCTIONS,
+            specialist.FAMILY_INSTRUCTIONS,
             tuple(PairedInstance(
                 item.instance_id, hard_planning.observation(item),
                 lambda answer, item=item: hard_planning.score_plan(task.goal, item, answer).failure,
             ) for item in task.instances),
-            scored, lambda weights, limit: asdict(hard_planning.score_planning(
+            scored, lambda weights, limit: asdict(specialist.score_planning(
                 weights, task.goal, task.instances, inference_limit=limit,
             )),
         )

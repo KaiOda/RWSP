@@ -108,3 +108,16 @@ python -m rwsp.mixed_round replay mixed-v6.json
 python -m rwsp.candidate_controls run controls-v6.json --recurrent --seed 42
 python -m rwsp.candidate_controls replay controls-v6.json
 ```
+
+## Recurrent planning contract
+
+`rwsp-mixed-round-v7` uses the published five-job goal envelope, observation fields, and six-decision environment. The specialist receives 823 B-supplied weights and embeddings. It runs 192 neural updates on the initial observation before the per-decision readout begins. Its prior state and the current raw observation feed the readout of the five dispatch scores and the stop score. Each proposed plan is replayed and compared with a separately certified optimum. The rollout limit is 567,290 inference work units.
+
+The reference scans job subsets and uses backward precedence and deadline scheduling. The certificate enumerates legal ordered plans. The dense specialist topology supplies shared job layers, job-axis mixing, pooling, and global and local state. B chooses what those state channels represent. [Lawler's single-machine sequencing algorithm](https://pubsonline.informs.org/doi/10.1287/mnsc.19.5.544)
+
+```sh
+python -m rwsp.mixed_round run mixed-v7.json --schedule --seed 42
+python -m rwsp.mixed_round replay mixed-v7.json
+python -m rwsp.candidate_controls run controls-v7.json --schedule --seed 42
+python -m rwsp.candidate_controls replay controls-v7.json
+```

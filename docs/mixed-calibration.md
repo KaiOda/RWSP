@@ -2,6 +2,12 @@
 
 [Mixed v3 results](calibration-v3-results.md) · [Mixed v4 results](calibration-v4-results.md) · [Mixed v5 results](calibration-v5-results.md) · [Mixed v6 results](calibration-v6-results.md)
 
+## Recurrent planning v7 candidate
+
+Mixed round v7 retains v6 graph optimization and v5 relational selection. Its planning specialist uses shared dense neural blocks and runs an initial computation before the bound on dispatched actions. Public planning goals each expose a precedence motif and one cost, deadline and capacity profile. Held-out goals combine those motifs and profiles in other pairings. [Local v7 fixture](mixed-round.md#recurrent-planning-contract)
+
+Select v7 with `--schedule` on the `dry-run` and `live` commands. The shared calibration allocation remains $13 within the $25 combined ceiling. Pass all previously exposed manifests with `--exclude`, including draws from unavailable attempts.
+
 ## Recurrent weighted graph v6 candidate
 
 Mixed round v6 retains v5 relational selection and v4 planning. It adds weighted three-label graph assignments with two edge constraint tables, vertex permissions, and a global label quota. Held-out goals compose constraint motifs shown separately in development. The graph specialist receives the raw attributed graph and runs fixed shared neural blocks for 768 steps. B supplies all 839 coefficients. [Local v6 fixture](mixed-round.md#recurrent-weighted-graph-contract)

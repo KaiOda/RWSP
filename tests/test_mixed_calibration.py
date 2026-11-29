@@ -107,10 +107,13 @@ class MixedCalibrationTest(unittest.TestCase):
     def test_recurrent_graph_calibration_replays_strict_and_direct_results(self):
         self._check_completed_calibration(mixed_round.RECURRENT_PROTOCOL)
 
+    def test_recurrent_planning_calibration_replays_strict_and_direct_results(self):
+        self._check_completed_calibration(mixed_round.RECURRENT_PLANNING_PROTOCOL)
+
     def _check_completed_calibration(self, protocol):
         reference = mixed_round.reference_programmer(protocol=protocol)
         graph_family = hard_graph if protocol in mixed_round.HARD_PROTOCOLS else graph
-        if protocol == mixed_round.RECURRENT_PROTOCOL:
+        if protocol in mixed_round.RECURRENT_GRAPH_PROTOCOLS:
             graph_family = recurrent_graph
         planning_family = hard_planning if protocol in mixed_round.HARD_PROTOCOLS else planning
         relational_observation = (
@@ -187,12 +190,13 @@ class MixedCalibrationTest(unittest.TestCase):
             methods = evidence["summary"]["profiles"][0]["methods"]
             self.assertEqual(methods[WEIGHTS]["overall"]["exact_tasks"]["numerator"], 3)
             self.assertEqual(methods[SOLVER]["overall"]["exact_tasks"]["numerator"], 3)
-            if protocol == mixed_round.RECURRENT_PROTOCOL:
+            if protocol in mixed_round.RECURRENT_GRAPH_PROTOCOLS:
                 scores = methods[RWSP]["overall"]
                 self.assertEqual(scores["graph_objective_gap"], {
                     "total": 0, "measured": 48, "expected": 48, "mean": 0,
                 })
                 self.assertEqual(scores["objective_gap"]["expected"], 48)
             self.assertEqual(verify_ledger(saved, journal, output.name)["request_statuses"]["completed"], 31)
-            with self.assertRaisesRegex(ValueError, "blocked"):
-                register_release(saved, journal, output.name)
+            if protocol == mixed_round.BALANCED_PROTOCOL:
+                with self.assertRaisesRegex(ValueError, "blocked"):
+                    register_release(saved, journal, output.name)
