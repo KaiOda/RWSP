@@ -1,0 +1,43 @@
+# Strict construction
+
+Run the deterministic local fixture from the repository root with Python 3.12.
+
+```sh
+python -m rwsp.construction --artifact frozen-b.json --audit construction-audit.json
+```
+
+The first development check exposes a flaw in the constructor's fixed output
+selector. The fixture derives a replacement from the public gate and routing
+formulas, checks the replacement, and submits it. The command then evaluates
+the frozen artifact on the first task drawn using the public demo seed
+`00000000000000000000000000000001`. The draw runs after construction returns.
+The output paths are optional and must be new files.
+
+`run_construction(adapter, development_tasks, config=...)` takes a mapping
+from public task IDs to circuits. The trusted adapter receives a fresh
+JSON-compatible context with the versioned instructions, development tasks,
+configuration, and prior action feedback. It returns one `ConstructorTurn`
+with a declarative action and optional `Usage`. The constructor can call
+`test` on a public task or `submit` to end the attempt. An invalid action
+or failed development check consumes one action. The local evaluator runs
+only the bounded neural graph.
+
+The caller owns the provider connection and its request limits. Supply only
+public development tasks to construction, then load or draw the private
+evaluation round after construction returns. The evaluator takes the result's
+immutable `artifact` bytes directly. A failed attempt has `artifact=None`
+and a failure code, so it can be kept in the round.
+
+The audit records public inputs, the construction limit and actions used,
+each retained candidate and rationale, the evaluator's feedback, and the
+run's elapsed time. Per-action token and API spend measurements come from the
+adapter when available. A total is available when every action reports that
+measurement. The final receipt contains the SHA-256 and byte count of the
+exact artifact passed to evaluation. Candidates in the audit are serialized
+with sorted keys, ASCII escaping, and compact JSON separators to recover
+their original bytes.
+
+Review rationales and candidate changes against the development feedback to
+assess the strict-track rules. The harness bounds the available actions
+and never executes constructor-supplied code. Whether the submitted weights
+were derived analytically still requires review.
