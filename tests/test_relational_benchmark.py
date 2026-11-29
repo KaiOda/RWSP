@@ -9,13 +9,30 @@ from rwsp.benchmark import GRAPH, RELATIONAL, TaskEnvelope, generate_weights
 from rwsp.construction import ConstructorTurn
 from rwsp.neural import Affine, FrozenProgrammer, SparseAffine
 from rwsp.relational import (
-    INFERENCE_WORK, WEIGHT_COUNT, RelationalGoal, Scene, evaluate_relational, reference_programmer,
-    relational_matches, score_relational,
+    INFERENCE_WORK, ROUND_INFERENCE_WORK, ROUND_WEIGHT_COUNT, WEIGHT_COUNT, RelationalGoal, RelationalRule,
+    Scene, evaluate_relational, reference_programmer, relational_matches, round_reference_programmer,
+    round_reference_rows, score_relational,
 )
 from rwsp.relational_demo import offline_constructor, replay, run_fixture
 
 
 class RelationalFixtureTest(unittest.TestCase):
+    def test_offline_round_replays_exact_and_instance_outcomes_for_every_tier(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary) / "round.json"
+            run = self.command("run", report, "--seed", "42", "--round")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            playback = self.command("replay", report)
+            self.assertEqual(playback.returncode, 0, playback.stderr)
+            summary = json.loads(run.stdout)
+            self.assertEqual(json.loads(playback.stdout), summary)
+            self.assertEqual((summary["correct_tasks"], summary["total_tasks"]), (4, 4))
+            self.assertEqual((summary["correct_instances"], summary["total_instances"]), (32, 32))
+            self.assertEqual(set(summary["tiers"]), {"simple", "interacting", "quantifier", "exception"})
+            for tier in summary["tiers"].values():
+                self.assertEqual((tier["correct_tasks"], tier["total_tasks"]), (1, 1))
+                self.assertEqual((tier["correct_instances"], tier["total_instances"]), (8, 8))
+
     def test_offline_run_replays_the_same_manifest_artifact_and_score(self):
         with tempfile.TemporaryDirectory() as temporary:
             report = Path(temporary) / "round.json"
@@ -35,6 +52,27 @@ class RelationalFixtureTest(unittest.TestCase):
             [sys.executable, "-m", "rwsp.benchmark", *map(str, args)],
             capture_output=True, text=True, check=False,
         )
+
+    def test_round_swaps_generated_weights_on_a_shared_conditioning_witness(self):
+        report = run_fixture(seed=42, full_round=True)
+        fixture = report["manifest"]
+        pair = fixture["conditioning_pair"]
+        witness = pair["instance_id"]
+        first, second = pair["task_ids"]
+        tasks = {task["task_id"]: task for task in fixture["tasks"]}
+        self.assertEqual(tasks[first]["instances"], tasks[second]["instances"])
+        self.assertEqual(tasks[first]["instances"][0]["instance_id"], witness)
+
+        results = report["result"]["tasks"]
+        self.assertNotEqual(results[first]["instances"][0]["expected"], results[second]["instances"][0]["expected"])
+        directions = ((first, second), (second, first))
+        for swap, (source, destination) in zip(report["result"]["weight_swaps"], directions, strict=True):
+            self.assertEqual((swap["from_task_id"], swap["to_task_id"]), (source, destination))
+            self.assertEqual(swap["result"]["weights_sha256"], results[source]["weights_sha256"])
+            self.assertEqual(swap["result"]["instances"][0]["instance_id"], witness)
+            self.assertTrue(results[destination]["exact_success"])
+            self.assertFalse(swap["result"]["exact_success"])
+            self.assertLess(swap["result"]["correct_instances"], results[destination]["correct_instances"])
 
     def test_private_draw_requires_a_frozen_submission(self):
         contexts = []
@@ -66,6 +104,32 @@ class RelationalFixtureTest(unittest.TestCase):
                 seed_source=lambda _: self.fail("opened the holdout before a valid freeze"),
             )
 
+    def test_round_excludes_development_goals_and_scenes_from_the_holdout(self):
+        contexts = []
+
+        def constructor(context):
+            contexts.append(context)
+            return offline_constructor(context)
+
+        def seed_source(bits):
+            self.assertEqual((len(contexts), bits), (1, 128))
+            return 42
+
+        report = run_fixture(constructor=constructor, seed_source=seed_source, full_round=True)
+        development = contexts[0]["development_tasks"]
+        public_scenes = {
+            instance["instance_id"] for task in development.values() for instance in task["instances"]
+        }
+        for task in report["manifest"]["tasks"]:
+            self.assertNotIn(task["task_id"], development)
+            heldout_scenes = {instance["instance_id"] for instance in task["instances"]}
+            self.assertEqual(len(heldout_scenes), 8)
+            self.assertTrue(heldout_scenes.isdisjoint(public_scenes))
+
+        report["result"]["tiers"]["quantifier"]["correct_instances"] = 7
+        with self.assertRaisesRegex(ValueError, "differs from replay"):
+            replay(report)
+
     def test_replay_rejects_changes_to_the_holdout_artifact_or_score(self):
         original = json.dumps(run_fixture(seed=42))
         for path, replacement in (
@@ -85,6 +149,35 @@ class RelationalFixtureTest(unittest.TestCase):
 
 
 class RelationalEvaluationTest(unittest.TestCase):
+    def test_one_frozen_programmer_generates_each_rule_on_the_same_scene(self):
+        scene = Scene((0, 0, 0, 1), ((0, 1), (0, 3), (1, 0), (1, 3), (2, 1), (3, 1)))
+        no_match = Scene((0, 1, 0, 1), ((0, 1),))
+        programmer = round_reference_programmer()
+        for rule, expected in (
+            (RelationalRule.COLOR, ((0, 1, 2), (0, 2))),
+            (RelationalRule.ANY, ((0, 1, 2), ())),
+            (RelationalRule.ALL, ((2,), ())),
+            (RelationalRule.UNLESS, ((0, 2), ())),
+        ):
+            with self.subTest(rule=rule):
+                goal = RelationalGoal(0, 0, rule)
+                result = evaluate_relational(programmer, goal, (scene, no_match))
+                self.assertTrue(result.exact_success)
+                self.assertEqual(tuple(row.expected for row in result.instances), expected)
+                self.assertEqual(tuple(row.observed for row in result.instances), expected)
+
+    def test_round_specialist_can_read_a_declared_prefix_of_a_shared_programmer(self):
+        goal = RelationalGoal(0, 1, RelationalRule.UNLESS)
+        scene = Scene((0, 0, 0, 1), ((0, 1), (1, 0), (0, 3), (2, 3)))
+        programmer = FrozenProgrammer((SparseAffine(round_reference_rows() + ((42,),)),))
+        self.assertEqual(goal.envelope().encoded(), (RELATIONAL, 0, 1, 0, 0, 0, 1) + (0,) * 18)
+        self.assertEqual(evaluate_relational(programmer, goal, (scene,)).failure, "invalid_weights")
+
+        result = evaluate_relational(programmer, goal, (scene,), output_width=ROUND_WEIGHT_COUNT + 1)
+        self.assertTrue(result.exact_success)
+        self.assertEqual(result.instances[0].observed, (2,))
+        self.assertEqual(result.instances[0].inference.work_used, ROUND_INFERENCE_WORK)
+
     def test_frozen_programmer_uses_the_goal_to_select_entities_in_a_fresh_scene(self):
         scene = Scene((0, 1, 0, 1), ((0, 1), (0, 3), (1, 2), (2, 3), (3, 1)))
         first = RelationalGoal(0, 1)
@@ -99,7 +192,7 @@ class RelationalEvaluationTest(unittest.TestCase):
                 self.assertEqual(result.instances[0].observed, expected)
                 self.assertEqual(result.instances[0].expected, expected)
 
-        self.assertTrue(relational_matches([2, 0], first, scene))
+        self.assertTrue(relational_matches([2, 0, 2], first, scene))
         self.assertFalse(relational_matches([0], first, scene))
         self.assertFalse(relational_matches([True], second, scene))
 
