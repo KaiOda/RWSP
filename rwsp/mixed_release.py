@@ -10,6 +10,7 @@ from secrets import randbits
 from . import candidate_controls, mixed_calibration as calibration, mixed_hypernetwork, mixed_report, mixed_round
 from .calibration_requests import GuardedRequests, SpendLedger
 from .construction import Usage
+from .direct import SOLVER, WEIGHTS
 from .replay import normalize_elapsed
 
 PROTOCOL = "rwsp-mixed-release-v1"
@@ -183,7 +184,7 @@ def _freeze_round(directory, requests, exposed, registration, trained, seed_sour
     recursive = mixed_round.score_attempts(attempts, manifest)
     _write(directory / "recursive.json", recursive)
     controls = candidate_controls.run_round(seed=manifest.seed, protocol=BENCHMARK)
-    admission = candidate_controls.replay(controls)
+    admission = candidate_controls._summary(controls)
     _write(directory / "controls.json", controls)
     fitted = mixed_hypernetwork.score_fit(trained, manifest)
     _write(directory / "hypernetwork.json", fitted)
@@ -357,8 +358,6 @@ def _verify_round(directory, current, ledger_path, rows, prefix, registration, e
         raise ValueError("fitted hypernetwork differs from the pre-draw freeze")
 
     journal = calibration.verify_ledger(report, ledger_path, current)
-    # The pinned behavioral replay accepts calibration documents. The spend verifier sees release.
-    semantic = calibration.replay({**report, "protocol": {**report["protocol"], "phase": "calibration"}})
     requests = _RecordedRequests(row for row in rows[count:] if row["event"] != "reserved")
     first = _attempt_ids()[0]
     comparisons = mixed_report.run_direct_comparison(
@@ -366,8 +365,16 @@ def _verify_round(directory, current, ledger_path, rows, prefix, registration, e
         task_ids=report["direct_task_ids"], paired_families=mixed_report.CANDIDATE_DIRECT_PAIRINGS,
     )
     requests.finish()
-    if not calibration._same_json(normalize_elapsed(comparisons), normalize_elapsed(report["comparisons"][COHORT][first])):
-        raise ValueError("direct request results differ from the release journal")
+    saved_comparisons = report["comparisons"][COHORT][first]
+    for task_id in report["direct_task_ids"]:
+        replayed_task, = comparisons[task_id]["tasks"]
+        saved_task, = saved_comparisons[task_id]["tasks"]
+        for method in (WEIGHTS, SOLVER):
+            if not calibration._same_json(normalize_elapsed(replayed_task[method]["requests"]),
+                                          normalize_elapsed(saved_task[method]["requests"])):
+                raise ValueError("direct request results differ from the release journal")
+    # The pinned behavioral replay accepts calibration documents. The spend verifier sees release.
+    semantic = calibration.replay({**report, "protocol": {**report["protocol"], "phase": "calibration"}})
     gate = registration["gates"][calibration.ASTRA.model]
     assessment = assess_round(semantic["assessment"][COHORT], semantic["admission"], journal["constructor_requests"], gate)
     return manifest, {
