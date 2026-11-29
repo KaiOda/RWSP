@@ -3,12 +3,13 @@
 import argparse
 import json
 from collections.abc import Callable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from pathlib import Path
 from secrets import randbits
 
-from . import graph, graph_demo, planning, planning_demo, relational, relational_demo
+from . import graph, graph_constraints, graph_demo, graph_round, planning, planning_demo, planning_round
+from . import relational, relational_demo
 from .benchmark import ENVELOPE_VERSION, GRAPH, PLANNING, RELATIONAL, TaskEnvelope
 from .circuit import ENCODED_SIZE
 from .construction import (
@@ -19,6 +20,7 @@ from .evaluator import DEFAULT_GENERATION_LIMIT
 from .neural import FrozenProgrammer, Matrix, ReLU, SparseAffine, programmer_document, unique_fields
 
 PROTOCOL = "rwsp-mixed-round-v1"
+CANDIDATE_PROTOCOL = "rwsp-mixed-round-v2"
 
 type Goal = relational.RelationalGoal | graph.GraphGoal | planning.PlanningGoal
 type Instance = relational.Scene | graph.Graph | planning.Scenario
@@ -53,11 +55,18 @@ _FAMILIES = {
         planning.reference_programmer,
     ),
 }
+_CANDIDATE_GRAPH = replace(
+    _FAMILIES[GRAPH],
+    version=graph_constraints.FAMILY_VERSION,
+    instructions=graph_round.FAMILY_INSTRUCTIONS,
+    reference=graph_constraints.reference_programmer,
+)
 OUTPUT_WIDTH = max(family.weight_count for family in _FAMILIES.values())
 CONFIG = ConstructionConfig(
     "local", "mixed-reference", 2,
     inference_limit=max(family.inference_limit for family in _FAMILIES.values()),
 )
+CANDIDATE_CONFIG = replace(CONFIG, model="mixed-candidate-reference")
 INSTRUCTIONS = f"""Build one reusable neural programmer B for every task family. Calculate
 its weights analytically. Fitting weights to examples or score feedback is prohibited.
 Describe how you derived the weights and any revisions in your rationale.
@@ -77,6 +86,14 @@ and starts from its initial state on every instance.
 
 def _json_bytes(value: object) -> bytes:
     return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
+
+
+def _families(protocol: str) -> dict[int, _Family]:
+    if protocol == PROTOCOL:
+        return _FAMILIES
+    if protocol == CANDIDATE_PROTOCOL:
+        return {**_FAMILIES, GRAPH: _CANDIDATE_GRAPH}
+    raise ValueError("unknown mixed round protocol")
 
 
 @dataclass(frozen=True)
@@ -99,6 +116,8 @@ class MixedTask:
 
     @property
     def _family(self) -> _Family:
+        if isinstance(self.goal, graph_constraints.GraphConstraintGoal):
+            return _CANDIDATE_GRAPH
         return _FAMILIES[self.envelope.family]
 
     @property
@@ -137,10 +156,11 @@ class MixedTask:
 class MixedManifest:
     seed: int
     tasks: tuple[MixedTask, ...]
+    protocol: str = PROTOCOL
 
     def document(self) -> dict:
         return {
-            "protocol": PROTOCOL,
+            "protocol": self.protocol,
             "envelope_version": ENVELOPE_VERSION,
             "seed": f"{self.seed:032x}",
             "output_width": OUTPUT_WIDTH,
@@ -156,28 +176,56 @@ def _relational_tasks(drawn) -> tuple[MixedTask, ...]:
     return tuple(MixedTask(goal, scenes, relational_demo.TIERS[goal.rule]) for goal, scenes in drawn)
 
 
-def development_tasks() -> tuple[MixedTask, ...]:
+def development_tasks(*, protocol: str = PROTOCOL) -> tuple[MixedTask, ...]:
     """Return the public task and instance split used during construction."""
-    return _relational_tasks(relational_demo.round_development_tasks()) + (
+    _families(protocol)
+    relational_tasks = _relational_tasks(relational_demo.round_development_tasks())
+    if protocol == CANDIDATE_PROTOCOL:
+        return relational_tasks + tuple(
+            MixedTask(goal, graphs, "local" if goal.ones_quota == graph_round.UNBOUNDED else "quota")
+            for goal, graphs in graph_round.graph_development_tasks()
+        ) + tuple(
+            MixedTask(goal, scenarios, tier)
+            for tier, (goal, scenarios) in zip(
+                ("resource", "deadline_precedence", "deadline_precedence"),
+                planning_round.round_development_tasks(), strict=True,
+            )
+        )
+    return relational_tasks + (
         MixedTask(graph_demo.DEVELOPMENT_GOAL, (graph_demo.DEVELOPMENT_GRAPH,), "labeling"),
         MixedTask(planning_demo.DEVELOPMENT_GOAL, (planning_demo.DEVELOPMENT_SCENARIO,), "resource"),
     )
 
 
-def draw_mixed_manifest(seed: int) -> MixedManifest:
+def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest:
     """Reproduce the ordered private holdout from its 128-bit seed."""
+    _families(protocol)
     if type(seed) is not int or not 0 <= seed < 2**128:
         raise ValueError("mixed round seed must be a 128-bit unsigned integer")
 
     def family_seed(family: int) -> int:
-        digest = sha256(_json_bytes((PROTOCOL, seed, family))).digest()
+        digest = sha256(_json_bytes((protocol, seed, family))).digest()
         return int.from_bytes(digest[:16], "big")
+
+    relational_tasks = _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL)))
+    if protocol == CANDIDATE_PROTOCOL:
+        graph_tasks = tuple(
+            MixedTask(goal, graphs, tier)
+            for tier, goal, graphs in graph_round.draw_graph_round(family_seed(GRAPH))
+        )
+        planning_tasks = tuple(
+            MixedTask(goal, scenarios, tier)
+            for tier, (goal, scenarios) in zip(
+                planning_round.PLANNING_TIERS, planning_round.draw_planning_round(family_seed(PLANNING)), strict=True,
+            )
+        )
+        return MixedManifest(seed, relational_tasks + graph_tasks + planning_tasks, protocol)
 
     graph_goal, graphs = graph_demo.draw_graph_holdout(family_seed(GRAPH))
     planning_goal, scenarios = planning_demo.draw_planning_holdout(family_seed(PLANNING))
     return MixedManifest(
         seed,
-        _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL))) + (
+        relational_tasks + (
             MixedTask(graph_goal, graphs, "labeling"),
             MixedTask(planning_goal, scenarios, "precedence"),
         ),
@@ -200,9 +248,9 @@ def evaluate_mixed_task(
     )
 
 
-def reference_programmer() -> FrozenProgrammer:
+def reference_programmer(*, protocol: str = PROTOCOL) -> FrozenProgrammer:
     """Combine the analytical family readouts in one feed-forward neural graph."""
-    families = tuple(_FAMILIES)
+    families = _families(protocol)
     # The two activations per family sum to the absolute distance from its ID.
     identity = tuple((0, column, 1) for column in range(ENCODED_SIZE))
     distances = tuple(row for family in families for row in ((-family, 0, 1), (family, 0, -1)))
@@ -219,7 +267,7 @@ def reference_programmer() -> FrozenProgrammer:
         gated.extend((*row, *penalty) for row in identity)
 
     combined = [[0] for _ in range(OUTPUT_WIDTH)]
-    for index, family in enumerate(_FAMILIES.values()):
+    for index, family in enumerate(families.values()):
         layer, = family.reference().layers
         assert isinstance(layer, SparseAffine) and len(layer.rows) == family.weight_count
         offset = index * bank_width
@@ -234,16 +282,16 @@ def reference_programmer() -> FrozenProgrammer:
     ))
 
 
-def offline_constructor(_context: dict) -> ConstructorTurn:
+def offline_constructor(context: dict) -> ConstructorTurn:
     return ConstructorTurn({
         "action": "submit",
         "rationale": "Gate the envelope by family and combine its analytical specialist-weight rows.",
-        "artifact": programmer_document(reference_programmer()),
+        "artifact": programmer_document(reference_programmer(protocol=context.get("protocol", PROTOCOL))),
     })
 
 
-def _construct(constructor, config: ConstructionConfig) -> ConstructionResult:
-    public_tasks = {task.task_id: task for task in development_tasks()}
+def _construct(constructor, config: ConstructionConfig, protocol: str) -> ConstructionResult:
+    public_tasks = {task.task_id: task for task in development_tasks(protocol=protocol)}
     development = {}
     for task_id, task in public_tasks.items():
         record = task.document()
@@ -253,12 +301,12 @@ def _construct(constructor, config: ConstructionConfig) -> ConstructionResult:
     return run_construction(
         constructor, public_tasks, config=config,
         public_context=_json_bytes({
-            "protocol": PROTOCOL,
+            "protocol": protocol,
             "envelope_version": ENVELOPE_VERSION,
             "config": asdict(config),
             "output_width": OUTPUT_WIDTH,
             "instructions": INSTRUCTIONS,
-            "family_contracts": {family.name: family.instructions for family in _FAMILIES.values()},
+            "family_contracts": {family.name: family.instructions for family in _families(protocol).values()},
             "development_tasks": development,
         }),
         evaluate_task=evaluate_mixed_task,
@@ -293,7 +341,7 @@ def _report(attempts: Mapping[str, ConstructionResult], manifest: MixedManifest)
     if len({attempt.config for attempt in attempts.values()}) != 1:
         raise ValueError("mixed round attempts must share one construction config")
     return json.loads(_json_bytes({
-        "protocol": PROTOCOL,
+        "protocol": manifest.protocol,
         "manifest": manifest.document(),
         "manifest_sha256": manifest.sha256,
         "attempts": [_attempt_document(attempt_id, attempt, manifest) for attempt_id, attempt in attempts.items()],
@@ -305,9 +353,13 @@ def run_round(
     *,
     seed: int | None = None,
     seed_source: Callable[[int], int] = randbits,
-    config: ConstructionConfig = CONFIG,
+    config: ConstructionConfig | None = None,
+    protocol: str = PROTOCOL,
 ) -> dict:
     """Close every construction attempt before drawing and scoring a shared manifest."""
+    _families(protocol)
+    if config is None:
+        config = CANDIDATE_CONFIG if protocol == CANDIDATE_PROTOCOL else CONFIG
     if constructors is None:
         constructors = {"reference": offline_constructor}
     if not constructors or any(
@@ -315,8 +367,10 @@ def run_round(
         for attempt_id, constructor in constructors.items()
     ):
         raise ValueError("provide constructors with distinct nonempty attempt IDs")
-    attempts = {attempt_id: _construct(constructor, config) for attempt_id, constructor in constructors.items()}
-    manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed)
+    attempts = {
+        attempt_id: _construct(constructor, config, protocol) for attempt_id, constructor in constructors.items()
+    }
+    manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed, protocol=protocol)
     return _report(attempts, manifest)
 
 
@@ -368,6 +422,8 @@ def _summary(report: dict) -> dict:
 def replay(report: dict) -> dict:
     """Refreeze every recorded B, redraw the manifest, and verify behavioral outcomes."""
     try:
+        protocol = report["protocol"]
+        _families(protocol)
         attempts = {}
         for row in report["attempts"]:
             attempt_id = row["attempt_id"]
@@ -380,10 +436,10 @@ def replay(report: dict) -> dict:
                 _recorded_turn(event, audit["failure"] if index == len(events) - 1 else None)
                 for index, event in enumerate(events)
             )
-            attempts[attempt_id] = _construct(lambda _: next(turns), config)
+            attempts[attempt_id] = _construct(lambda _: next(turns), config, protocol)
         if not attempts:
             raise ValueError("mixed round report must contain a construction attempt")
-        manifest = draw_mixed_manifest(int(report["manifest"]["seed"], 16))
+        manifest = draw_mixed_manifest(int(report["manifest"]["seed"], 16), protocol=protocol)
         expected = _report(attempts, manifest)
         if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
             raise ValueError("recorded construction, manifest, or scores differ from replay")

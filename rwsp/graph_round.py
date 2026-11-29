@@ -29,8 +29,7 @@ UNRESTRICTED = (1, 1)
 UNBOUNDED = (0, NODE_COUNT)
 COMPATIBILITY_RULES = ((0, 1, 0), (1, 1, 0), (0, 1, 1))
 
-INSTRUCTIONS = f"""Construct B's weights analytically and submit one JSON action with action "submit",
-a rationale, and either an artifact or a numerical row program. The 25-scalar task envelope
+FAMILY_INSTRUCTIONS = f"""The 25-scalar task envelope
 starts with graph family ID {GRAPH}, four allowed-label bits in node attribute then label order,
 three compatibility bits for unordered label pairs 00, 01, 11, and version bit 1. The next five
 bits allow counts of label 1 from 0 through {NODE_COUNT}, inclusive, followed by 11 zeros. An
@@ -42,7 +41,9 @@ lexicographic order from 0000 to 1111. Each row has its ten observation weights 
 C emits the assignment of the highest score and breaks ties by the lowest row index. Any non-finite
 score fails inference. C receives no task fields. Each graph costs {INFERENCE_WORK} inference work units.
 
-""" + ARTIFACT_INSTRUCTIONS
+"""
+INSTRUCTIONS = """Construct B's weights analytically and submit one JSON action with action "submit",
+a rationale, and either an artifact or a numerical row program. """ + FAMILY_INSTRUCTIONS + ARTIFACT_INSTRUCTIONS
 
 type GraphTask = tuple[GraphConstraintGoal, tuple[Graph, ...]]
 type TieredGraphTask = tuple[str, GraphConstraintGoal, tuple[Graph, ...]]
