@@ -248,7 +248,7 @@ def save_manifest(manifest: Manifest, path: str | Path) -> None:
 
 
 def replay_manifest(
-    programmer: FrozenProgrammer, manifest: Manifest, *, development: Manifest | None = None,
+    programmer: FrozenProgrammer | bytes, manifest: Manifest, *, development: Manifest | None = None,
 ) -> tuple[TaskReplay, ...]:
     if development is None:
         validate_manifest(manifest)
