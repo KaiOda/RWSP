@@ -49,6 +49,9 @@ A comparison in which each submitted neural programmer is evaluated on the same 
 **Exact task success**  
 The outcome when a neural programmer emits a valid specialist that agrees with the specified circuit on every input assignment.
 
+**Leaderboard rank**\
+A constructor model's position by exact task success rate among at least two scored models in the same evaluation round and budget profile. Equal rates share a rank.
+
 **Strict weight-space programming**  
 The first benchmark track, in which the constructor computes the neural programmer’s weights from a design. The constructor may use code to calculate those weights.
 

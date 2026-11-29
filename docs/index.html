@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore Recursive Weight-Space Programming, a benchmark for LLMs that build neural programmers, and see the published model scores.">
+  <title>RWSP Benchmark | Recursive Weight-Space Programming</title>
+  <style>
+    :root {
+      --background: #0b1020;
+      --surface: #131c30;
+      --line: #2b3851;
+      --text: #eef4ff;
+      --muted: #adbbd1;
+      --mint: #8af2cc;
+      --violet: #c8b4ff;
+      --blue: #8ecaff;
+      --mono: Consolas, "Liberation Mono", monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    a { color: var(--mint); text-underline-offset: .25em; }
+    a:hover { color: #c3ffe8; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .wrap { max-width: 76rem; width: calc(100% - 3rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: .5rem; padding: .5rem 1rem; background: var(--surface); transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .wrap, .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.75rem;
+      flex-wrap: wrap;
+      min-height: 4.5rem;
+      padding-block: .8rem;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.125rem var(--mono); letter-spacing: .1em; color: var(--text); text-decoration: none; }
+    .brand-mark { display: grid; grid-template-columns: repeat(2, .35rem); gap: .19rem; border: 1px solid #41685e; padding: .42rem; border-radius: .5rem; }
+    .brand-mark i { aspect-ratio: 1; background: var(--mint); border-radius: .08rem; }
+    .brand-mark i:nth-child(2) { opacity: .36; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem clamp(.8rem, 3vw, 1.7rem); }
+    nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 83% 28%, #233353 0, transparent 53%),
+        linear-gradient(110deg, #10192c, var(--background) 64%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.25rem, 7vw, 6rem); }
+    .eyebrow, .diagram-caption, .connector { font: .875rem/1.4 var(--mono); }
+    .eyebrow { color: var(--mint); letter-spacing: .08em; text-transform: uppercase; }
+    .hero h1 { margin-top: .8rem; font-size: clamp(2.65rem, 5.2vw, 5rem); }
+    .hero h1 span { color: var(--mint); }
+    .intro { margin-top: 1.1rem; max-width: 34rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.125rem); }
+    .primary { display: inline-block; margin-top: 1.55rem; padding: .65rem 1rem; border-radius: .45rem; background: var(--mint); color: #102820; font-weight: 750; text-decoration: none; }
+    .primary:hover { background: #b5ffdf; color: #102820; }
+    .pipeline {
+      margin: 0;
+      padding: clamp(1.05rem, 3vw, 1.65rem);
+      border: 1px solid #3d4c70;
+      border-radius: .95rem;
+      background:
+        radial-gradient(#3b47634d 1px, transparent 1px) 0 0 / 14px 14px,
+        #10192b;
+      box-shadow: 0 1rem 3rem #070b17a0;
+    }
+    .diagram-caption { color: var(--muted); margin-bottom: .9rem; }
+    .stage {
+      --stage: var(--mint);
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      align-items: center;
+      gap: .75rem;
+      padding: .65rem .8rem;
+      background: #17243a;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--stage);
+      border-radius: .45rem;
+    }
+    .stage-a { --stage: var(--blue); }
+    .stage-c { --stage: var(--violet); }
+    .stage-letter { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--stage); border-radius: .35rem; color: var(--stage); font: 700 1.1rem var(--mono); }
+    .stage strong { display: block; }
+    .stage p { color: var(--muted); font-size: .9rem; }
+    .connector { display: flex; align-items: center; gap: .65rem; min-height: 1.9rem; color: var(--muted); padding-left: 2.1rem; }
+    .connector::before { content: ""; display: block; align-self: stretch; width: 1px; background: #6484a0; }
+    .section { padding-block: clamp(2.75rem, 6vw, 4.6rem); }
+    .section h2 { margin-top: .4rem; }
+    .section-intro { margin-top: .75rem; color: var(--muted); max-width: 54rem; }
+    .board { margin-top: 1.35rem; overflow: hidden; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
+    .board-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+    .board-meta span, .board-meta time { color: var(--muted); font-size: .9rem; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+    .model-table { min-width: 43rem; }
+    th, td { padding: .7rem 1.1rem; vertical-align: middle; }
+    thead th { font-size: .875rem; color: var(--muted); background: #10192b; white-space: nowrap; }
+    tbody th, tbody td { border-top: 1px solid var(--line); }
+    tbody th { white-space: nowrap; }
+    .model-provider { display: block; margin-top: .1rem; font-weight: 400; font-size: .875rem; color: var(--muted); }
+    .metric { font-family: var(--mono); white-space: nowrap; }
+    .evidence { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .8rem 1.1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+    .note { margin-top: .85rem; font-size: .925rem; color: var(--muted); }
+    details { margin-top: 1.45rem; border-block: 1px solid var(--line); }
+    summary { padding: .85rem .15rem; cursor: pointer; font-weight: 650; }
+    details p { color: var(--muted); font-size: .9rem; margin: 0 .15rem .75rem; }
+    .baseline-table { min-width: 30rem; margin-bottom: .75rem; }
+    .method { border-block: 1px solid var(--line); background: #10192b; }
+    .method-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: clamp(1.6rem, 5vw, 5rem); }
+    .steps { padding-left: 1.4rem; margin: 1.15rem 0; color: var(--muted); }
+    .steps li { padding-left: .25rem; margin-top: .65rem; }
+    .steps li::marker { color: var(--mint); font-family: var(--mono); }
+    .steps strong { color: var(--text); }
+    .example { padding: clamp(1.05rem, 3vw, 1.5rem); border: 1px solid #3d4c70; border-radius: .8rem; background: var(--background); }
+    .example h3 { margin: 0; font-size: 1.25rem; }
+    .expression { display: block; margin-top: .65rem; color: var(--violet); font: .95rem/1.6 var(--mono); overflow-wrap: anywhere; }
+    .example p { margin-top: .65rem; color: var(--muted); }
+    .bits { display: flex; gap: .55rem; flex-wrap: wrap; align-items: end; margin-top: 1.1rem; }
+    .bits[hidden] { display: none; }
+    .bit { display: grid; place-items: center; gap: .15rem; min-width: 2.75rem; min-height: 3rem; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); color: var(--text); font: 700 1.1rem var(--mono); cursor: pointer; }
+    .bit:hover { border-color: var(--mint); }
+    .bit span:first-child { color: var(--muted); font: .8rem var(--mono); }
+    .bit[aria-pressed="true"] { border-color: #60b694; background: #173729; color: var(--mint); }
+    .result { display: grid; justify-items: center; gap: .15rem; margin-left: .35rem; padding-left: .85rem; border-left: 1px solid var(--line); color: var(--muted); font: .8rem var(--mono); }
+    output { color: var(--mint); font: 700 1.4rem var(--mono); }
+    footer { color: var(--muted); font-size: .875rem; }
+    @media (max-width: 48rem) {
+      .hero-inner, .method-grid { grid-template-columns: 1fr; }
+      .pipeline { width: min(100%, 34rem); }
+    }
+    @media (max-width: 27rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .site-header .wrap { gap: .65rem 1rem; }
+      .board-meta, .evidence { padding-inline: .85rem; }
+      .model-table th, .model-table td { padding-inline: .65rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="RWSP home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>RWSP</a>
+      <nav aria-label="Main navigation">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#method">Method</a>
+        <a href="https://github.com/KaiOda/RWSP">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Recursive Weight-Space Programming</p>
+          <h1 id="hero-heading">Can an LLM build a <span>neural programmer?</span></h1>
+          <p class="intro">RWSP tests whether a language model can build a reusable neural network that generates specialist weights for unseen Boolean circuits.</p>
+          <a class="primary" href="#leaderboard">View leaderboard</a>
+        </div>
+        <figure class="pipeline">
+          <figcaption class="diagram-caption">Strict weight-space programming</figcaption>
+          <div class="stage stage-a"><span class="stage-letter" aria-hidden="true">A</span><div><strong>Constructor</strong><p>The LLM builds the programmer from public development tasks.</p></div></div>
+          <p class="connector">Programmer frozen · LLM disconnected</p>
+          <div class="stage"><span class="stage-letter" aria-hidden="true">B</span><div><strong>Neural programmer</strong><p>A held-out circuit specification goes in.</p></div></div>
+          <p class="connector">268 generated weights</p>
+          <div class="stage stage-c"><span class="stage-letter" aria-hidden="true">C</span><div><strong>Specialist</strong><p>Fresh input bits go in. A prediction comes out.</p></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="leaderboard" aria-labelledby="leaderboard-heading">
+      <p class="eyebrow">Strict track</p>
+      <h2 id="leaderboard-heading">Model leaderboard</h2>
+      <p class="section-intro">The primary score is exact circuits solved. A specialist must be valid and predict all 16 input assignments correctly for a circuit to count.</p>
+      <div class="board">
+        <p class="board-meta" id="pilot-round"><strong>Boolean circuit pilot</strong><span>Protocol v2 · 9 held-out circuits · $2 API cap</span><time datetime="2026-11-29">November 29, 2026</time></p>
+        <div class="table-scroll" role="region" aria-labelledby="pilot-round" tabindex="0">
+          <table class="model-table" aria-labelledby="pilot-round" aria-describedby="ranking-note cost-note">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Exact circuits</th><th scope="col">Valid generations</th><th scope="col">Attempts</th><th scope="col">Est. API cost</th></tr></thead>
+            <tbody>
+              <tr data-solved="0" data-total="18">
+                <td data-rank>Unranked</td>
+                <th scope="row">Gemini 3.5 Flash-Lite<span class="model-provider">Google</span></th>
+                <td class="metric">0 / 18</td><td class="metric">0 / 18</td><td class="metric">2</td><td class="metric">$0.0105</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="evidence">
+          <a href="https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/frontier-pilot-flash-lite.md">Pilot report</a>
+          <a href="https://github.com/KaiOda/RWSP/tree/bb1d74eef096eb41b324675e7f2f0113660a9147/results/2026-11-29-flash-lite">Replay artifacts</a>
+        </div>
+      </div>
+      <p class="note" id="ranking-note">Rank requires at least two scored models on the same held-out tasks in the same round, under the same rules and budgets. Equal exact success rates share a rank.</p>
+      <p class="note" id="cost-note">Both Gemini constructions failed validation. Each was scored on nine circuits. API cost covers the full pilot, including direct comparisons, and uses published paid rates.</p>
+
+      <details>
+        <summary>Reference results on the same nine circuits</summary>
+        <div class="table-scroll" role="region" aria-label="Pilot reference results" tabindex="0">
+          <table class="baseline-table" aria-label="Pilot reference results">
+            <thead><tr><th scope="col">Reference method</th><th scope="col">Exact circuits</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human-engineered programmer</th><td class="metric">9 / 9</td></tr>
+              <tr><th scope="row">Conventional compiler</th><td class="metric">9 / 9</td></tr>
+              <tr><th scope="row">Precomputed lookup</th><td class="metric">1 / 9</td></tr>
+              <tr><th scope="row">Development-trained hypernetwork</th><td class="metric">0 / 9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The constant-zero and swapped-weight controls each scored 0 / 9.</p>
+      </details>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <div class="wrap section method-grid">
+        <div>
+          <h2 id="method-heading">How the test works</h2>
+          <ol class="steps">
+            <li><strong>Freeze the programmer.</strong> The LLM uses public development circuits to design B without fitting its weights. The evaluator freezes B and disconnects the LLM before revealing the evaluation tasks.</li>
+            <li><strong>Generate a specialist.</strong> B receives one encoded circuit made from public AND, OR, XOR, and NOT gates. B emits the 268 weights for the fixed C architecture.</li>
+            <li><strong>Check every input.</strong> C receives only the four input bits and uses its generated weights to compute an output. The evaluator compares all 16 outputs with the circuit’s truth table.</li>
+          </ol>
+          <a href="https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/rwsp-pilot-spec.md">Read the benchmark specification</a>
+        </div>
+        <div class="example">
+          <h3>Try a public development circuit</h3>
+          <code class="expression">((x0 AND x1) AND x2) AND x3</code>
+          <p>Change the input bits to see the expected output. Only <code>1111</code> produces 1. A constant-zero predictor gets 15 inputs right and still fails the circuit.</p>
+          <div class="bits" id="circuit-bits" role="group" aria-label="Circuit input bits" hidden>
+            <button type="button" class="bit" aria-label="Input x0" aria-pressed="false"><span aria-hidden="true">x0</span><span data-bit-value aria-hidden="true">0</span></button>
+            <button type="button" class="bit" aria-label="Input x1" aria-pressed="false"><span aria-hidden="true">x1</span><span data-bit-value aria-hidden="true">0</span></button>
+            <button type="button" class="bit" aria-label="Input x2" aria-pressed="false"><span aria-hidden="true">x2</span><span data-bit-value aria-hidden="true">0</span></button>
+            <button type="button" class="bit" aria-label="Input x3" aria-pressed="false"><span aria-hidden="true">x3</span><span data-bit-value aria-hidden="true">0</span></button>
+            <div class="result"><span id="output-label">Output</span><output aria-labelledby="output-label" id="circuit-output">0</output></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>Recursive Weight-Space Programming</span><a href="https://github.com/KaiOda/RWSP">Source on GitHub</a></div>
+  </footer>
+  <script>
+    for (const table of document.querySelectorAll('.model-table')) {
+      const rows = Array.from(table.tBodies[0].rows);
+      const scored = rows.filter(row => Number(row.dataset.total) > 0);
+      if (scored.length < 2) continue;
+      const compare = (a, b) => b.dataset.solved * a.dataset.total - a.dataset.solved * b.dataset.total;
+      scored.sort(compare);
+      let rank = 1;
+      for (const [index, row] of scored.entries()) {
+        if (index > 0 && compare(scored[index - 1], row) !== 0) rank = index + 1;
+        row.querySelector('[data-rank]').textContent = rank;
+      }
+      table.tBodies[0].append(...scored, ...rows.filter(row => !scored.includes(row)));
+    }
+
+    const circuit = document.querySelector('#circuit-bits');
+    const bits = Array.from(circuit.querySelectorAll('button'));
+    const output = document.querySelector('#circuit-output');
+    for (const bit of bits) {
+      bit.addEventListener('click', () => {
+        const high = bit.getAttribute('aria-pressed') === 'false';
+        bit.setAttribute('aria-pressed', String(high));
+        bit.querySelector('[data-bit-value]').textContent = high ? '1' : '0';
+        output.value = bits.every(input => input.getAttribute('aria-pressed') === 'true') ? '1' : '0';
+      });
+    }
+    circuit.hidden = false;
+  </script>
+</body>
+</html>

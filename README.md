@@ -1,5 +1,7 @@
 # Recursive Weight-Space Programming
 
+The [benchmark page source](docs/index.html) explains what RWSP tests and shows the published model leaderboard. Open `docs/index.html` in a browser to preview it locally.
+
 Run the local proof of concept from the repository root with Python 3.12 or later. It uses only the standard library.
 
 ```sh
