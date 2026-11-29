@@ -59,3 +59,48 @@ recorded attempts and task results. `aggregate_round(manifest, attempts,
 tasks)` also takes the recorded rows directly. Both preserve the pairing and
 use the recorded outcomes and costs without running a constructor or scoring
 a specialist.
+
+## Direct baselines and amortized costs
+
+Run the deterministic comparison fixture from the repository root.
+
+```sh
+python -m rwsp.baselines --manifest comparison-manifest.json --output comparison-report.json
+```
+
+The fixture uses a local constructor, the conventional compiler as a stand-in
+for direct weight writing, and local circuit evaluation as a stand-in for direct
+task solving. All three solve all nine circuits. Synthetic spend is $6 once
+for the reusable constructor and $2 per task for direct weight writing. At
+three tasks their estimated API spend per task is $2 each. The fixture makes
+zero API calls.
+
+Call `rwsp.baselines.run_comparison(manifest, round_report, direct_weights,
+direct_solver)` with two adapter callables. Each call receives a fresh JSON
+dictionary with `mode` (`direct_a_to_c` or `direct_a_solver`), `task_id`, and
+`circuit`. The circuit uses the public `input_count`, `gates`, and `output`
+fields. Only the solving adapter receives `assignments`, a batch of bit lists
+in lexicographic order. Each adapter returns `BaselineTurn(data, usage=Usage())`.
+Supply the flat 268 weights in the fixed C layout for direct weight writing, or
+one integer bit per assignment in the supplied order for direct task solving.
+An adapter can return `BaselineTurn(None, usage=usage, failure="provider_timeout")`
+to retain usage on a failed call. Invalid outputs and adapter errors count as
+failed tasks and keep all scheduled assignments in the denominator.
+
+The comparison defaults to all manifest tasks. An explicit `task_ids` selection
+restricts every method to those IDs in manifest order. Directly constructed
+specialists use the recorded round's inference limit. The report includes
+their C inference measurements alongside the generic circuit evaluator's wall
+time and gate evaluations on the same inputs. Specialist scalar work and
+Boolean gate evaluations use different units.
+
+The amortization table uses each prefix of the selected tasks, with one curve
+per RWSP construction attempt. It divides the sum of one-time A construction,
+B generation, and C inference by the number of tasks. The direct path includes
+A weight writing and C inference for each task. Both paths must reach at least
+`target_accuracy` exact task success on the same prefix for a matched
+comparison. The default target is 1.0. The report gives per-stage wall times
+and separate USD estimates. The USD estimate adds reported A API spend and
+local B/C runtime priced at `local_cost_per_second_usd`. USD is unavailable
+when required usage or local pricing is missing. The fixture uses a local
+rate of zero so its synthetic spend illustrates the calculation.
