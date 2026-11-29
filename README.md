@@ -15,6 +15,8 @@ The [sequence-rule pilot](docs/sequence-pilot.md) adds behavior-to-weights tasks
 
 The [relational fixture](docs/relational-demo.md) runs the strict construction, freeze, holdout, and replay workflow on a relational selection task without credentials.
 
+The [mixed round](docs/mixed-round.md) runs a single frozen programmer on held-out relational, graph, and planning tasks and verifies the scored report offline.
+
 ## Public circuit and encoding
 
 A circuit has one to four input wires and up to eight gates in topological order. It selects one input or gate wire as its output. Number wires from zero with the inputs first, then one wire per gate. Gate operands must refer to earlier wires. Binary gates take two operands and `NOT` takes one.

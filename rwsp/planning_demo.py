@@ -22,8 +22,9 @@ CONFIG = ConstructionConfig("local", "planning-fixture", 1, inference_limit=INFE
 HOLDOUT_SIZE = 8
 DEVELOPMENT_GOAL = PlanningGoal((1, 1, 1), (4, 4, 4), 2, (0, 0, 0, 0, 0, 0))
 DEVELOPMENT_SCENARIO = Scenario((1, 2, 1), (2, 3, 4))
-INSTRUCTIONS = f"""Construct B analytically and submit one JSON action with action "submit",
-a rationale, and either an artifact or a numerical row program. The 25-scalar envelope given
+ACTION_INSTRUCTIONS = """Construct B analytically and submit one JSON action with action "submit",
+a rationale, and either an artifact or a numerical row program. """
+FAMILY_INSTRUCTIONS = f"""The 25-scalar envelope given
 to B contains planning family ID {PLANNING}, three costs (1 to {MAX_COST}), three deadlines
 (1 to {3 * MAX_DURATION}), total resource cap (0 to {3 * MAX_COST}), and six precedence bits
 in predecessor/successor order {PRECEDENCE_PAIRS}, then 11 zeros.
@@ -41,7 +42,8 @@ Maximize total completed reward, then stop within {HORIZON} decisions, including
 Each decision uses {STEP_WORK} work units. Time, spending and completed bits reset on
 each fresh scenario.
 
-""" + ARTIFACT_INSTRUCTIONS
+"""
+INSTRUCTIONS = ACTION_INSTRUCTIONS + FAMILY_INSTRUCTIONS + ARTIFACT_INSTRUCTIONS
 
 
 def _json_bytes(value: object) -> bytes:
@@ -82,7 +84,7 @@ def offline_constructor(_context: dict) -> ConstructorTurn:
     })
 
 
-def _draw(seed: int) -> tuple[PlanningGoal, tuple[Scenario, ...]]:
+def draw_planning_holdout(seed: int) -> tuple[PlanningGoal, tuple[Scenario, ...]]:
     if type(seed) is not int or not 0 <= seed < 2**128:
         raise ValueError("fixture seed must be a 128-bit unsigned integer")
     rng = Random(seed)
@@ -109,7 +111,7 @@ def _draw(seed: int) -> tuple[PlanningGoal, tuple[Scenario, ...]]:
 
 
 def _report(attempt, seed: int) -> dict:
-    goal, scenarios = _draw(seed)
+    goal, scenarios = draw_planning_holdout(seed)
     return {
         "protocol": PROTOCOL,
         "construction": attempt.audit_document(),

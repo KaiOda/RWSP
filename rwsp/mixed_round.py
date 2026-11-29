@@ -1,0 +1,424 @@
+"""Run a strict, provider-free benchmark round across all three task families."""
+
+import argparse
+import json
+from collections.abc import Callable, Mapping
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+from pathlib import Path
+from secrets import randbits
+
+from . import graph, graph_demo, planning, planning_demo, relational, relational_demo
+from .benchmark import ENVELOPE_VERSION, GRAPH, PLANNING, RELATIONAL, TaskEnvelope
+from .circuit import ENCODED_SIZE
+from .construction import (
+    ARTIFACT_INSTRUCTIONS, MAX_RATIONALE_LENGTH, ConstructionConfig, ConstructionResult,
+    ConstructorTurn, Usage, is_unavailable, run_construction,
+)
+from .evaluator import DEFAULT_GENERATION_LIMIT
+from .neural import FrozenProgrammer, Matrix, ReLU, SparseAffine, programmer_document, unique_fields
+
+PROTOCOL = "rwsp-mixed-round-v1"
+
+type Goal = relational.RelationalGoal | graph.GraphGoal | planning.PlanningGoal
+type Instance = relational.Scene | graph.Graph | planning.Scenario
+type Result = relational.RelationalResult | graph.GraphResult | planning.PlanningResult
+
+
+@dataclass(frozen=True)
+class _Family:
+    name: str
+    version: str
+    weight_count: int
+    inference_limit: int
+    instructions: str
+    evaluate: Callable[..., Result]
+    oracle: Callable
+    reference: Callable[[], FrozenProgrammer]
+
+
+_FAMILIES = {
+    RELATIONAL: _Family(
+        "relational", relational.ROUND_FAMILY_VERSION, relational.ROUND_WEIGHT_COUNT,
+        relational.ROUND_INFERENCE_WORK, relational_demo.ROUND_FAMILY_INSTRUCTIONS,
+        relational.evaluate_relational, relational.relational_expected, relational.round_reference_programmer,
+    ),
+    GRAPH: _Family(
+        "graph", graph.FAMILY_VERSION, graph.WEIGHT_COUNT, graph.INFERENCE_WORK,
+        graph_demo.FAMILY_INSTRUCTIONS, graph.evaluate_graph, graph.solve_graph, graph.reference_programmer,
+    ),
+    PLANNING: _Family(
+        "planning", planning.FAMILY_VERSION, planning.WEIGHT_COUNT, planning.INFERENCE_WORK,
+        planning_demo.FAMILY_INSTRUCTIONS, planning.evaluate_planning, planning.optimal_reward,
+        planning.reference_programmer,
+    ),
+}
+OUTPUT_WIDTH = max(family.weight_count for family in _FAMILIES.values())
+CONFIG = ConstructionConfig(
+    "local", "mixed-reference", 2,
+    inference_limit=max(family.inference_limit for family in _FAMILIES.values()),
+)
+INSTRUCTIONS = f"""Build one reusable neural programmer B for every task family. Calculate
+its weights analytically. Fitting weights to examples or score feedback is prohibited.
+Describe how you derived the weights and any revisions in your rationale.
+
+Return one JSON object per action. Use "action": "test" and a "task_id" from development_tasks
+to test on a public task. Use "action": "submit" to freeze and end construction. Include a
+"rationale" of at most {MAX_RATIONALE_LENGTH} characters and either "artifact" or "program".
+
+The first field of the {ENCODED_SIZE}-scalar task envelope identifies the family.
+B always emits {OUTPUT_WIDTH} finite values. Read the family contract for the
+specialist weight order. Its weights start at output zero. Any remaining outputs
+are padding and must also be finite. C sees only fresh instance observations
+and starts from its initial state on every instance.
+
+""" + ARTIFACT_INSTRUCTIONS
+
+
+def _json_bytes(value: object) -> bytes:
+    return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
+
+
+@dataclass(frozen=True)
+class MixedTask:
+    goal: Goal
+    instances: tuple[Instance, ...]
+    tier: str
+
+    def __post_init__(self):
+        if isinstance(self.goal, relational.RelationalGoal) and self.goal.rule is None:
+            raise ValueError("the mixed round requires relational v2 goals")
+
+    @property
+    def envelope(self) -> TaskEnvelope:
+        return self.goal.envelope()
+
+    @property
+    def task_id(self) -> str:
+        return self.goal.task_id
+
+    @property
+    def _family(self) -> _Family:
+        return _FAMILIES[self.envelope.family]
+
+    @property
+    def family(self) -> str:
+        return self._family.name
+
+    @property
+    def family_version(self) -> str:
+        return self._family.version
+
+    @property
+    def weight_count(self) -> int:
+        return self._family.weight_count
+
+    @property
+    def inference_limit(self) -> int:
+        return self._family.inference_limit
+
+    def document(self) -> dict:
+        return json.loads(_json_bytes({
+            "task_id": self.task_id,
+            "family": self.family,
+            "family_version": self.family_version,
+            "tier": self.tier,
+            "weight_count": self.weight_count,
+            "inference_limit": self.inference_limit,
+            "goal": asdict(self.goal),
+            "encoded": list(self.envelope.encoded()),
+            "instances": [
+                {"instance_id": instance.instance_id, "input": asdict(instance)} for instance in self.instances
+            ],
+        }))
+
+
+@dataclass(frozen=True)
+class MixedManifest:
+    seed: int
+    tasks: tuple[MixedTask, ...]
+
+    def document(self) -> dict:
+        return {
+            "protocol": PROTOCOL,
+            "envelope_version": ENVELOPE_VERSION,
+            "seed": f"{self.seed:032x}",
+            "output_width": OUTPUT_WIDTH,
+            "tasks": [task.document() for task in self.tasks],
+        }
+
+    @property
+    def sha256(self) -> str:
+        return sha256(_json_bytes(self.document())).hexdigest()
+
+
+def _relational_tasks(drawn) -> tuple[MixedTask, ...]:
+    return tuple(MixedTask(goal, scenes, relational_demo.TIERS[goal.rule]) for goal, scenes in drawn)
+
+
+def development_tasks() -> tuple[MixedTask, ...]:
+    """Return the public task and instance split used during construction."""
+    return _relational_tasks(relational_demo.round_development_tasks()) + (
+        MixedTask(graph_demo.DEVELOPMENT_GOAL, (graph_demo.DEVELOPMENT_GRAPH,), "labeling"),
+        MixedTask(planning_demo.DEVELOPMENT_GOAL, (planning_demo.DEVELOPMENT_SCENARIO,), "resource"),
+    )
+
+
+def draw_mixed_manifest(seed: int) -> MixedManifest:
+    """Reproduce the ordered private holdout from its 128-bit seed."""
+    if type(seed) is not int or not 0 <= seed < 2**128:
+        raise ValueError("mixed round seed must be a 128-bit unsigned integer")
+
+    def family_seed(family: int) -> int:
+        digest = sha256(_json_bytes((PROTOCOL, seed, family))).digest()
+        return int.from_bytes(digest[:16], "big")
+
+    graph_goal, graphs = graph_demo.draw_graph_holdout(family_seed(GRAPH))
+    planning_goal, scenarios = planning_demo.draw_planning_holdout(family_seed(PLANNING))
+    return MixedManifest(
+        seed,
+        _relational_tasks(relational_demo.draw_relational_round(family_seed(RELATIONAL))) + (
+            MixedTask(graph_goal, graphs, "labeling"),
+            MixedTask(planning_goal, scenarios, "precedence"),
+        ),
+    )
+
+
+def evaluate_mixed_task(
+    programmer: FrozenProgrammer | bytes | None,
+    task: MixedTask,
+    *,
+    generation_limit: int = DEFAULT_GENERATION_LIMIT,
+    inference_limit: int = CONFIG.inference_limit,
+) -> Result:
+    """Generate on the task envelope and use the family evaluator with a fixed C layout."""
+    if type(inference_limit) is not int or inference_limit < 0:
+        raise ValueError("inference limit must be a nonnegative integer")
+    return task._family.evaluate(
+        programmer, task.goal, task.instances, generation_limit=generation_limit,
+        inference_limit=min(inference_limit, task.inference_limit), output_width=OUTPUT_WIDTH,
+    )
+
+
+def reference_programmer() -> FrozenProgrammer:
+    """Combine the analytical family readouts in one feed-forward neural graph."""
+    families = tuple(_FAMILIES)
+    # The two activations per family sum to the absolute distance from its ID.
+    identity = tuple((0, column, 1) for column in range(ENCODED_SIZE))
+    distances = tuple(row for family in families for row in ((-family, 0, 1), (family, 0, -1)))
+
+    # Every feature is nonnegative and bounded by the largest possible planning cap.
+    # Suppress the entire bank (including its constant channel) on a family mismatch.
+    bound = len(planning.JOBS) * planning.MAX_COST
+    bank_width = ENCODED_SIZE + 1
+    gated = []
+    for index in range(len(families)):
+        distance = ENCODED_SIZE + 2 * index
+        penalty = (distance, -bound, distance + 1, -bound)
+        gated.append((1, *penalty))
+        gated.extend((*row, *penalty) for row in identity)
+
+    combined = [[0] for _ in range(OUTPUT_WIDTH)]
+    for index, family in enumerate(_FAMILIES.values()):
+        layer, = family.reference().layers
+        assert isinstance(layer, SparseAffine) and len(layer.rows) == family.weight_count
+        offset = index * bank_width
+        for target, row in zip(combined, layer.rows):
+            if row[0]:
+                target.extend((offset, row[0]))
+            for column, coefficient in zip(row[1::2], row[2::2], strict=True):
+                target.extend((offset + 1 + column, coefficient))
+    readout: Matrix = tuple(map(tuple, combined))
+    return FrozenProgrammer((
+        SparseAffine(identity + distances), ReLU(), SparseAffine(tuple(gated)), ReLU(), SparseAffine(readout),
+    ))
+
+
+def offline_constructor(_context: dict) -> ConstructorTurn:
+    return ConstructorTurn({
+        "action": "submit",
+        "rationale": "Gate the envelope by family and combine its analytical specialist-weight rows.",
+        "artifact": programmer_document(reference_programmer()),
+    })
+
+
+def _construct(constructor, config: ConstructionConfig) -> ConstructionResult:
+    public_tasks = {task.task_id: task for task in development_tasks()}
+    development = {}
+    for task_id, task in public_tasks.items():
+        record = task.document()
+        for instance, row in zip(task.instances, record["instances"], strict=True):
+            row["reference"] = task._family.oracle(task.goal, instance)
+        development[task_id] = record
+    return run_construction(
+        constructor, public_tasks, config=config,
+        public_context=_json_bytes({
+            "protocol": PROTOCOL,
+            "envelope_version": ENVELOPE_VERSION,
+            "config": asdict(config),
+            "output_width": OUTPUT_WIDTH,
+            "instructions": INSTRUCTIONS,
+            "family_contracts": {family.name: family.instructions for family in _FAMILIES.values()},
+            "development_tasks": development,
+        }),
+        evaluate_task=evaluate_mixed_task,
+    )
+
+
+def _attempt_document(attempt_id: str, attempt: ConstructionResult, manifest: MixedManifest) -> dict:
+    scores = {}
+    tasks = []
+    for task in manifest.tasks:
+        result = evaluate_mixed_task(
+            attempt.artifact, task, generation_limit=attempt.config.generation_limit,
+            inference_limit=attempt.config.inference_limit,
+        )
+        tasks.append({"task_id": task.task_id, "result": asdict(result)})
+        count = scores.setdefault(task.family, {
+            "exact_tasks": 0, "total_tasks": 0, "correct_instances": 0, "total_instances": 0,
+        })
+        count["exact_tasks"] += result.exact_success
+        count["total_tasks"] += 1
+        count["correct_instances"] += result.correct_instances
+        count["total_instances"] += result.total_instances
+    return {
+        "attempt_id": attempt_id,
+        "construction": attempt.audit_document(),
+        "tasks": tasks,
+        "scores": None if is_unavailable(attempt.failure) else scores,
+    }
+
+
+def _report(attempts: Mapping[str, ConstructionResult], manifest: MixedManifest) -> dict:
+    if len({attempt.config for attempt in attempts.values()}) != 1:
+        raise ValueError("mixed round attempts must share one construction config")
+    return json.loads(_json_bytes({
+        "protocol": PROTOCOL,
+        "manifest": manifest.document(),
+        "manifest_sha256": manifest.sha256,
+        "attempts": [_attempt_document(attempt_id, attempt, manifest) for attempt_id, attempt in attempts.items()],
+    }))
+
+
+def run_round(
+    constructors: Mapping[str, Callable[[dict], ConstructorTurn]] | None = None,
+    *,
+    seed: int | None = None,
+    seed_source: Callable[[int], int] = randbits,
+    config: ConstructionConfig = CONFIG,
+) -> dict:
+    """Close every construction attempt before drawing and scoring a shared manifest."""
+    if constructors is None:
+        constructors = {"reference": offline_constructor}
+    if not constructors or any(
+        type(attempt_id) is not str or not attempt_id.strip() or not callable(constructor)
+        for attempt_id, constructor in constructors.items()
+    ):
+        raise ValueError("provide constructors with distinct nonempty attempt IDs")
+    attempts = {attempt_id: _construct(constructor, config) for attempt_id, constructor in constructors.items()}
+    manifest = draw_mixed_manifest(seed_source(128) if seed is None else seed)
+    return _report(attempts, manifest)
+
+
+def _recorded_turn(event: dict, terminal_failure: str | None) -> ConstructorTurn:
+    usage = Usage(**event["usage"])
+    action = {
+        field: event[field] for field in ("action", "rationale", "task_id") if event[field] is not None
+    }
+    failure = event["failure"]
+    if not action and failure == terminal_failure and failure is not None:
+        return ConstructorTurn(None, usage, failure)
+    if failure == "invalid_action":
+        # The audit keeps the parsed fields even when the original payload is unusable.
+        return ConstructorTurn({**action, "invalid": True}, usage)
+    if "source" in event or failure == "invalid_program":
+        action["program"] = event.get("source")
+    else:
+        action["artifact"] = event["candidate"]
+    return ConstructorTurn(action, usage)
+
+
+def _without_elapsed(value: object) -> object:
+    if type(value) is dict:
+        return {
+            key: (
+                0 if key == "elapsed_ns" and type(field) is int and field >= 0
+                else field if key in ("candidate", "source", "public_context")
+                else _without_elapsed(field)
+            )
+            for key, field in value.items()
+        }
+    if type(value) is list:
+        return [_without_elapsed(item) for item in value]
+    return value
+
+
+def _summary(report: dict) -> dict:
+    return {
+        "manifest_sha256": report["manifest_sha256"],
+        "attempts": [{
+            "attempt_id": attempt["attempt_id"],
+            "receipt": attempt["construction"]["receipt"],
+            "failure": attempt["construction"]["failure"],
+            "scores": attempt["scores"],
+        } for attempt in report["attempts"]],
+    }
+
+
+def replay(report: dict) -> dict:
+    """Refreeze every recorded B, redraw the manifest, and verify behavioral outcomes."""
+    try:
+        attempts = {}
+        for row in report["attempts"]:
+            attempt_id = row["attempt_id"]
+            if type(attempt_id) is not str or not attempt_id.strip() or attempt_id in attempts:
+                raise ValueError("invalid or duplicate recorded attempt ID")
+            audit = row["construction"]
+            config = ConstructionConfig(**audit["public_context"]["config"])
+            events = audit["events"]
+            turns = iter(
+                _recorded_turn(event, audit["failure"] if index == len(events) - 1 else None)
+                for index, event in enumerate(events)
+            )
+            attempts[attempt_id] = _construct(lambda _: next(turns), config)
+        if not attempts:
+            raise ValueError("mixed round report must contain a construction attempt")
+        manifest = draw_mixed_manifest(int(report["manifest"]["seed"], 16))
+        expected = _report(attempts, manifest)
+        if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
+            raise ValueError("recorded construction, manifest, or scores differ from replay")
+    except (AttributeError, KeyError, TypeError, RecursionError) as error:
+        raise ValueError("invalid mixed round report") from error
+    return _summary(expected)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="freeze and score the reference B, then save a new report")
+    run.add_argument("report", type=Path)
+    run.add_argument("--seed", type=int, help="fix the local holdout seed for reproduction")
+    playback = commands.add_parser("replay", help="verify a report offline")
+    playback.add_argument("report", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "run":
+            report = run_round(seed=args.seed)
+            with args.report.open("xb") as stream:
+                stream.write(_json_bytes(report) + b"\n")
+            summary = _summary(report)
+        else:
+            summary = replay(json.loads(args.report.read_bytes(), object_pairs_hook=unique_fields))
+    except (OSError, ValueError, RecursionError) as error:
+        parser.error(str(error))
+    print(json.dumps(summary, sort_keys=True))
+    return int(any(
+        attempt["scores"] is None or any(
+            family["exact_tasks"] != family["total_tasks"] for family in attempt["scores"].values()
+        )
+        for attempt in summary["attempts"]
+    ))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

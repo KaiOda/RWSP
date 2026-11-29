@@ -29,8 +29,9 @@ HOLDOUT_GOALS = (
     GraphGoal(((1, 1), (1, 0)), (0, 1, 0)),
     GraphGoal(((1, 1), (0, 1)), (0, 1, 0)),
 )
-INSTRUCTIONS = f"""Construct B's weights analytically and submit one JSON action with action "submit",
-a rationale, and either an artifact or a numerical row program. B receives a 25-scalar
+ACTION_INSTRUCTIONS = """Construct B's weights analytically and submit one JSON action with action "submit",
+a rationale, and either an artifact or a numerical row program. """
+FAMILY_INSTRUCTIONS = f"""B receives a 25-scalar
 task envelope: graph family ID 2, four allowed-label bits in node attribute then label
 order, three compatibility bits for unordered label pairs 00, 01, 11, then 17 zeros.
 
@@ -42,7 +43,8 @@ breaks ties by the lowest row index. Any non-finite score fails inference. A lab
 passes when each node has an allowed label and every present edge has a compatible
 label pair. C receives no task fields. Each graph uses {INFERENCE_WORK} inference work units.
 
-""" + ARTIFACT_INSTRUCTIONS
+"""
+INSTRUCTIONS = ACTION_INSTRUCTIONS + FAMILY_INSTRUCTIONS + ARTIFACT_INSTRUCTIONS
 
 
 def _json_bytes(value: object) -> bytes:
@@ -82,7 +84,7 @@ def offline_constructor(_context: dict) -> ConstructorTurn:
     })
 
 
-def _draw(seed: int) -> tuple[GraphGoal, tuple[Graph, ...]]:
+def draw_graph_holdout(seed: int) -> tuple[GraphGoal, tuple[Graph, ...]]:
     if type(seed) is not int or not 0 <= seed < 2**128:
         raise ValueError("fixture seed must be a 128-bit unsigned integer")
     rng = Random(seed)
@@ -103,7 +105,7 @@ def _draw(seed: int) -> tuple[GraphGoal, tuple[Graph, ...]]:
 
 
 def _report(attempt, seed: int) -> dict:
-    goal, graphs = _draw(seed)
+    goal, graphs = draw_graph_holdout(seed)
     return {
         "protocol": PROTOCOL,
         "construction": attempt.audit_document(),

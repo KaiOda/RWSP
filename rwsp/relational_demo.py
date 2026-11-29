@@ -49,8 +49,9 @@ C emits that entity ID when its readout is at least 0.5. The inference limit cov
 work units per scene. C receives no task fields.
 
 """ + ARTIFACT_INSTRUCTIONS
-ROUND_INSTRUCTIONS = f"""Construct B's weights analytically and submit one JSON action with action "submit",
-a rationale, and either an artifact or a numerical row program. B receives 25 integers. The first
+ROUND_ACTION_INSTRUCTIONS = """Construct B's weights analytically and submit one JSON action with action "submit",
+a rationale, and either an artifact or a numerical row program. """
+ROUND_FAMILY_INSTRUCTIONS = f"""B receives 25 integers. The first
 is relational family ID 1, then binary source color and target color, then one-hot rule bits in
 color, any, all, unless order, then 18 zeros. Each rule selects entities of the source color.
 Color uses only that predicate and encodes target color as 0. Any requires an outgoing link
@@ -66,7 +67,8 @@ for the entity's color and its nine outgoing activations in pair and row order, 
 C emits that entity ID when its readout is at least 0.5. The per-scene inference limit is
 {ROUND_INFERENCE_WORK} work units. C receives no task fields.
 
-""" + ARTIFACT_INSTRUCTIONS
+"""
+ROUND_INSTRUCTIONS = ROUND_ACTION_INSTRUCTIONS + ROUND_FAMILY_INSTRUCTIONS + ARTIFACT_INSTRUCTIONS
 
 
 def _json_bytes(value: object) -> bytes:
