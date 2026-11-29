@@ -49,6 +49,10 @@ class GraphGoal:
         return TaskEnvelope(GRAPH, (*zero, *one, *self.edge_compatibility))
 
     @property
+    def ones_bounds(self) -> tuple[int, int]:
+        return 0, NODE_COUNT
+
+    @property
     def task_id(self) -> str:
         return "graph-" + sha256(bytes(self.envelope().encoded())).hexdigest()
 
@@ -87,6 +91,9 @@ def _assignment_failure(values: object, goal: GraphGoal, graph: Graph) -> str | 
         return "node_constraint"
     if any(not goal.edge_compatibility[values[u] + values[v]] for u, v in graph.edges):
         return "edge_constraint"
+    minimum, maximum = goal.ones_bounds
+    if not minimum <= values.count(1) <= maximum:
+        return "quota_constraint"
     return None
 
 
@@ -99,19 +106,22 @@ def solve_graph(goal: GraphGoal, graph: Graph) -> Assignment | None:
     """Find a satisfiability witness by backtracking through allowed node domains."""
     domains = tuple(tuple(label for label in LABELS if goal.allowed_labels[attr][label]) for attr in graph.attributes)
     earlier_neighbors = tuple(tuple(u for u, v in graph.edges if v == node) for node in range(NODE_COUNT))
+    minimum, maximum = goal.ones_bounds
 
-    def extend(prefix: Assignment) -> Assignment | None:
+    def extend(prefix: Assignment, ones: int) -> Assignment | None:
         node = len(prefix)
+        if ones > maximum or ones + NODE_COUNT - node < minimum:
+            return None
         if node == NODE_COUNT:
             return prefix
         for label in domains[node]:
             if all(goal.edge_compatibility[prefix[neighbor] + label] for neighbor in earlier_neighbors[node]):
-                result = extend((*prefix, label))
+                result = extend((*prefix, label), ones + label)
                 if result is not None:
                     return result
         return None
 
-    return extend(())
+    return extend((), 0)
 
 
 @dataclass(frozen=True)
@@ -215,8 +225,8 @@ def evaluate_graph(
     return replace(result, generation=generated.generation)
 
 
-def reference_programmer() -> FrozenProgrammer:
-    """Generate a specialist that scores each candidate by its negated violation count."""
+def reference_rows() -> Matrix:
+    """Generate a specialist that scores each candidate by its negated local violation count."""
     rows = []
     for assignment in ASSIGNMENTS:
         for label in assignment:
@@ -227,4 +237,8 @@ def reference_programmer() -> FrozenProgrammer:
         zeros = assignment.count(0)
         ones = assignment.count(1)
         rows.append((-NODE_COUNT, 1, zeros, 2, ones))
-    return FrozenProgrammer((SparseAffine(tuple(rows)),))
+    return tuple(rows)
+
+
+def reference_programmer() -> FrozenProgrammer:
+    return FrozenProgrammer((SparseAffine(reference_rows()),))

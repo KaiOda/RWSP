@@ -49,10 +49,10 @@ def _json_bytes(value: object) -> bytes:
     return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
-def _task_record(goal: GraphGoal, graphs: tuple[Graph, ...]) -> dict:
+def _task_record(goal: GraphGoal, graphs: tuple[Graph, ...], *, family_version: str = FAMILY_VERSION) -> dict:
     return {
         "task_id": goal.task_id,
-        "family_version": FAMILY_VERSION,
+        "family_version": family_version,
         "goal": asdict(goal),
         "encoded": goal.envelope().encoded(),
         "instances": [{"instance_id": graph.instance_id, "graph": asdict(graph)} for graph in graphs],
@@ -138,8 +138,7 @@ def _without_elapsed(value: object) -> object:
     return value
 
 
-def replay(report: dict) -> dict:
-    """Recreate the construction attempt, private draw, and score from the recording."""
+def _replay(report: dict, construct, report_for_seed) -> dict:
     try:
         event, = report["construction"]["events"]
         if "source" in event:
@@ -149,15 +148,20 @@ def replay(report: dict) -> dict:
         turn = ConstructorTurn({
             "action": event["action"], "rationale": event["rationale"], field: payload,
         }, Usage(**event["usage"]))
-        attempt = _construct(lambda _: turn)
+        attempt = construct(lambda _: turn)
         if attempt.artifact is None:
             raise ValueError("recorded construction did not freeze an artifact")
-        expected = _report(attempt, int(report["manifest"]["seed"], 16))
+        expected = report_for_seed(attempt, int(report["manifest"]["seed"], 16))
         if _json_bytes(_without_elapsed(expected)) != _json_bytes(_without_elapsed(report)):
             raise ValueError("recorded artifact, manifest, or outcome differs from replay")
     except (KeyError, TypeError, RecursionError) as error:
         raise ValueError("invalid graph fixture report") from error
-    return _summary(expected)
+    return expected
+
+
+def replay(report: dict) -> dict:
+    """Recreate the construction attempt, private draw, and score from the recording."""
+    return _summary(_replay(report, _construct, _report))
 
 
 def _summary(report: dict) -> dict:
