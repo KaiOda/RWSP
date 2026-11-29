@@ -57,4 +57,4 @@ Missing or invalid artifacts, invalid emitted weights, and rejected generations 
 
 [Pilot specification](docs/rwsp-pilot-spec.md) · [Design decisions](docs/pilot-design.md) · [Glossary](GLOSSARY.md)
 
-The strict frontier runner and the first launch outcome are documented in the [pinned protocol](docs/frontier-pilot-protocol.md) and [launch report](docs/frontier-pilot-blocked.md).
+The strict frontier runner is documented in the [pinned protocol](docs/frontier-pilot-protocol.md). See the [Flash-Lite pilot results](docs/frontier-pilot-flash-lite.md) and the [earlier Carbon and Argon launch report](docs/frontier-pilot-blocked.md).

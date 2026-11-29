@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "split": "evaluation",
+  "seed": "774a1d98392352666dd10445f1c5a94d",
+  "grammar": {
+    "gates": {
+      "AND": 2,
+      "OR": 2,
+      "XOR": 2,
+      "NOT": 1
+    },
+    "min_inputs": 1,
+    "max_inputs": 4,
+    "max_gates": 8,
+    "wires": "Inputs start at zero, followed by one wire per gate in topological order.",
+    "operands": "Every operand refers to an earlier wire.",
+    "output": "One input or gate wire."
+  },
+  "generation": {
+    "input_count": 4,
+    "size_depth_pairs": [
+      [
+        3,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "candidate": "Sample gates along a spine, with one input-only branch at selected layers.",
+    "difficulty": "Size is the gate count. Depth is the longest input-to-output gate path.",
+    "development": "Start with the public conjunction and fill to three tasks per tier.",
+    "draw": "Use an independent 128-bit seed and Python Random.random for each evaluation round."
+  },
+  "split_rules": {
+    "domain": "All input assignments in lexicographic order, using 0 before 1.",
+    "held_out": "Reject full truth tables found in development or already drawn for evaluation.",
+    "matched_difficulty": "Match the development count at each size and depth."
+  },
+  "tasks": [
+    {
+      "task_id": "circuit-472dca8bb84560144199518352be8305b231c5e5c3650cb35f877917026c186b",
+      "size": 3,
+      "depth": 3,
+      "difficulty": "size-3-depth-3",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 1,
+            "right": 0
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 2
+          },
+          {
+            "operation": "OR",
+            "left": 5,
+            "right": 3
+          }
+        ],
+        "output": 6
+      },
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task_id": "circuit-48956230f1b2f420e8f27675190cd6ffa97f734ce4a6f07478842c981902a048",
+      "size": 3,
+      "depth": 3,
+      "difficulty": "size-3-depth-3",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 0,
+            "right": 3
+          },
+          {
+            "operation": "NOT",
+            "left": 4,
+            "right": null
+          },
+          {
+            "operation": "AND",
+            "left": 5,
+            "right": 3
+          }
+        ],
+        "output": 6
+      },
+      "truth_table": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "task_id": "circuit-89c0cf7b049be8affd882fabe2cacf817ff7eb79a2e034e854a7cb8a6163f91e",
+      "size": 3,
+      "depth": 3,
+      "difficulty": "size-3-depth-3",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 0,
+            "right": 2
+          },
+          {
+            "operation": "AND",
+            "left": 4,
+            "right": 2
+          },
+          {
+            "operation": "AND",
+            "left": 5,
+            "right": 1
+          }
+        ],
+        "output": 6
+      },
+      "truth_table": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task_id": "circuit-d6f4ec035653f3c813a2391c19d394e61c5cb3ee05b43ae39b8b8f5006a45361",
+      "size": 5,
+      "depth": 4,
+      "difficulty": "size-5-depth-4",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "OR",
+            "left": 1,
+            "right": 2
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 1
+          },
+          {
+            "operation": "OR",
+            "left": 5,
+            "right": 1
+          },
+          {
+            "operation": "AND",
+            "left": 0,
+            "right": 3
+          },
+          {
+            "operation": "XOR",
+            "left": 6,
+            "right": 7
+          }
+        ],
+        "output": 8
+      },
+      "truth_table": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "task_id": "circuit-7a90baea8333ecd2b9580753e89916ffdbec4060a16bdeb7faea5e55b4e3802b",
+      "size": 5,
+      "depth": 4,
+      "difficulty": "size-5-depth-4",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "OR",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "operation": "XOR",
+            "left": 3,
+            "right": 2
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 5
+          },
+          {
+            "operation": "OR",
+            "left": 6,
+            "right": 2
+          },
+          {
+            "operation": "OR",
+            "left": 7,
+            "right": 2
+          }
+        ],
+        "output": 8
+      },
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "task_id": "circuit-f0294df10c93e9f6211bfe09d64d71e4a1ee9c5579e21f5758977a8ebe8250c1",
+      "size": 5,
+      "depth": 4,
+      "difficulty": "size-5-depth-4",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 1,
+            "right": 3
+          },
+          {
+            "operation": "OR",
+            "left": 2,
+            "right": 1
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 5
+          },
+          {
+            "operation": "AND",
+            "left": 6,
+            "right": 2
+          },
+          {
+            "operation": "AND",
+            "left": 7,
+            "right": 3
+          }
+        ],
+        "output": 8
+      },
+      "truth_table": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "task_id": "circuit-f427374654ace2c13bd5a11f738adafca6eac375b58ae67cb481db21401af473",
+      "size": 8,
+      "depth": 5,
+      "difficulty": "size-8-depth-5",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 3,
+            "right": 2
+          },
+          {
+            "operation": "AND",
+            "left": 2,
+            "right": 0
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 5
+          },
+          {
+            "operation": "OR",
+            "left": 1,
+            "right": 0
+          },
+          {
+            "operation": "OR",
+            "left": 6,
+            "right": 7
+          },
+          {
+            "operation": "OR",
+            "left": 1,
+            "right": 0
+          },
+          {
+            "operation": "OR",
+            "left": 8,
+            "right": 9
+          },
+          {
+            "operation": "AND",
+            "left": 10,
+            "right": 3
+          }
+        ],
+        "output": 11
+      },
+      "truth_table": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "task_id": "circuit-d1e4e5094338448f1028ebb10f21ef1b432d019e8c027ea26c8f42b3b3c496c1",
+      "size": 8,
+      "depth": 5,
+      "difficulty": "size-8-depth-5",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "XOR",
+            "left": 2,
+            "right": 0
+          },
+          {
+            "operation": "AND",
+            "left": 4,
+            "right": 1
+          },
+          {
+            "operation": "OR",
+            "left": 2,
+            "right": 1
+          },
+          {
+            "operation": "OR",
+            "left": 5,
+            "right": 6
+          },
+          {
+            "operation": "AND",
+            "left": 2,
+            "right": 3
+          },
+          {
+            "operation": "XOR",
+            "left": 7,
+            "right": 8
+          },
+          {
+            "operation": "XOR",
+            "left": 0,
+            "right": 2
+          },
+          {
+            "operation": "OR",
+            "left": 9,
+            "right": 10
+          }
+        ],
+        "output": 11
+      },
+      "truth_table": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "task_id": "circuit-ebffd7cd5d42ddb3c1d0fc7385c45ad077cfaa9f783a7fb42dbcecaf79b6e20b",
+      "size": 8,
+      "depth": 5,
+      "difficulty": "size-8-depth-5",
+      "circuit": {
+        "input_count": 4,
+        "gates": [
+          {
+            "operation": "OR",
+            "left": 1,
+            "right": 3
+          },
+          {
+            "operation": "AND",
+            "left": 0,
+            "right": 3
+          },
+          {
+            "operation": "XOR",
+            "left": 4,
+            "right": 5
+          },
+          {
+            "operation": "OR",
+            "left": 6,
+            "right": 1
+          },
+          {
+            "operation": "OR",
+            "left": 3,
+            "right": 1
+          },
+          {
+            "operation": "AND",
+            "left": 7,
+            "right": 8
+          },
+          {
+            "operation": "OR",
+            "left": 3,
+            "right": 1
+          },
+          {
+            "operation": "OR",
+            "left": 9,
+            "right": 10
+          }
+        ],
+        "output": 11
+      },
+      "truth_table": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
