@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from rwsp import graph, mixed_round, planning, relational
+from rwsp import graph, hard_graph, hard_planning, mixed_round, planning, relational
 from rwsp.benchmark import generate_weights
 from rwsp.calibration_requests import SpendLedger
 from rwsp.direct import SOLVER, WEIGHTS
@@ -44,8 +44,34 @@ class MixedCalibrationTest(unittest.TestCase):
                 self.assertEqual(reopened.summary()["guarded_microusd"], 8_002_000)
                 self.assertEqual(reopened.summary()["unknown_reserved_microusd"], 8_000_000)
 
+    def test_harder_protocol_supports_three_separated_rounds_after_v3(self):
+        protocol = mixed_round.HARD_PROTOCOL
+        old = mixed_round.draw_mixed_manifest(42, protocol=mixed_round.BALANCED_PROTOCOL)
+        candidates = iter(range(256, 4096))
+        exposed = (old,)
+        for _ in range(3):
+            manifest = mixed_round.draw_disjoint_manifest(
+                exposed, protocol=protocol, seed_source=lambda _: next(candidates),
+            )
+            mixed_round.validate_disjoint_manifest(manifest, exposed)
+            self.assertEqual([task.tier for task in manifest.tasks], [
+                "interacting", "quantifier", "exception", "signed", "two_hop", "two_hop",
+                "chain", "diamond", "join",
+            ])
+            self.assertEqual(sum(len(task.instances) for task in manifest.tasks), 72)
+            exposed += (manifest,)
+        self.assertTrue(mixed_round.check_two_round_pool(exposed[:2], protocol=protocol))
+
     def test_completed_calibration_replays_valid_misses_separately_from_unavailability(self):
-        reference = mixed_round.reference_programmer(protocol=mixed_round.BALANCED_PROTOCOL)
+        self._check_completed_calibration(mixed_round.BALANCED_PROTOCOL)
+
+    def test_harder_calibration_scores_and_replays_the_three_new_family_versions(self):
+        self._check_completed_calibration(mixed_round.HARD_PROTOCOL)
+
+    def _check_completed_calibration(self, protocol):
+        reference = mixed_round.reference_programmer(protocol=protocol)
+        graph_family = hard_graph if protocol == mixed_round.HARD_PROTOCOL else graph
+        planning_family = hard_planning if protocol == mixed_round.HARD_PROTOCOL else planning
         readout = reference.layers[-1]
         planning_bank = 52
         rows = tuple((row[0], *(part for column, value in zip(row[1::2], row[2::2], strict=True)
@@ -76,28 +102,30 @@ class MixedCalibrationTest(unittest.TestCase):
                 else:
                     observation = tuple(prompt["observation"])
                     if task.family == "graph":
-                        item = next(item for item in task.instances if graph.graph_observation(item) == observation)
-                        answer = graph.solve_graph(task.goal, item)
+                        item = next(item for item in task.instances if graph_family.graph_observation(item) == observation)
+                        answer = graph_family.solve_graph(task.goal, item)
                     elif task.family == "relational":
                         item = next(item for item in task.instances if relational.relational_observation(item) == observation)
                         answer = relational.relational_expected(task.goal, item)
                     else:
-                        item = planning.Scenario(observation[5:8], observation[8:11])
-                        answer = planning.certify_planning(task.goal, item)[1][0]
+                        job_count = len(planning_family.JOBS)
+                        start = 2 + job_count
+                        item = planning_family.Scenario(observation[start:start + job_count], observation[start + job_count:])
+                        answer = planning_family.certify_planning(task.goal, item)[1][0]
             return 200, {"model": "offline-fixture", "status": "completed", "output": [
                 {"type": "message", "content": [{"type": "output_text", "text": json.dumps(answer)}]},
             ], "usage": {"input_tokens": 99, "output_tokens": 72}}
 
         def draw(_):
             self.assertEqual(submissions, 2)
-            manifest = mixed_round.draw_mixed_manifest(42, protocol=mixed_round.BALANCED_PROTOCOL)
+            manifest = mixed_round.draw_mixed_manifest(42, protocol=protocol)
             direct_tasks.update((json.dumps(task.document()["goal"], sort_keys=True), task) for task in manifest.tasks)
             return 42
 
         with TemporaryDirectory() as work:
             output, journal = Path(work) / "fixture", Path(work) / "requests.jsonl"
             report = run_calibration(output, journal, send, models=(ASTRA, CARBON), budgets=(GENEROUS,),
-                                     seed_source=draw, notify=lambda _: None)
+                                     seed_source=draw, notify=lambda _: None, benchmark=protocol)
             saved = json.loads((output / "calibration.json").read_bytes())
             evidence = replay(saved)
             self.assertEqual(evidence["manifest_sha256"], report["manifest_sha256"])
