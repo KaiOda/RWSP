@@ -29,6 +29,14 @@ python -m rwsp.pilot .rwsp-private/frontier-round
 
 For a single-model feasibility round, use `python -m rwsp.pilot --model gemini-3.5-flash-lite .rwsp-private/flash-lite-round` or select `gemini-4-hydrogen` with `--model` or `--hydrogen`. Each round retains two independent construction attempts, nine held-out circuits, and three direct comparison circuits. The guard and reported USD estimates use the selected model's standard paid rates as a ceiling on free-tier usage. [Flash-Lite pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) · [Hydrogen pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
 
+Run GPT-6.2 Sol with `OPENAI_API_KEY` configured locally. This command uses the same manifest, task selection, action and output token limits, and $2 cap as the Flash-Lite pilot.
+
+```sh
+python -m rwsp.pilot --model gpt-6.2-sol --manifest results/2026-11-29-flash-lite/manifest.json .rwsp-private/openai-sol-round
+```
+
+The OpenAI adapter uses the Responses API with high reasoning effort, standard service, storage disabled, and no prompt caching. The published standard short-context rates are $2 per million input tokens and $10 per million output tokens. Output usage includes reasoning. The constructor receives only public development material. The reused manifest was already public before this run, and the providers' reasoning settings differ, so score differences are descriptive. [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)
+
 ## Spend and evidence
 
 Use the Gemini Developer API standard text rates current on the UTC request date. Google's published rates for both models are $2 input and $10 output per million tokens through November 30, 2026, then $4 and $20 starting December 1. Count delivered and thinking tokens as output. Estimates apply full input rates, so eligible implicit caching can reduce provider charges. Before every request reserve one input token per UTF-8 byte plus 1,024 overhead tokens, and the full requested output limit, all at the higher tariffs. Admit a request only when the sum of existing guarded spend and its reservation fits the authorized $2 cap. Preserve the full reservation when billable usage is unknown and stop subsequent calls if reported usage exceeds a token reservation. The runner does not retry calls. [Carbon pricing](https://aistudio.google.com/docs/pricing#gemini-4-carbon) · [Argon pricing](https://aistudio.google.com/docs/pricing#gemini-4-argon) · [Interactions API](https://aistudio.google.com/api-reference/interactions-api?api-version=v1)

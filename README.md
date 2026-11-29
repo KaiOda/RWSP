@@ -11,6 +11,8 @@ python -m unittest discover -s tests
 
 The demo reports `exact_success` as true and 16 of 16 assignments correct. The JSON output includes the expected and observed bits for every assignment. The command exits with status 1 if the generated specialist disagrees with the oracle on any assignment.
 
+The [sequence-rule pilot](docs/sequence-pilot.md) adds behavior-to-weights tasks and exhaustively checks all 256 input assignments for each rule. The Boolean circuit demo serves as the smoke test.
+
 ## Public circuit and encoding
 
 A circuit has one to four input wires and up to eight gates in topological order. It selects one input or gate wire as its output. Number wires from zero with the inputs first, then one wire per gate. Gate operands must refer to earlier wires. Binary gates take two operands and `NOT` takes one.

@@ -1,12 +1,14 @@
 import json
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 from rwsp.calibration import calibration_manifest
 from rwsp.fixtures import GATE_TEMPLATES
 from rwsp.manifest import load_manifest
-from rwsp.pilot import run_pilot
+from rwsp.pilot import OPENAI_SOL, run_pilot
 
 
 def analytical_program():
@@ -35,6 +37,70 @@ def analytical_program():
 
 
 class FrontierPilotTests(unittest.TestCase):
+    def test_openai_high_reuses_released_tasks_and_counts_reasoning_once(self):
+        released = Path("results/2026-11-29-flash-lite/manifest.json")
+        manifest = load_manifest(released)
+        reference = list(map(json.loads, released.with_name("requests.jsonl").read_text().splitlines()))
+        reference = [row for row in reference if row["event"] == "reserved"]
+        calls = []
+        prompt_hashes = []
+
+        def fixture_send(request):
+            context = json.loads(request["input"])
+            calls.append(context)
+            prompt = request["input"]
+            if "config" in context:
+                self.assertEqual(context["config"]["provider"], "openai")
+                self.assertEqual(context["config"]["model"], OPENAI_SOL)
+                comparable = {**context, "config": {
+                    **context["config"], "provider": "google-gemini", "model": "gemini-3.5-flash-lite",
+                }}
+                prompt = json.dumps(comparable, separators=(",", ":"), ensure_ascii=True)
+            prompt_hashes.append(sha256(prompt.encode()).hexdigest())
+            self.assertEqual(request["model"], OPENAI_SOL)
+            self.assertEqual(request["reasoning"], {"effort": "high"})
+            self.assertEqual(request["service_tier"], "default")
+            self.assertEqual(request["prompt_cache_options"], {"mode": "explicit"})
+            self.assertFalse(request["store"])
+            self.assertTrue({"tools", "previous_response_id", "conversation"}.isdisjoint(request))
+            if "history" in context:
+                self.assertEqual(request["max_output_tokens"], 8192)
+                self.assertTrue(all(task.task_id not in request["input"] for task in manifest.tasks))
+                action = "submit" if context["history"] else "test"
+                data = {"action": action, "rationale": "Use ReLU selectors.", "program": analytical_program()}
+            else:
+                weights = context["mode"] == "direct_a_to_c"
+                self.assertEqual(request["max_output_tokens"], 1800 if weights else 900)
+                data = [0] * (268 if weights else 16)
+            return 200, {
+                "status": "completed", "model": OPENAI_SOL,
+                "usage": {"input_tokens": 100, "output_tokens": 50, "output_tokens_details": {"reasoning_tokens": 30}},
+                "output": [{"type": "reasoning"}, {"type": "message", "role": "assistant", "content": [
+                    {"type": "output_text", "text": json.dumps(data)},
+                ]}],
+            }
+
+        with tempfile.TemporaryDirectory() as temp, patch("rwsp.pilot.draw_evaluation_manifest") as draw:
+            output = Path(temp) / "release"
+            run_pilot(output, fixture_send, model=OPENAI_SOL, manifest_path=released)
+            draw.assert_not_called()
+            self.assertEqual((output / "manifest.json").read_bytes(), released.read_bytes())
+            self.assertEqual([len(call["history"]) for call in calls[:4]], [0, 1, 0, 1])
+            same_prompt_positions = (0, 2, 4, 5, 6, 7, 8, 9)
+            for position in same_prompt_positions:
+                self.assertEqual(prompt_hashes[position], reference[position]["request_input_sha256"])
+            protocol = json.loads((output / "protocol.json").read_text())
+            self.assertEqual(protocol["manifest_source"], "released_replay")
+            self.assertEqual(protocol["thinking_level"], "high")
+            self.assertEqual(protocol["spend_cap_microusd"], 2_000_000)
+            report = json.loads((output / "strict-round.json").read_text())
+            self.assertEqual(report["summary"]["by_model"][0]["provider"], "openai")
+            self.assertEqual(report["summary"]["scores"]["exact_task_success"]["numerator"], 18)
+            spend = json.loads((output / "spend.json").read_text())
+            self.assertEqual(spend["total_operations"], 10)
+            self.assertEqual(spend["known_estimated_microusd"], 10 * (100 * 2 + 50 * 10))
+            self.assertEqual(spend["unknown_reserved_microusd"], 0)
+
     def test_single_model_uses_two_attempts_and_its_own_pricing(self):
         calls = []
 

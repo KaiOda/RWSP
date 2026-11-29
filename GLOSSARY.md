@@ -47,7 +47,13 @@ An evaluation input for a held-out task, supplied to the specialist to test the 
 A comparison in which each submitted neural programmer is evaluated on the same privately drawn set of held-out tasks. The task manifest is published after the round closes.
 
 **Exact task success**  
-The outcome when a neural programmer emits a valid specialist that agrees with the specified circuit on every input assignment.
+The outcome when a neural programmer emits a valid specialist that satisfies the task’s success criterion on every scored input.
+
+**Budget profile**\
+The resource limits for one benchmark configuration, covering construction, weight generation, and specialist inference.
+
+**Frontier headroom**\
+The observed gap between the strongest evaluated frontier model configurations and perfect exact task success at a stated budget profile.
 
 **Leaderboard rank**\
 A constructor model's position by exact task success rate among at least two scored models in the same evaluation round and budget profile. Equal rates share a rank.

@@ -24,6 +24,29 @@ from .specialist import SPECIALIST_WEIGHT_COUNT
 
 PROTOCOL = "rwsp-strict-construction-v1"
 MAX_RATIONALE_LENGTH = 4096
+ARTIFACT_INSTRUCTIONS = f"""The artifact has "format": "{ARTIFACT_FORMAT}" and "layers": a list of objects
+in execution order. Approved layers are {{"op":"relu"}}, {{"op":"affine",
+"rows":[[w0,...,bias],...]}}, and {{"op":"sparse_affine",
+"rows":[[bias,column,weight,...],...]}}. Sparse columns are zero-based and
+strictly increasing. Each row has one output. Limits are {MAX_ARTIFACT_BYTES}
+artifact bytes, {MAX_LAYERS} layers, {MAX_LAYER_WIDTH} outputs per layer, and
+{MAX_GRAPH_WORK} scalar work units. One unit covers a weight term including
+bias, ReLU activation, or the specialist's readout threshold. The configured
+construction action, generation, and inference limits are in config.
+
+A numerical row program has the same format and layer fields as an artifact.
+In any affine rows list, replace consecutive rows with
+{{"repeat": N, "rows": [row or group, ...]}}. The compiler emits the group's rows
+for each iteration, in order, starting with index 0. Groups can nest four deep
+and bind "i0", "i1", "i2", and "i3" in outer-to-inner order. N is a literal
+integer from 1 to {MAX_LAYER_WIDTH}. Each row term is a finite number, a bound
+index string, or ["+", left, right], ["-", left, right], or ["*", left, right].
+For example, {{"repeat":3,"rows":[[0,["+",5,"i0"],1]]}} expands to the sparse
+rows [[0,5,1],[0,6,1],[0,7,1]]. Computing rows has no task input and runs before
+testing or freezing. Source and compiled artifact are audited. Limits are
+{MAX_ARTIFACT_BYTES} source bytes, {MAX_EXPRESSION_DEPTH} expression depth, and
+{MAX_COMPILE_STEPS} compilation steps (one per row, group visit, or term).
+"""
 INSTRUCTIONS = f"""Build a reusable neural programmer B for Boolean circuits.
 Analytically calculate B's weights from a circuit-independent design. Inspect
 public development feedback to revise the design. Fitting weights to examples or
@@ -54,29 +77,7 @@ affine rows and ReLU, and stores the combination dot product in that gate wire.
 Finally emit {MAX_WIRES} readout weights for a dot product against the final
 signals, thresholded at 0.5 inclusive.
 
-The artifact has "format": "{ARTIFACT_FORMAT}" and "layers": a list of objects
-in execution order. Approved layers are {{"op":"relu"}}, {{"op":"affine",
-"rows":[[w0,...,bias],...]}}, and {{"op":"sparse_affine",
-"rows":[[bias,column,weight,...],...]}}. Sparse columns are zero-based and
-strictly increasing. Each row has one output. Limits are {MAX_ARTIFACT_BYTES}
-artifact bytes, {MAX_LAYERS} layers, {MAX_LAYER_WIDTH} outputs per layer, and
-{MAX_GRAPH_WORK} scalar work units. One unit covers a weight term including
-bias, ReLU activation, or the specialist's readout threshold. The configured
-construction action, generation, and inference limits are in config.
-
-A numerical row program has the same format and layer fields as an artifact.
-In any affine rows list, replace consecutive rows with
-{{"repeat": N, "rows": [row or group, ...]}}. The compiler emits the group's rows
-for each iteration, in order, starting with index 0. Groups can nest four deep
-and bind "i0", "i1", "i2", and "i3" in outer-to-inner order. N is a literal
-integer from 1 to {MAX_LAYER_WIDTH}. Each row term is a finite number, a bound
-index string, or ["+", left, right], ["-", left, right], or ["*", left, right].
-For example, {{"repeat":3,"rows":[[0,["+",5,"i0"],1]]}} expands to the sparse
-rows [[0,5,1],[0,6,1],[0,7,1]]. Computing rows has no task input and runs before
-testing or freezing. Source and compiled artifact are audited. Limits are
-{MAX_ARTIFACT_BYTES} source bytes, {MAX_EXPRESSION_DEPTH} expression depth, and
-{MAX_COMPILE_STEPS} compilation steps (one per row, group visit, or term).
-"""
+""" + ARTIFACT_INSTRUCTIONS
 
 
 @dataclass(frozen=True, slots=True)
@@ -187,9 +188,7 @@ def _json_bytes(data: object) -> bytes:
     return json.dumps(data, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
-def _handle_action(
-    turn: ConstructorTurn, tasks: dict[str, Circuit], config: ConstructionConfig,
-) -> ConstructionEvent:
+def _handle_action(turn: ConstructorTurn, tasks, config: ConstructionConfig, evaluate_task) -> ConstructionEvent:
     action = turn.action
     if type(action) is not dict:
         return ConstructionEvent(None, usage=turn.usage, failure="invalid_action")
@@ -231,7 +230,7 @@ def _handle_action(
     receipt = ArtifactReceipt(hashlib.sha256(candidate).hexdigest(), len(candidate))
     event = replace(event, candidate=candidate, receipt=receipt)
     if event.action == "test":
-        feedback = evaluate(
+        feedback = evaluate_task(
             candidate, tasks[event.task_id], generation_limit=config.generation_limit,
             inference_limit=config.inference_limit,
         )
@@ -266,18 +265,22 @@ def construction_context(tasks: Mapping[str, Circuit], config: ConstructionConfi
 
 def run_construction(
     adapter: Callable[[dict], ConstructorTurn],
-    development_tasks: Mapping[str, Circuit],
+    development_tasks: Mapping[str, object],
     *,
     config: ConstructionConfig,
+    public_context: bytes | None = None,
+    evaluate_task=evaluate,
 ) -> ConstructionResult:
     """Give a trusted adapter only public JSON data and accept declarative actions."""
     tasks = dict(development_tasks)
     if not tasks or any(
-        type(task_id) is not str or not 0 < len(task_id) <= 256 or type(circuit) is not Circuit
-        for task_id, circuit in tasks.items()
+        type(task_id) is not str or not 0 < len(task_id) <= 256
+        or (public_context is None and type(task) is not Circuit)
+        for task_id, task in tasks.items()
     ):
         raise ValueError("provide public development circuits with nonempty task IDs")
-    public_context = construction_context(tasks, config)
+    if public_context is None:
+        public_context = construction_context(tasks, config)
     events = []
     submission = None
     failure = "action_budget"
@@ -299,7 +302,7 @@ def run_construction(
             failure = turn.failure
             events.append(ConstructionEvent(None, usage=turn.usage, failure=failure))
             break
-        event = _handle_action(turn, tasks, config)
+        event = _handle_action(turn, tasks, config, evaluate_task)
         events.append(event)
         if event.action == "submit" and event.failure != "invalid_action":
             failure = event.failure
