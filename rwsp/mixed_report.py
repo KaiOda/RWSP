@@ -24,7 +24,7 @@ type Pairing = Callable[[mixed_round.MixedTask, dict], PairedTask]
 
 
 def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
-    if task.protocol == mixed_round.DENSE_PROTOCOL:
+    if task.protocol in mixed_round.DENSE_RELATIONAL_PROTOCOLS:
         from . import dense_relational
 
         return PairedTask(
@@ -54,6 +54,24 @@ def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
 
 
 def _graph_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
+    if task.protocol == mixed_round.RECURRENT_PROTOCOL:
+        from . import recurrent_graph
+
+        return PairedTask(
+            task.task_id, task.family_version,
+            {"goal": asdict(task.goal), "criteria": recurrent_graph.DIRECT_CRITERIA,
+             "observation_schema": recurrent_graph.DIRECT_OBSERVATION},
+            recurrent_graph.FAMILY_INSTRUCTIONS,
+            tuple(PairedInstance(
+                item.instance_id, recurrent_graph.graph_observation(item),
+                lambda answer, item=item: (
+                    None if recurrent_graph.graph_matches(answer, task.goal, item) else "constraint_or_reward_mismatch"
+                ),
+            ) for item in task.instances),
+            scored, lambda weights, limit: asdict(recurrent_graph.score_graph(
+                weights, task.goal, task.instances, inference_limit=limit,
+            )),
+        )
     if task.protocol in mixed_round.HARD_PROTOCOLS:
         from . import hard_graph
 
@@ -231,12 +249,19 @@ def _scores(rows: list[dict], method: str, *, legacy: bool) -> dict:
         )),
         "task_unavailability": dict(Counter(row["unavailability"] for row in scheduled if row["unavailability"])),
     }
-    gaps = [item["objective_gap"] for result in observed for item in result["instances"] if "objective_gap" in item]
     if any(row["task"]["family"] == "planning" for row in rows):
+        gaps = [item["objective_gap"] for row in scheduled if row["observed"] and row["task"]["family"] == "planning"
+                for item in row["result"]["instances"] if "objective_gap" in item]
         score["objective_gap"] = _totals(gaps, sum(
             len(row["task"]["instances"]) for row in scheduled if row["task"]["family"] == "planning"
         ))
         score["objective_gap"]["mean"] = sum(gaps) / len(gaps) if gaps else None
+    graph_rows = [row for row in scheduled if row["task"]["family"] == "graph"]
+    graph_cases = [item for row in graph_rows if row["observed"] for item in row["result"]["instances"]]
+    if any("objective_gap" in item for item in graph_cases):
+        gaps = [item["objective_gap"] for item in graph_cases if item.get("objective_gap") is not None]
+        score["graph_objective_gap"] = _totals(gaps, sum(len(row["task"]["instances"]) for row in graph_rows))
+        score["graph_objective_gap"]["mean"] = sum(gaps) / len(gaps) if gaps else None
     return score
 
 

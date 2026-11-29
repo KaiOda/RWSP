@@ -95,3 +95,16 @@ python -m rwsp.candidate_controls replay controls-v5.json
 ```
 
 All strata passed admission on the 32 diagnostic seeds from 0 through 31. Every relational task had at least one instance where the four-edge shortcut disagreed with the exact answer. The v5 generator also left room for two disjoint draws after excluding the exposed v3 and v4 calibration manifests and a v5 diagnostic draw.
+
+## Recurrent weighted graph contract
+
+`rwsp-mixed-round-v6` replaces the signed graph task with six-vertex weighted graph optimization. Task goals encode permissions by vertex type, two edge compatibility tables, a global quota for label two, and two reward multipliers. C assigns one of three labels to each vertex. Any feasible assignment with maximal certified reward passes.
+
+The graph specialist takes 839 B-supplied weights and runs for a fixed 768 recurrent steps. Fixed computation supplies raw graph fields, shared affine and ReLU blocks, state updates, sum pooling, and output decoding. The reference encodes exhaustive search inside the generated recurrent network. The evaluator checks the result against an external exact optimization control. The per-graph limit is 2,943,096 inference work units.
+
+```sh
+python -m rwsp.mixed_round run mixed-v6.json --recurrent --seed 42
+python -m rwsp.mixed_round replay mixed-v6.json
+python -m rwsp.candidate_controls run controls-v6.json --recurrent --seed 42
+python -m rwsp.candidate_controls replay controls-v6.json
+```

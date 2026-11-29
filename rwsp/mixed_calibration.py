@@ -12,7 +12,7 @@ from types import MappingProxyType
 
 from . import candidate_controls, mixed_hypernetwork, mixed_report, mixed_round
 from .baselines import BaselineTurn
-from .calibration_requests import CALIBRATION_CAP, SPEND_CAP, GuardedRequests, SpendLedger
+from .calibration_requests import CALIBRATION_CAP, EXTENDED_CALIBRATION_CAP, SPEND_CAP, GuardedRequests, SpendLedger
 from .construction import ConstructionConfig, ConstructorTurn, Usage, is_unavailable
 from .direct import SOLVER, WEIGHTS
 from .neural import unique_fields
@@ -66,13 +66,17 @@ def _config(model, budget, benchmark=mixed_round.BALANCED_PROTOCOL):
                               budget.generation_limit, mixed_round.config_for_protocol(benchmark).inference_limit)
 
 
+def _calibration_cap(benchmark):
+    return EXTENDED_CALIBRATION_CAP if benchmark == mixed_round.RECURRENT_PROTOCOL else CALIBRATION_CAP
+
+
 def _protocol(models, budgets, phase, benchmark=mixed_round.BALANCED_PROTOCOL):
     document = {
         "protocol": PROTOCOL, "phase": phase, "benchmark": benchmark,
         "models": [asdict(model) for model in models], "profiles": [asdict(budget) for budget in budgets],
         "attempts_per_cohort": ATTEMPTS_PER_COHORT,
         "inference_ceiling": mixed_round.config_for_protocol(benchmark).inference_limit,
-        "spend_cap_microusd": SPEND_CAP, "calibration_cap_microusd": CALIBRATION_CAP,
+        "spend_cap_microusd": SPEND_CAP, "calibration_cap_microusd": _calibration_cap(benchmark),
         "direct_selection": DIRECT_SELECTION, "direct_output_tokens": dict(DIRECT_TOKENS),
         "transport": {
             "openai": {"endpoint": OPENAI_ENDPOINT, "service_tier": "default", "prompt_cache_mode": "explicit"},
@@ -190,12 +194,12 @@ def run_calibration(output, ledger_path, send, *, models=(ASTRA, CARBON), budget
     if benchmark not in mixed_round.CALIBRATION_PROTOCOLS:
         raise ValueError("benchmark is not eligible for mixed calibration")
     protocol = _protocol(models, budgets, "calibration", benchmark)
-    harness = _harness_snapshot() if benchmark == mixed_round.DENSE_PROTOCOL else None
+    harness = _harness_snapshot() if benchmark in mixed_round.DENSE_RELATIONAL_PROTOCOLS else None
     output.mkdir()
     _write(output / "protocol.json", protocol)
     trained = mixed_hypernetwork.fit_mixed_hypernetwork(protocol=benchmark)
     (output / "frozen-hypernetwork.json").write_bytes(trained.artifact)
-    with SpendLedger(ledger_path) as ledger:
+    with SpendLedger(ledger_path, calibration_cap=protocol["calibration_cap_microusd"]) as ledger:
         if any(row.get("run") == output.name for row in ledger.rows):
             raise ValueError("choose a run directory name unused in this journal")
         requests = GuardedRequests(ledger, send, run_id=output.name, notify=notify)
@@ -341,7 +345,8 @@ def verify_ledger(report, ledger_path, run_id):
     """Match all scheduled constructor and comparison requests to the durable spend journal."""
     if not ledger_path.is_file():
         raise ValueError("the shared spend journal is missing")
-    with SpendLedger(ledger_path) as ledger:
+    calibration_cap = _calibration_cap(report["protocol"]["benchmark"])
+    with SpendLedger(ledger_path, calibration_cap=calibration_cap) as ledger:
         if ledger.summary(through_run=run_id) != report["spend"]:
             raise ValueError("recorded spend differs from the shared journal")
         rows = [row for row in ledger.rows if row.get("run") == run_id]
@@ -365,6 +370,7 @@ def verify_ledger(report, ledger_path, run_id):
         for row, event in zip(observed, events, strict=True):
             if (row["mode"] != mode or row["model"] != model.model or row["provider"] != model.provider
                     or row["phase"] != report["protocol"]["phase"] or row["output_token_bound"] != bound
+                    or row.get("calibration_cap_microusd", CALIBRATION_CAP) != calibration_cap
                     or tuple(row["guard_rates_usd_per_million"]) != model.rates):
                 raise ValueError("request parameters differ from the pinned calibration settings")
             rates = (2, 10) if model == CARBON and row["started_utc"][:10] < "2026-12-01" else model.rates
@@ -461,7 +467,7 @@ def register_release(report, ledger_path, run_id):
     exposed = tuple(_manifest(document) for document in (*report["exposed"], report["manifest"]))
     benchmark = report["protocol"]["benchmark"]
     harness = _harness_snapshot()
-    if benchmark == mixed_round.DENSE_PROTOCOL and report.get("harness") != harness:
+    if benchmark in mixed_round.DENSE_RELATIONAL_PROTOCOLS and report.get("harness") != harness:
         raise ValueError("release registration requires the source used for calibration")
     if not mixed_round.check_two_round_pool(exposed, protocol=benchmark):
         raise ValueError("release registration blocked by the remaining two-round goal and observation pool")
@@ -488,7 +494,7 @@ def register_release(report, ledger_path, run_id):
             "eligibility": "Require admitted reference and conditioning controls and all model gates in both rounds",
         },
     }
-    if benchmark == mixed_round.DENSE_PROTOCOL:
+    if benchmark in mixed_round.DENSE_RELATIONAL_PROTOCOLS:
         registration["harness"] = harness
     return registration
 
@@ -539,6 +545,7 @@ def main():
         variants = command.add_mutually_exclusive_group()
         variants.add_argument("--hard", action="store_const", const=mixed_round.HARD_PROTOCOL, dest="benchmark")
         variants.add_argument("--dense", action="store_const", const=mixed_round.DENSE_PROTOCOL, dest="benchmark")
+        variants.add_argument("--recurrent", action="store_const", const=mixed_round.RECURRENT_PROTOCOL, dest="benchmark")
     playback = commands.add_parser("replay")
     playback.add_argument("report", type=Path)
     playback.add_argument("--ledger", type=Path)

@@ -14,8 +14,8 @@ from secrets import randbits
 from . import graph, mixed_round, planning, relational
 from .benchmark import generate_weights
 from .mixed_round import (
-    CALIBRATION_PROTOCOLS, CANDIDATE_PROTOCOL, DENSE_PROTOCOL, HARD_PROTOCOL, HARD_PROTOCOLS,
-    OUTPUT_WIDTH, MixedManifest, MixedTask,
+    CALIBRATION_PROTOCOLS, CANDIDATE_PROTOCOL, DENSE_PROTOCOL, DENSE_RELATIONAL_PROTOCOLS, HARD_PROTOCOL,
+    HARD_PROTOCOLS, OUTPUT_WIDTH, RECURRENT_PROTOCOL, MixedManifest, MixedTask,
 )
 from .neural import FrozenProgrammer, SparseAffine, dump_programmer, unique_fields
 
@@ -148,9 +148,24 @@ def _planning_agreement(goal, scenario, feasible, optimum, accepted) -> bool:
 
 
 def _case(task: MixedTask, instance) -> dict:
+    if task.protocol == RECURRENT_PROTOCOL and task.family == "graph":
+        from . import recurrent_graph
+
+        accepted = recurrent_graph.verify_assignments(task.goal, instance)
+        conventional = recurrent_graph.solve_graph(task.goal, instance)
+        shortcut = recurrent_graph.shortcut_assignment(task.goal, instance)
+        return {
+            "instance_id": instance.instance_id, "accepted_outputs": accepted,
+            "independent_agreement": accepted == recurrent_graph.accepted_assignments(task.goal, instance)
+            and conventional in accepted,
+            "conventional": {
+                "output": conventional, "failure": None if conventional in accepted else "independent_disagreement",
+            },
+            "shortcut": {"output": shortcut, "failure": None if shortcut in accepted else "suboptimal_or_infeasible"},
+        }
     if task.protocol in HARD_PROTOCOLS and task.family in ("graph", "planning"):
         return _hard_case(task, instance)
-    if task.protocol == DENSE_PROTOCOL:
+    if task.protocol in DENSE_RELATIONAL_PROTOCOLS:
         from . import dense_relational
 
         independent = dense_relational.verify_selection(task.goal, instance)
@@ -271,7 +286,7 @@ def _paired_tasks(manifest: MixedManifest, family: str) -> tuple[MixedTask, Mixe
         if family == "relational":
             left, right = (tasks[index] for index in (0, 2))
         elif family == "graph":
-            left, right = (task for task in tasks if task.tier == "two_hop")
+            left, right = tasks[1:]
         else:
             from .hard_planning import CONDITIONING_TIERS as planning_pair
 
@@ -294,11 +309,15 @@ def _weight_swaps(manifest: MixedManifest, reference: FrozenProgrammer) -> dict:
     for family in CONDITIONING_TIERS:
         left, right = _paired_tasks(manifest, family)
         scorer = _SCORERS[family]
-        if manifest.protocol in HARD_PROTOCOLS and family in ("graph", "planning"):
+        if manifest.protocol == RECURRENT_PROTOCOL and family == "graph":
+            from .recurrent_graph import score_graph
+
+            scorer = score_graph
+        elif manifest.protocol in HARD_PROTOCOLS and family in ("graph", "planning"):
             from . import hard_graph, hard_planning
 
             scorer = hard_graph.score_graph if family == "graph" else hard_planning.score_planning
-        elif manifest.protocol == DENSE_PROTOCOL:
+        elif manifest.protocol in DENSE_RELATIONAL_PROTOCOLS:
             from .dense_relational import score_relational
 
             scorer = score_relational
@@ -428,10 +447,15 @@ def _evidence(round_report: dict) -> dict:
             "conventional": "Signed constraint verifier and complete assignment search",
             "shortcut": "Drop the quota on signed tasks and the two-hop lens on composed tasks",
         }}
-    if protocol == DENSE_PROTOCOL:
+    if protocol in DENSE_RELATIONAL_PROTOCOLS:
         methods["relational"] = {
             "conventional": "Reachability in the product of the scene and the automaton",
             "shortcut": "Exact evaluation limited to four edge traversals",
+        }
+    if protocol == RECURRENT_PROTOCOL:
+        methods["graph"] = {
+            "conventional": "Exact search for maximal reward over all feasible labels",
+            "shortcut": "Greedy feasible immediate-reward labeling",
         }
     return {
         "protocol": PROTOCOL, "round": round_report,
@@ -484,6 +508,7 @@ def main() -> int:
     variants = run.add_mutually_exclusive_group()
     variants.add_argument("--hard", action="store_const", const=HARD_PROTOCOL, dest="protocol")
     variants.add_argument("--dense", action="store_const", const=DENSE_PROTOCOL, dest="protocol")
+    variants.add_argument("--recurrent", action="store_const", const=RECURRENT_PROTOCOL, dest="protocol")
     playback = commands.add_parser("replay", help="verify a recorded candidate report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()

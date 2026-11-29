@@ -25,7 +25,9 @@ CANDIDATE_PROTOCOL = "rwsp-mixed-round-v2"
 BALANCED_PROTOCOL = "rwsp-mixed-round-v3"
 HARD_PROTOCOL = "rwsp-mixed-round-v4"
 DENSE_PROTOCOL = "rwsp-mixed-round-v5"
-HARD_PROTOCOLS = (HARD_PROTOCOL, DENSE_PROTOCOL)
+RECURRENT_PROTOCOL = "rwsp-mixed-round-v6"
+DENSE_RELATIONAL_PROTOCOLS = (DENSE_PROTOCOL, RECURRENT_PROTOCOL)
+HARD_PROTOCOLS = (HARD_PROTOCOL, *DENSE_RELATIONAL_PROTOCOLS)
 CALIBRATION_PROTOCOLS = (BALANCED_PROTOCOL, *HARD_PROTOCOLS)
 DISJOINT_DRAW_LIMIT = 256
 
@@ -108,7 +110,7 @@ def _families(protocol: str) -> dict[int, _Family]:
             instructions=relational_demo.COMPOSITION_FAMILY_INSTRUCTIONS,
             reference=relational.composition_reference_programmer,
         )
-        if protocol == DENSE_PROTOCOL:
+        if protocol in DENSE_RELATIONAL_PROTOCOLS:
             from . import dense_relational
 
             relational_family = _Family(
@@ -116,12 +118,17 @@ def _families(protocol: str) -> dict[int, _Family]:
                 dense_relational.INFERENCE_WORK, dense_relational.FAMILY_INSTRUCTIONS,
                 dense_relational.evaluate_relational, dense_relational.expected, dense_relational.reference_programmer,
             )
+        graph_family = hard_graph
+        if protocol == RECURRENT_PROTOCOL:
+            from . import recurrent_graph
+
+            graph_family = recurrent_graph
         return {
             RELATIONAL: relational_family,
             GRAPH: _Family(
-                "graph", hard_graph.FAMILY_VERSION, hard_graph.WEIGHT_COUNT, hard_graph.INFERENCE_WORK,
-                hard_graph.FAMILY_INSTRUCTIONS, hard_graph.evaluate_graph, hard_graph.solve_graph,
-                hard_graph.reference_programmer,
+                "graph", graph_family.FAMILY_VERSION, graph_family.WEIGHT_COUNT, graph_family.INFERENCE_WORK,
+                graph_family.FAMILY_INSTRUCTIONS, graph_family.evaluate_graph, graph_family.solve_graph,
+                graph_family.reference_programmer,
             ),
             PLANNING: _Family(
                 "planning", hard_planning.FAMILY_VERSION, hard_planning.WEIGHT_COUNT, hard_planning.INFERENCE_WORK,
@@ -230,16 +237,19 @@ def development_tasks(*, protocol: str = PROTOCOL) -> tuple[MixedTask, ...]:
     if protocol in HARD_PROTOCOLS:
         from . import hard_graph, hard_planning
 
-        if protocol == DENSE_PROTOCOL:
+        if protocol in DENSE_RELATIONAL_PROTOCOLS:
             from . import dense_relational
 
             relational_tasks = dense_relational.development_tasks()
         else:
             relational_tasks = tuple((relational_demo.composition_tier(goal), goal, scenes)
                                      for goal, scenes in relational_demo.composition_development_tasks())
+        graph_tasks = hard_graph.graph_development_tasks
+        if protocol == RECURRENT_PROTOCOL:
+            from .recurrent_graph import development_tasks as graph_tasks
         return tuple(MixedTask(goal, scenes, tier, protocol) for tier, goal, scenes in relational_tasks) + tuple(
             MixedTask(goal, graphs, tier, protocol)
-            for tier, goal, graphs in hard_graph.graph_development_tasks()
+            for tier, goal, graphs in graph_tasks()
         ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
             hard_planning.DEVELOPMENT_TIERS, hard_planning.round_development_tasks(), strict=True,
         ))
@@ -275,16 +285,19 @@ def draw_mixed_manifest(seed: int, *, protocol: str = PROTOCOL) -> MixedManifest
     if protocol in HARD_PROTOCOLS:
         from . import hard_graph, hard_planning
 
-        if protocol == DENSE_PROTOCOL:
+        if protocol in DENSE_RELATIONAL_PROTOCOLS:
             from . import dense_relational
 
             relational_tasks = dense_relational.draw_round(family_seed(RELATIONAL))
         else:
             old_tasks = relational_demo.draw_relational_composition_round(family_seed(RELATIONAL))[1:]
             relational_tasks = tuple((relational_demo.composition_tier(goal), goal, scenes) for goal, scenes in old_tasks)
+        draw_graph = hard_graph.draw_graph_round
+        if protocol == RECURRENT_PROTOCOL:
+            from .recurrent_graph import draw_round as draw_graph
         tasks = tuple(MixedTask(goal, scenes, tier, protocol) for tier, goal, scenes in relational_tasks) + tuple(
             MixedTask(goal, graphs, tier, protocol)
-            for tier, goal, graphs in hard_graph.draw_graph_round(family_seed(GRAPH))
+            for tier, goal, graphs in draw_graph(family_seed(GRAPH))
         ) + tuple(MixedTask(goal, scenarios, tier, protocol) for tier, (goal, scenarios) in zip(
             hard_planning.PLANNING_TIERS, hard_planning.draw_planning_round(family_seed(PLANNING)), strict=True,
         ))
@@ -377,6 +390,10 @@ def _distinct_hard_behaviors(tasks: tuple[MixedTask, ...], seen: tuple[MixedTask
         if task.family == "relational":
             return task._family.oracle(task.goal, case)
         if task.family == "graph":
+            if task.protocol == RECURRENT_PROTOCOL:
+                from .recurrent_graph import accepted_assignments
+
+                return accepted_assignments(task.goal, case)
             return hard_graph.accepted_assignments(task.goal, case)
         return hard_planning.certify_planning(task.goal, case)[1]
 
@@ -630,6 +647,7 @@ def main() -> int:
     variants = run.add_mutually_exclusive_group()
     variants.add_argument("--hard", action="store_const", const=HARD_PROTOCOL, dest="protocol")
     variants.add_argument("--dense", action="store_const", const=DENSE_PROTOCOL, dest="protocol")
+    variants.add_argument("--recurrent", action="store_const", const=RECURRENT_PROTOCOL, dest="protocol")
     playback = commands.add_parser("replay", help="verify a report offline")
     playback.add_argument("report", type=Path)
     args = parser.parse_args()

@@ -13,13 +13,18 @@ from .pilot import INPUT_MARGIN_TOKENS, OPENAI_SHORT_CONTEXT_LIMIT
 
 SPEND_CAP = 25_000_000
 CALIBRATION_CAP = 9_000_000
+EXTENDED_CALIBRATION_CAP = 13_000_000
+CALIBRATION_CAPS = (CALIBRATION_CAP, EXTENDED_CALIBRATION_CAP)
 
 
 class SpendLedger:
     """Lock the journal for the operation and commit every reservation before sending."""
 
-    def __init__(self, path):
+    def __init__(self, path, *, calibration_cap=CALIBRATION_CAP):
+        if type(calibration_cap) is not int or calibration_cap not in CALIBRATION_CAPS:
+            raise ValueError("unknown calibration budget allocation")
         self.path = path
+        self.calibration_cap = calibration_cap
 
     def __enter__(self):
         self.stream = self.path.open("a+b", buffering=0)
@@ -106,19 +111,23 @@ class SpendLedger:
         return {
             "estimated_microusd": known, "unknown_reserved_microusd": unknown,
             "guarded_microusd": guarded, "calibration_guarded_microusd": calibration,
-            "spend_cap_microusd": SPEND_CAP, "calibration_cap_microusd": CALIBRATION_CAP,
+            "spend_cap_microusd": SPEND_CAP, "calibration_cap_microusd": self.calibration_cap,
             "request_count": len(reserved), "stopped": stopped,
         }
 
     def _admits(self, record):
         state = self.summary()
         amount = record["reserved_microusd"]
-        return (not self.stopped and state["guarded_microusd"] + amount <= SPEND_CAP
+        limit = record.get("calibration_cap_microusd", CALIBRATION_CAP)
+        return (type(limit) is int and limit in CALIBRATION_CAPS and not self.stopped
+                and state["guarded_microusd"] + amount <= SPEND_CAP
                 and (record["phase"] != "calibration"
-                     or state["calibration_guarded_microusd"] + amount <= CALIBRATION_CAP))
+                     or state["calibration_guarded_microusd"] + amount <= limit))
 
     def reserve(self, record):
         """Return a reservation ID, or None when either applicable cap would be exceeded."""
+        if record.get("calibration_cap_microusd", CALIBRATION_CAP) != self.calibration_cap:
+            raise ValueError("request does not use the active calibration budget allocation")
         if not self._admits(record):
             return None
         sequence = len(self.reserved) + 1
@@ -159,6 +168,8 @@ class GuardedRequests:
             "guard_rates_usd_per_million": model.rates,
             "request_input_sha256": sha256(prompt.encode("utf-8")).hexdigest(),
         }
+        if self.ledger.calibration_cap != CALIBRATION_CAP:
+            record["calibration_cap_microusd"] = self.ledger.calibration_cap
         failure = self.unavailable.get(model.model)
         sequence = None
         if failure is None and not (openai and input_bound > OPENAI_SHORT_CONTEXT_LIMIT):

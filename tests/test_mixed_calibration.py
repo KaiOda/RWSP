@@ -4,11 +4,11 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from rwsp import dense_relational, graph, hard_graph, hard_planning, mixed_round, planning, relational
+from rwsp import dense_relational, graph, hard_graph, hard_planning, mixed_round, planning, recurrent_graph, relational
 from rwsp.benchmark import generate_weights
-from rwsp.calibration_requests import SpendLedger
+from rwsp.calibration_requests import EXTENDED_CALIBRATION_CAP, SpendLedger
 from rwsp.circuit import ENCODED_SIZE
-from rwsp.direct import SOLVER, WEIGHTS
+from rwsp.direct import RWSP, SOLVER, WEIGHTS
 from rwsp.mixed_calibration import ASTRA, CARBON, GENEROUS, register_release, replay, run_calibration, verify_ledger
 from rwsp.neural import SparseAffine, programmer_document
 
@@ -63,6 +63,21 @@ class MixedCalibrationTest(unittest.TestCase):
             exposed += (manifest,)
         self.assertTrue(mixed_round.check_two_round_pool(exposed[:2], protocol=protocol))
 
+    def test_expanded_calibration_replays_prior_guard_policy(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "requests.jsonl"
+            with SpendLedger(journal) as previous:
+                previous.reserve({"run": "old", "phase": "calibration", "reserved_microusd": 8_000_000})
+                old_summary = previous.summary()
+            with SpendLedger(journal, calibration_cap=EXTENDED_CALIBRATION_CAP) as expanded:
+                record = {"run": "new", "phase": "calibration", "calibration_cap_microusd": EXTENDED_CALIBRATION_CAP}
+                self.assertIsNotNone(expanded.reserve({**record, "reserved_microusd": 4_000_000}))
+                self.assertIsNone(expanded.reserve({**record, "reserved_microusd": 2_000_000}))
+                self.assertIsNone(expanded.reserve({**record, "phase": "release", "reserved_microusd": 14_000_000}))
+                self.assertEqual(expanded.summary()["guarded_microusd"], 12_000_000)
+            with SpendLedger(journal) as previous:
+                self.assertEqual(previous.summary(through_run="old"), old_summary)
+
     def test_dense_protocol_separates_rounds_after_both_prior_calibrations(self):
         protocol = mixed_round.DENSE_PROTOCOL
         exposed = tuple(mixed_round.draw_mixed_manifest(42, protocol=old)
@@ -89,15 +104,22 @@ class MixedCalibrationTest(unittest.TestCase):
     def test_dense_calibration_replays_strict_and_direct_results(self):
         self._check_completed_calibration(mixed_round.DENSE_PROTOCOL)
 
+    def test_recurrent_graph_calibration_replays_strict_and_direct_results(self):
+        self._check_completed_calibration(mixed_round.RECURRENT_PROTOCOL)
+
     def _check_completed_calibration(self, protocol):
         reference = mixed_round.reference_programmer(protocol=protocol)
         graph_family = hard_graph if protocol in mixed_round.HARD_PROTOCOLS else graph
+        if protocol == mixed_round.RECURRENT_PROTOCOL:
+            graph_family = recurrent_graph
         planning_family = hard_planning if protocol in mixed_round.HARD_PROTOCOLS else planning
         relational_observation = (
-            dense_relational.observation if protocol == mixed_round.DENSE_PROTOCOL else relational.relational_observation
+            dense_relational.observation if protocol in mixed_round.DENSE_RELATIONAL_PROTOCOLS
+            else relational.relational_observation
         )
         relational_expected = (
-            dense_relational.expected if protocol == mixed_round.DENSE_PROTOCOL else relational.relational_expected
+            dense_relational.expected if protocol in mixed_round.DENSE_RELATIONAL_PROTOCOLS
+            else relational.relational_expected
         )
         readout = reference.layers[-1]
         planning_bank = 2 * (ENCODED_SIZE + 1)
@@ -165,6 +187,12 @@ class MixedCalibrationTest(unittest.TestCase):
             methods = evidence["summary"]["profiles"][0]["methods"]
             self.assertEqual(methods[WEIGHTS]["overall"]["exact_tasks"]["numerator"], 3)
             self.assertEqual(methods[SOLVER]["overall"]["exact_tasks"]["numerator"], 3)
+            if protocol == mixed_round.RECURRENT_PROTOCOL:
+                scores = methods[RWSP]["overall"]
+                self.assertEqual(scores["graph_objective_gap"], {
+                    "total": 0, "measured": 48, "expected": 48, "mean": 0,
+                })
+                self.assertEqual(scores["objective_gap"]["expected"], 48)
             self.assertEqual(verify_ledger(saved, journal, output.name)["request_statuses"]["completed"], 31)
             with self.assertRaisesRegex(ValueError, "blocked"):
                 register_release(saved, journal, output.name)
