@@ -1,6 +1,6 @@
 # Mixed benchmark calibration
 
-[Mixed v3 calibration results](calibration-v3-results.md)
+[Mixed v3 calibration results](calibration-v3-results.md) · [Mixed v4 calibration results](calibration-v4-results.md)
 
 ## Harder v4 candidate
 
