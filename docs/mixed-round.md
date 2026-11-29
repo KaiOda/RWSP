@@ -9,6 +9,8 @@ python -m rwsp.mixed_round replay mixed-round.json
 
 Omit the seed to draw a fresh 128-bit seed after construction closes. The run writes a new file with the shared manifest, the public prompts and construction audits, every task result, and family totals for each attempt. Both commands print the verified manifest identity, construction receipts, and family scores.
 
+The [mixed-round performance and cost report](mixed-report.md) combines verified round evidence with paired direct results and compares coverage, accuracy and measured cost across profiles.
+
 ## Version 1 contract
 
 The round uses relational selection v2, graph labeling v1, and resource planning v1. The manifest always orders four relational tasks (color, any, all, unless), one graph labeling task, and one precedence planning task. Each task has eight scored instances. Relational Any and Unless share a batch with at least one distinguishing scene. Each family draw uses the first 16 bytes of the SHA-256 digest of the canonical JSON array containing the protocol ID, round seed as an integer, and family ID. The family fixtures exclude development goals and instance IDs.

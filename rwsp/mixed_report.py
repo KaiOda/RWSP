@@ -1,0 +1,473 @@
+"""Build a versioned report from replayable mixed round evidence."""
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
+from pathlib import Path
+
+from . import mixed_round
+from .baselines import _per_task, _price_local
+from .construction import Usage, is_unavailable
+from .direct import PairedTask, RWSP, SOLVER, WEIGHTS, SessionFactory, replay_comparison, run_comparison
+from .neural import is_finite_number, unique_fields
+from .relational_comparison import offline_session, paired_task as relational_pair
+from .rounds import _totals, _uncertainty
+
+PROTOCOL = "rwsp-mixed-report-v1"
+METHODS = (RWSP, WEIGHTS, SOLVER)
+UNCERTAINTY_METRICS = ("exact_tasks", "correct_instances")
+type Pairing = Callable[[mixed_round.MixedTask, dict], PairedTask]
+
+
+def _relational_pair(task: mixed_round.MixedTask, scored: dict) -> PairedTask:
+    return relational_pair(task.goal, task.instances, scored)
+
+
+def _pairings(families: Mapping[str, Pairing] | None) -> dict[str, Pairing]:
+    return {"relational": _relational_pair, **(families or {})}
+
+
+def _paired_task(task, scored: dict, families: Mapping[str, Pairing]) -> PairedTask:
+    if task.family not in families:
+        raise ValueError(f"provide a direct comparison adapter for {task.family}")
+    paired = families[task.family](task, scored)
+    if (
+        paired.task_id != task.task_id or paired.family_version != task.family_version or paired.recursive_result != scored
+        or tuple(instance.instance_id for instance in paired.instances)
+        != tuple(instance.instance_id for instance in task.instances)
+    ):
+        raise ValueError("direct comparison must use the recorded task and fresh instance identities")
+    return paired
+
+
+def _redraw(recursive: dict) -> tuple[mixed_round.MixedTask, ...]:
+    seed = int(recursive["manifest"]["seed"], 16)
+    if recursive["protocol"] == mixed_round.PROTOCOL:
+        return mixed_round.draw_mixed_manifest(seed).tasks
+    return mixed_round.draw_mixed_manifest(seed, protocol=recursive["protocol"]).tasks
+
+
+def run_direct_comparison(
+    recursive: dict, attempt_id: str, open_session: SessionFactory, *,
+    task_ids: Sequence[str] | None = None, paired_families: Mapping[str, Pairing] | None = None,
+) -> dict:
+    """Run paired sessions for selected tasks in a previously recorded mixed round."""
+    mixed_round.replay(recursive)
+    attempt = next((row for row in recursive["attempts"] if row["attempt_id"] == attempt_id), None)
+    if attempt is None:
+        raise ValueError("select a recorded construction attempt")
+    families = _pairings(paired_families)
+    tasks = _redraw(recursive)
+    selected = {task.task_id for task in tasks if task.family in families} if task_ids is None else set(task_ids)
+    if not selected or not selected.issubset(task.task_id for task in tasks) or (
+        task_ids is not None and len(selected) != len(task_ids)
+    ):
+        raise ValueError("select distinct task IDs from the recorded manifest")
+    limit = attempt["construction"]["public_context"]["config"]["inference_limit"]
+    pairs = [(task, _paired_task(task, scored, families))
+             for task, scored in zip(tasks, attempt["tasks"], strict=True) if task.task_id in selected]
+    return {task.task_id: run_comparison((paired,), open_session, inference_limit=min(limit, task.inference_limit))
+            for task, paired in pairs}
+
+
+def _rate(numerator: int, denominator: int) -> dict:
+    return {"numerator": numerator, "denominator": denominator, "rate": numerator / denominator if denominator else None}
+
+
+def _outcome(task: dict, result: dict | None = None, requests=(), *, unavailable: str | None = None) -> dict:
+    if result is not None and is_unavailable(result["failure"]):
+        unavailable = result["failure"]
+    return {
+        "task": task, "result": result, "requests": requests,
+        "observed": result is not None and unavailable is None, "unavailability": unavailable,
+    }
+
+
+def _coverage(planned: int, scheduled: int, observed: int) -> dict:
+    return {"planned": planned, "scheduled": scheduled, "observed": observed, "unavailable": scheduled - observed}
+
+
+def _scores(rows: list[dict], method: str) -> dict:
+    scheduled = [row for row in rows if row["result"] is not None]
+    observed = [row["result"] for row in scheduled if row["observed"]]
+    if method == SOLVER:
+        instances = sum(row["result"]["available_instances"] for row in scheduled)
+        correct = sum(row["result"]["correct_instances"] for row in scheduled)
+    else:
+        instances = sum(result["total_instances"] for result in observed)
+        correct = sum(result["correct_instances"] for result in observed)
+    score = {
+        "task_coverage": _coverage(len(rows), len(scheduled), len(observed)),
+        "instance_coverage": _coverage(
+            sum(len(row["task"]["instances"]) for row in rows),
+            sum(row["result"]["total_instances"] for row in scheduled), instances,
+        ),
+        "exact_tasks": _rate(sum(result["exact_success"] for result in observed), len(observed)),
+        "correct_instances": _rate(correct, instances),
+        "valid_generations": None if method == SOLVER else _rate(
+            sum(result["generation_success"] for result in observed), len(observed),
+        ),
+        "task_failures": dict(Counter(
+            (row["result"]["failure"] or "behavior_mismatch")
+            for row in scheduled if row["observed"] and not row["result"]["exact_success"]
+        )),
+        "task_unavailability": dict(Counter(row["unavailability"] for row in scheduled if row["unavailability"])),
+    }
+    gaps = [item["objective_gap"] for result in observed for item in result["instances"] if "objective_gap" in item]
+    if any(row["task"]["family"] == "planning" for row in rows):
+        score["objective_gap"] = _totals(gaps, sum(
+            len(row["task"]["instances"]) for row in scheduled if row["task"]["family"] == "planning"
+        ))
+        score["objective_gap"]["mean"] = sum(gaps) / len(gaps) if gaps else None
+    return score
+
+
+def _statuses(failures) -> dict:
+    return dict(Counter(failure or "ok" for failure in failures))
+
+
+def _stages(constructions: list[dict], rows: list[dict], method: str) -> dict:
+    scheduled = [row for row in rows if row["result"] is not None]
+    results = [row["result"] for row in scheduled]
+    if method == RWSP:
+        requests = [event for audit in constructions for event in audit["events"]]
+        timed = constructions
+    else:
+        requests = [request for row in scheduled for request in row["requests"]]
+        timed = requests
+    a = {
+        "actions": len(requests), "statuses": _statuses(request["failure"] for request in requests),
+        "request_count": None if method == RWSP else len(requests),
+        "unavailable_actions": sum(is_unavailable(request["failure"]) for request in requests),
+        "elapsed_ns": _totals((record["elapsed_ns"] for record in timed), len(timed)),
+        **{
+            field: _totals((request["usage"][field] for request in requests), len(requests))
+            for field in Usage.__dataclass_fields__
+        },
+    }
+    local_usage = {field: 0 for field in Usage.__dataclass_fields__}
+    b = c = None
+    if method == RWSP:
+        generations = [result for result in results if result.get("generation") is not None]
+        b = {
+            **local_usage,
+            "statuses": _statuses(None if result["generation_success"] else result["failure"] for result in generations),
+            "artifact_bytes": _totals(
+                (audit["receipt"]["size_bytes"] for audit in constructions if audit["receipt"]), len(constructions),
+            ),
+            **{
+                field: _totals((result["generation"][field] for result in generations), len(results))
+                for field in ("work_used", "elapsed_ns")
+            },
+        }
+    if method != SOLVER:
+        inferences = [instance for result in results for instance in result["instances"]]
+        c = {
+            **local_usage,
+            "statuses": _statuses(instance["failure"] for instance in inferences),
+            "artifact_bytes": _totals((), len(results)),
+            **{
+                field: _totals((instance["inference"][field] for instance in inferences),
+                               sum(result["total_instances"] for result in results))
+                for field in ("work_used", "elapsed_ns")
+            },
+        }
+    return {"A": a, "B": b, "C": c}
+
+
+def _method_summary(attempts: list[dict], method: str) -> dict:
+    rows = [row for attempt in attempts for row in attempt["methods"][method]]
+    constructions = [attempt["construction"] for attempt in attempts] if method == RWSP else []
+    families = defaultdict(list)
+    for row in rows:
+        families[row["task"]["family"]].append(row)
+    by_family = {}
+    for family, family_rows in families.items():
+        tiers = defaultdict(list)
+        for row in family_rows:
+            tiers[row["task"]["tier"]].append(row)
+        by_family[family] = {
+            **_scores(family_rows, method),
+            "by_tier": {tier: _scores(tier_rows, method) for tier, tier_rows in tiers.items()},
+        }
+    observed = [audit for audit in constructions if not is_unavailable(audit["failure"])]
+    return {
+        "attempt_coverage": {
+            "scheduled": len(constructions), "observed": len(observed), "unavailable": len(constructions) - len(observed),
+        } if method == RWSP else None,
+        "valid_constructions": _rate(sum(audit["receipt"] is not None for audit in observed), len(observed))
+        if method == RWSP else None,
+        "construction_failures": dict(Counter(audit["failure"] for audit in constructions if audit["failure"])),
+        "overall": _scores(rows, method),
+        "by_family": by_family,
+        "stages": _stages(constructions, rows, method),
+    }
+
+
+def _prepare_round(source: dict, families: Mapping[str, Pairing]) -> dict:
+    required = {"budget_profile", "recursive"}
+    if type(source) is not dict or not required <= source.keys() <= required | {"comparisons"}:
+        raise ValueError("provide a budget profile, recursive round and optional direct comparisons")
+    profile = source["budget_profile"]
+    if type(profile) is not str or not profile.strip():
+        raise ValueError("use a nonempty budget profile name")
+    recursive = source["recursive"]
+    mixed_round.replay(recursive)
+    manifest = recursive["manifest"]
+    comparisons = source.get("comparisons", {})
+    if type(comparisons) is not dict or comparisons.keys() - {row["attempt_id"] for row in recursive["attempts"]}:
+        raise ValueError("pair direct comparisons with recorded construction attempt IDs")
+    pinned = {task.task_id: task for task in _redraw(recursive)} if comparisons else {}
+    attempts = []
+    for attempt in recursive["attempts"]:
+        audit = attempt["construction"]
+        unavailable = audit["failure"] if is_unavailable(audit["failure"]) else None
+        by_task = comparisons.get(attempt["attempt_id"], {})
+        if type(by_task) is not dict or by_task.keys() - pinned.keys():
+            raise ValueError("pair direct comparisons with recorded manifest task IDs")
+        limit = audit["public_context"]["config"]["inference_limit"]
+        tasks = zip(manifest["tasks"], attempt["tasks"], strict=True)
+        methods = {method: [] for method in METHODS}
+        for task, scored in tasks:
+            methods[RWSP].append(_outcome(task, scored["result"], unavailable=unavailable))
+            direct = None
+            if task["task_id"] in by_task:
+                spec = pinned[task["task_id"]]
+                paired = _paired_task(spec, scored, families)
+                direct, = replay_comparison(
+                    (paired,), by_task[task["task_id"]], inference_limit=min(limit, spec.inference_limit),
+                )["tasks"]
+            for method in (WEIGHTS, SOLVER):
+                evidence = direct[method] if direct is not None else {}
+                methods[method].append(_outcome(task, evidence.get("result"), evidence.get("requests", ())))
+        attempts.append({"attempt_id": attempt["attempt_id"], "construction": audit, "methods": methods})
+    return {
+        "budget_profile": profile, "manifest_sha256": recursive["manifest_sha256"], "attempts": attempts,
+        "benchmark_protocol": recursive["protocol"],
+        "configuration": attempts[0]["construction"]["public_context"]["config"],
+    }
+
+
+def _distribution(values) -> dict:
+    observed = [value for value in values if value is not None]
+    return _uncertainty(observed) if observed else {
+        "n": 0, "mean": None, "min": None, "max": None, "sample_sd": None,
+    }
+
+
+def _round_summary(round_: dict) -> dict:
+    attempts = [{
+        "attempt_id": attempt["attempt_id"],
+        "construction_failure": attempt["construction"]["failure"],
+        "methods": {method: _scores(attempt["methods"][method], method) for method in METHODS},
+    } for attempt in round_["attempts"]]
+    return {
+        "manifest_sha256": round_["manifest_sha256"], "attempts": attempts,
+        "attempt_uncertainty": {method: {
+            metric: _distribution(attempt["methods"][method][metric]["rate"] for attempt in attempts)
+            for metric in UNCERTAINTY_METRICS
+        } for method in METHODS},
+    }
+
+
+def _complete_sum(values) -> float | None:
+    values = tuple(values)
+    return None if None in values else sum(values)
+
+
+def _cost(rows: list[dict], method: str, audit: dict, local_rate: float | None) -> dict:
+    results = [row["result"] for row in rows]
+    if method == RWSP:
+        elapsed = {"A": audit["elapsed_ns"], "B": _complete_sum(
+            result["generation"]["elapsed_ns"] if result["generation"] is not None
+            else (0 if audit["receipt"] is None else None) for result in results
+        )}
+        usd = audit["usage"]["api_spend_usd"]
+    else:
+        requests = [request for row in rows for request in row["requests"]]
+        elapsed = {"A": sum(request["elapsed_ns"] for request in requests)}
+        usd = _complete_sum(request["usage"]["api_spend_usd"] for request in requests)
+    if method != SOLVER:
+        elapsed["C"] = sum(instance["inference"]["elapsed_ns"] for result in results for instance in result["instances"])
+    return {
+        "exact_tasks": _rate(sum(result["exact_success"] for result in results), len(rows)),
+        "elapsed_ns": elapsed,
+        "estimated_usd": {"A": usd, **{
+            stage: _price_local(duration, local_rate) for stage, duration in elapsed.items() if stage != "A"
+        }},
+    }
+
+
+def _cost_curves(rounds: list[dict], target: float, local_rate: float | None) -> tuple[list[dict], list[dict]]:
+    catalog = defaultdict(dict)
+    amortized = []
+    for round_ in rounds:
+        identity = {key: round_[key] for key in ("manifest_sha256", "budget_profile")}
+        for attempt in round_["attempts"]:
+            group = {**identity, "attempt_id": attempt["attempt_id"]}
+
+            def prefixes(rows: list[dict], method: str) -> list[dict]:
+                points = []
+                for count, row in enumerate(rows, 1):
+                    if not row["observed"]:
+                        break
+                    task_ids = tuple(item["task"]["task_id"] for item in rows[:count])
+                    point = _cost(rows[:count], method, attempt["construction"], local_rate)
+                    points.append(point)
+                    catalog[identity["manifest_sha256"], task_ids][
+                        identity["budget_profile"], attempt["attempt_id"], method
+                    ] = {**group, "method": method, "exact_tasks": point["exact_tasks"], **{
+                        metric: _complete_sum(point[metric].values()) for metric in ("elapsed_ns", "estimated_usd")
+                    }}
+                return points
+
+            methods = attempt["methods"]
+            prefixes(methods[RWSP], RWSP)
+            for method in (WEIGHTS, SOLVER):
+                selected = [(rwsp, direct) for rwsp, direct in zip(methods[RWSP], methods[method], strict=True)
+                            if direct["result"] is not None]
+                if not selected:
+                    continue
+                recursive, direct = map(list, zip(*selected))
+                task_ids = [row["task"]["task_id"] for row in direct]
+                rwsp_costs, direct_costs = prefixes(recursive, RWSP), prefixes(direct, method)
+                points = []
+                for count, paired in enumerate(zip(rwsp_costs, direct_costs), 1):
+                    comparison = dict(zip((RWSP, method), paired, strict=True))
+                    scores = {name: point["exact_tasks"] for name, point in comparison.items()}
+                    if min(score["rate"] for score in scores.values()) < target:
+                        continue
+                    per_task = {metric: {name: _per_task(point[metric], count) for name, point in comparison.items()}
+                                for metric in ("elapsed_ns", "estimated_usd")}
+                    points.append({
+                        "task_count": count, "task_ids": task_ids[:count], "exact_tasks": scores,
+                        **{f"{metric}_per_task": costs if all(cost["total"] is not None for cost in costs.values()) else None
+                           for metric, costs in per_task.items()},
+                    })
+                amortized.append({
+                    **group, "method": method, "scheduled_task_ids": task_ids,
+                    "observed_prefix_task_count": min(len(rwsp_costs), len(direct_costs)), "points": points,
+                })
+
+    matched = []
+    for (manifest, task_ids), group in catalog.items():
+        for metric in ("elapsed_ns", "estimated_usd"):
+            costs = [{key: row[key] for key in ("budget_profile", "attempt_id", "method", "exact_tasks")}
+                     | {"cost": row[metric]} for row in group.values() if row[metric] is not None]
+            for budget in sorted({row["cost"] for row in costs}):
+                affordable = [row for row in costs if row["cost"] <= budget]
+                if len({(row["budget_profile"], row["method"]) for row in affordable}) >= 2:
+                    matched.append({
+                        "manifest_sha256": manifest, "task_ids": list(task_ids), "metric": metric,
+                        "budget": budget, "operating_points": affordable,
+                    })
+    return amortized, matched
+
+
+def build_report(
+    rounds: Sequence[dict], *, target_accuracy: float = 1.0, local_cost_per_second_usd: float | None = None,
+    paired_families: Mapping[str, Pairing] | None = None,
+) -> dict:
+    """Verify the recorded rounds and summarize all scheduled outcomes and measurements."""
+    if not is_finite_number(target_accuracy) or not 0 <= target_accuracy <= 1:
+        raise ValueError("target accuracy must be between zero and one")
+    if local_cost_per_second_usd is not None and (
+        not is_finite_number(local_cost_per_second_usd) or local_cost_per_second_usd < 0
+    ):
+        raise ValueError("local price must be finite and nonnegative")
+    sources = list(rounds)
+    if not sources:
+        raise ValueError("provide at least one recorded mixed round")
+    by_profile = defaultdict(list)
+    families = _pairings(paired_families)
+    prepared = [_prepare_round(source, families) for source in sources]
+    for round_ in prepared:
+        by_profile[round_["budget_profile"]].append(round_)
+    profiles = []
+    for name, group in by_profile.items():
+        config = group[0]["configuration"]
+        protocol = group[0]["benchmark_protocol"]
+        if any(round_["configuration"] != config or round_["benchmark_protocol"] != protocol for round_ in group):
+            raise ValueError("a budget profile must pin one construction configuration and benchmark protocol")
+        if len({round_["manifest_sha256"] for round_ in group}) != len(group):
+            raise ValueError("include each manifest once per budget profile")
+        attempts = [attempt for round_ in group for attempt in round_["attempts"]]
+        round_summaries = [_round_summary(round_) for round_ in group]
+        profiles.append({
+            "budget_profile": name, "configuration": config, "benchmark_protocol": protocol,
+            "methods": {method: _method_summary(attempts, method) for method in METHODS},
+            "rounds": round_summaries,
+            "round_uncertainty": {method: {
+                metric: _distribution(round_["attempt_uncertainty"][method][metric]["mean"] for round_ in round_summaries)
+                for metric in UNCERTAINTY_METRICS
+            } for method in METHODS},
+        })
+    amortized, matched = _cost_curves(prepared, target_accuracy, local_cost_per_second_usd)
+    return {
+        "protocol": PROTOCOL, "rounds": sources,
+        "options": {"target_accuracy": target_accuracy, "local_cost_per_second_usd": local_cost_per_second_usd},
+        "summary": {"profiles": profiles, "amortized": amortized, "matched_cost": matched},
+    }
+
+
+def _json(document: object) -> str:
+    return json.dumps(document, allow_nan=False, sort_keys=True, separators=(",", ":"))
+
+
+def replay(report: dict, *, paired_families: Mapping[str, Pairing] | None = None) -> dict:
+    """Regrade saved outcomes and reject changes to the derived report."""
+    try:
+        if report["protocol"] != PROTOCOL:
+            raise ValueError("unsupported mixed report protocol")
+        expected = build_report(report["rounds"], paired_families=paired_families, **report["options"])
+        if _json(report) != _json(expected):
+            raise ValueError("mixed report summary differs from replay")
+    except (AttributeError, KeyError, RecursionError, TypeError) as error:
+        raise ValueError("invalid mixed report") from error
+    return expected
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="write a provider-free mixed round and paired relational results")
+    run.add_argument("--seed", type=int, help="set the fixture holdout seed")
+    build = commands.add_parser("build", help="combine saved evidence into a report")
+    build.add_argument("source", type=Path, help="JSON array of round inputs")
+    for command in (run, build):
+        command.add_argument("report", type=Path, help="output path for a new report")
+        command.add_argument("--target-accuracy", type=float, default=1.0)
+        command.add_argument("--local-cost-per-second-usd", type=float)
+    playback = commands.add_parser("replay", help="verify a recorded report offline")
+    playback.add_argument("report", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "replay":
+            report = replay(json.loads(args.report.read_bytes(), object_pairs_hook=unique_fields))
+        else:
+            if args.command == "run":
+                def construct(context):
+                    return replace(mixed_round.offline_constructor(context), usage=Usage(0, 0, 0))
+
+                recursive = mixed_round.run_round({"reference": construct}, seed=args.seed)
+                direct = run_direct_comparison(recursive, "reference", offline_session)
+                sources = [{
+                    "budget_profile": "offline", "recursive": recursive, "comparisons": {"reference": direct},
+                }]
+            else:
+                sources = json.loads(args.source.read_bytes(), object_pairs_hook=unique_fields)
+            report = build_report(sources, target_accuracy=args.target_accuracy,
+                                  local_cost_per_second_usd=args.local_cost_per_second_usd)
+            serialized = _json(report)
+            with args.report.open("x", encoding="utf-8") as stream:
+                stream.write(serialized + "\n")
+    except (OSError, ValueError, RecursionError, TypeError) as error:
+        parser.error(str(error))
+    print(_json(report["summary"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
