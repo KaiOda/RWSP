@@ -23,7 +23,8 @@ from .rounds import run_round
 
 MODELS = ("gemini-4-carbon", "gemini-4-argon")
 HYDROGEN = "gemini-4-hydrogen"
-HYDROGEN_RATES = (1.5, 7.5)  # Standard paid rates also bound free-tier usage.
+FLASH_LITE = "gemini-3.5-flash-lite"
+SINGLE_MODEL_RATES = {HYDROGEN: (1.5, 7.5), FLASH_LITE: (0.30, 2.50)}
 ATTEMPTS_PER_MODEL = 2
 ACTIONS_PER_ATTEMPT = 2
 OUTPUT_TOKENS = {"construction": 8192, "direct_a_to_c": 1800, "direct_a_solver": 900}
@@ -99,9 +100,7 @@ class _Meter:
     def request(self, model, label, mode, context):
         self.sequence += 1
         timestamp = datetime.now(UTC).isoformat()
-        rates = (2, 10) if timestamp[:10] < "2026-12-01" else GUARD_RATES
-        if model == HYDROGEN:
-            rates = HYDROGEN_RATES
+        rates = SINGLE_MODEL_RATES.get(model, (2, 10) if timestamp[:10] < "2026-12-01" else GUARD_RATES)
         prompt = json.dumps(context, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
         input_bound = len(prompt.encode("utf-8")) + INPUT_MARGIN_TOKENS
         output_bound = OUTPUT_TOKENS[mode]
@@ -216,14 +215,17 @@ def _direct(meter, model):
     return adapter
 
 
-def run_pilot(output: Path, send, notify=lambda _: None, *, hydrogen: bool = False):
+def run_pilot(output: Path, send, notify=lambda _: None, *, hydrogen: bool = False, model: str | None = None):
     """Run preflight, construct, privately draw, score, and write the closed round."""
+    if hydrogen and model is not None:
+        raise ValueError("select Hydrogen or specify a single model")
+    selected_model = HYDROGEN if hydrogen else model
+    models = MODELS if selected_model is None else (selected_model,)
+    guard_rates = GUARD_RATES if selected_model is None else SINGLE_MODEL_RATES[selected_model]
     output.mkdir()
     development_path = Path("fixtures/development.json")
     development = load_manifest(development_path)
     calibration = calibration_manifest(development)
-    models = (HYDROGEN,) if hydrogen else MODELS
-    guard_rates = HYDROGEN_RATES if hydrogen else GUARD_RATES
     config = ConstructionConfig("google-gemini", models[0], ACTIONS_PER_ATTEMPT)
     _write(output / "protocol.json", {
         "version": 2, "models": models, "attempts_per_model": ATTEMPTS_PER_MODEL,
@@ -304,11 +306,14 @@ def run_pilot(output: Path, send, notify=lambda _: None, *, hydrogen: bool = Fal
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new local directory for the pilot release")
-    parser.add_argument("--hydrogen", action="store_true", help="run only Gemini 4 Hydrogen")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--hydrogen", action="store_true", help="run only Gemini 4 Hydrogen")
+    selection.add_argument("--model", choices=SINGLE_MODEL_RATES, help="run one free-tier model")
     args = parser.parse_args()
     if not os.environ.get("GEMINI_API_KEY"):
         parser.error("GEMINI_API_KEY is required")
-    run_pilot(args.output, _send, lambda message: print(message, flush=True), hydrogen=args.hydrogen)
+    run_pilot(args.output, _send, lambda message: print(message, flush=True),
+              hydrogen=args.hydrogen, model=args.model)
 
 
 if __name__ == "__main__":

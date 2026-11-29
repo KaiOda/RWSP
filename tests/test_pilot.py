@@ -35,7 +35,7 @@ def analytical_program():
 
 
 class FrontierPilotTests(unittest.TestCase):
-    def test_hydrogen_only_uses_two_attempts_and_hydrogen_pricing(self):
+    def test_single_model_uses_two_attempts_and_its_own_pricing(self):
         calls = []
 
         def fixture_send(request):
@@ -51,19 +51,25 @@ class FrontierPilotTests(unittest.TestCase):
                 "steps": [{"type": "model_output", "content": [{"type": "text", "text": json.dumps(data)}]}],
             }
 
-        with tempfile.TemporaryDirectory() as temp:
-            output = Path(temp) / "release"
-            run_pilot(output, fixture_send, hydrogen=True)
-            self.assertEqual(calls, ["gemini-4-hydrogen"] * 8)
-            protocol = json.loads((output / "protocol.json").read_text())
-            self.assertEqual(protocol["models"], ["gemini-4-hydrogen"])
-            self.assertEqual(protocol["guard_rates_usd_per_million"], [1.5, 7.5])
-            spend = json.loads((output / "spend.json").read_text())
-            self.assertEqual(spend["known_estimated_microusd"], 8 * 525)
-            report = json.loads((output / "strict-round.json").read_text())
-            self.assertEqual(len(report["attempts"]), 2)
-            self.assertEqual(len(report["tasks"]), 18)
-            self.assertEqual([path.name for path in output.glob("direct-*.json")], ["direct-gemini-4-hydrogen.json"])
+        cases = [
+            ("gemini-4-hydrogen", {"hydrogen": True}, [1.5, 7.5], 525),
+            ("gemini-3.5-flash-lite", {"model": "gemini-3.5-flash-lite"}, [0.30, 2.50], 155),
+        ]
+        for model, selection, rates, per_call in cases:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as temp:
+                calls.clear()
+                output = Path(temp) / "release"
+                run_pilot(output, fixture_send, **selection)
+                self.assertEqual(calls, [model] * 8)
+                protocol = json.loads((output / "protocol.json").read_text())
+                self.assertEqual(protocol["models"], [model])
+                self.assertEqual(protocol["guard_rates_usd_per_million"], rates)
+                spend = json.loads((output / "spend.json").read_text())
+                self.assertEqual(spend["known_estimated_microusd"], 8 * per_call)
+                report = json.loads((output / "strict-round.json").read_text())
+                self.assertEqual(len(report["attempts"]), 2)
+                self.assertEqual(len(report["tasks"]), 18)
+                self.assertEqual([path.name for path in output.glob("direct-*.json")], [f"direct-{model}.json"])
 
     def test_independent_construction_and_direct_baselines_share_the_private_round(self):
         calls = []

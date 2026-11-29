@@ -27,7 +27,7 @@ mkdir .rwsp-private
 python -m rwsp.pilot .rwsp-private/frontier-round
 ```
 
-For a Hydrogen-only feasibility round, use `python -m rwsp.pilot --hydrogen .rwsp-private/hydrogen-round`. It retains the two independent attempts, nine held-out circuits, and three direct comparison circuits. Requests and reported USD estimates use Hydrogen's standard paid rates as a ceiling even when the project qualifies for free requests. [Hydrogen pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
+For a single-model feasibility round, use `python -m rwsp.pilot --model gemini-3.5-flash-lite .rwsp-private/flash-lite-round` or select `gemini-4-hydrogen` with `--model` or `--hydrogen`. Each round retains two independent construction attempts, nine held-out circuits, and three direct comparison circuits. The guard and reported USD estimates use the selected model's standard paid rates as a ceiling on free-tier usage. [Flash-Lite pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) · [Hydrogen pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
 
 ## Spend and evidence
 
