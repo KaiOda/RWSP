@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay the preview · RWSP</title><link rel="stylesheet" href="preview.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div><a href="index.html">RWSP / Research preview</a><nav aria-label="Main navigation"><a href="index.html#profile">Results</a><a href="index.html#controls">Controls</a><a href="reproduce.html">Reproduce</a><a href="archive-links.html">Archive guide</a></nav></div></header>
+<main id="main"><section class="hero"><div class="eyebrow">Evidence / reproduction</div><h1>Replay the preview</h1><p class="lead">Start in an empty folder with two independently verified downloads. After acquisition, the replay runs offline with CPython 3.12 and Node.js 24 with permission support. The tested setup is Windows x64, CPython 3.12.10 and Node v24.14.1.</p></section>
+<section><h2>Get the two inputs</h2><ol><li><a href="rwsp-v1-preview-46.zip" download>Preview #46 · rwsp-v1-preview-46.zip</a> (1,996,987 bytes). This is the distribution candidate.</li>
+<li><a href="https://github.com/KaiOda/RWSP/releases/download/rwsp-v7-evidence/RWSP-v7-evidence.zip">Original v7 evidence ZIP</a> (1,431,618 bytes). The historical publisher hosts this separate asset. If direct download is unavailable, open the <a href="https://github.com/KaiOda/RWSP/releases/tag/rwsp-v7-evidence">original release</a> and select <code>RWSP-v7-evidence.zip</code> under Assets. If access is restricted, request access from that publisher and check the same digest.</li></ol>
+<p>The old #39 baseline has SHA-256 <code>7f762b72472681aa0fa97c0af4c5750b2f9cd3d7138800484e5edfd5f88251f3</code>. It is an input to the historical owner-side build. Public readers need only #46 and the separate v7 original.</p></section>
+<section><h2>Verify before running</h2><p>Open PowerShell in the folder that holds the two ZIPs. Both <code>python</code> and <code>node</code> must be on PATH. Use fresh names for <code>source</code>, <code>verified</code> and <code>replay</code> on each run. PowerShell checks both file digests before extraction. Python then runs the packaged verifier against the preview’s member inventory.</p>
+<pre><code>$preview = &#x27;a6672acbab9e5432507bb0250e108f4fbc47387fe5bb0e3e5cd801bf3518551c&#x27;
+$v7 = &#x27;a0011f8b229948b8cc883bceb905a1a09c821babb882085839691435d38b31ee&#x27;
+if ((Get-FileHash rwsp-v1-preview-46.zip).Hash -ne $preview) { throw &#x27;Preview hash mismatch&#x27; }
+if ((Get-FileHash RWSP-v7-evidence.zip).Hash -ne $v7) { throw &#x27;v7 hash mismatch&#x27; }
+python -I -m zipfile -e rwsp-v1-preview-46.zip source
+if ($LASTEXITCODE) { throw &#x27;Extraction failed&#x27; }
+Set-Location source
+python -E -s -m experiments.preview_export verify ../rwsp-v1-preview-46.zip $preview ../verified
+if ($LASTEXITCODE) { throw &#x27;Verification failed&#x27; }
+python -E -s -m experiments.preview_export replay ../rwsp-v1-preview-46.zip $preview ../RWSP-v7-evidence.zip ../replay</code></pre>
+<p>Open <code>../replay/receipt.json</code> from the <code>source</code> directory. The verifier creates its own no-pip environment, removes provider credentials from subprocesses, regenerates 21 rows, executes nine selected test modules and runs the original v7 release and both audits.</p></section>
+<section><h2>Expected evidence</h2><ul><li><strong>Direct Learning.</strong> A scripted respondent returns 860 forecasts across 96 packets, with zero provider calls. The historical hosted Sol comparison is a separate result.</li>
+<li><strong>Adaptive RWSP.</strong> Seed 1129 reproduces an episode with 20/20 matches for both frozen learners. Its file digest is <code>97c557479b26d7c4739e2e5aa6786076979071d699e71e4bdb9563db7915a3ae</code>.</li>
+<li><strong>Explicit RWSP.</strong> Seed 42 returns 48/48 instances on six tasks. The mixed report contains host timings. Its normalized digest is <code>42fc2075be8a57a424c272e9e79cd91e7b716f79e1e386880af9752995fb6a20</code>.</li>
+<li><strong>Historical v7.</strong> All three audit/release documents agree with the original. The release returns <code>complete</code> and <code>qualified_for_release=false</code>. The supported preview regressions pass 31 tests.</li></ul>
+<p>Original provider receipts, restricted raw panels, the v0.4 snapshot and the #39-to-#46 build are operator-only paths. The ZIP’s historical README and preview guide refer to the integration checkout. The commands above use the already verified public ZIP as the source of the verifier. <a href="archive-links.html">See archive access notes</a>.</p></section></main>
+<footer><div><span>RWSP contributors</span><a href="rights.html">Rights, attribution and licenses</a></div></footer></body></html>

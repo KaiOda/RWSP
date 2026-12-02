@@ -1,0 +1,2985 @@
+{
+  "schema": "rwsp-publication-rights-v1",
+  "intake_archive_sha256": "a6672acbab9e5432507bb0250e108f4fbc47387fe5bb0e3e5cd801bf3518551c",
+  "reviewed_payloads": 494,
+  "scope": "License applies to project-owned expression. Embedded organizer code is MIT regardless of container. External works, marks and the separately published v7 historical ZIP are outside the grant.",
+  "contributor": "Aelerity",
+  "attribution": "RWSP contributors",
+  "owner_authority_confirmed": "2026-12-02",
+  "private_draw_markers": 14,
+  "escrow_marker_count": 3,
+  "archive_omission_receipts": 64,
+  "explicit_overlay_reviews": [
+    "docs/agents/issue-tracker.md",
+    "docs/registrations/threshold-comparison-v1-launch.json",
+    "docs/results/threshold-comparison-v1/launch-checkpoint.json"
+  ],
+  "files": [
+    {
+      "path": "GLOSSARY.md",
+      "sha256": "5f4feb3c7f0e5bf76e461d6a8b233aa6721f6b0a7879246dd5a292ec1a579bce",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "README.md",
+      "sha256": "c2f0979fed01a6113bacf6c60ac41bdb47aebda3d1ea2c7d2df9d99e324bb49a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "RWSP-prior-art.md",
+      "sha256": "01f87e1bd1e3080d669a1eac6f3ee73ffefcef9c9145ec7b20f06cd1afd50af5",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adaptive-pilot-design.md",
+      "sha256": "9f2d4c995ef0ba2d99db47f6f18ace9f369cbdc25589bf716e7b4862ef4f63e9",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adaptive-prelaunch-v2.md",
+      "sha256": "3a195a68d7d78f85578e7d76c8467852646e2ab638140ee3e7bb1f303453f7f7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adaptive-release-v1.md",
+      "sha256": "d72ec578cddf29a837e990d4be56cc44a508bf3e24ebb5a3634ecc54df8e8101",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adaptive-research-audit.md",
+      "sha256": "cac7bfe55916bedb2111ec6bf68ad8908c1870b66a1425f391374328927b191f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0001-specify-held-out-tasks-after-freeze.md",
+      "sha256": "dbcc4c22b52a0c1caa65f0e5206abf43359181e55e6e2a80df281f9c692a76be",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0002-construct-the-neural-programmer-without-fitting.md",
+      "sha256": "21d6431574a5a646a0e9a26d99132bb2d93c746d914eec05129e147b63504875",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0003-generate-specialist-weights-in-the-neural-programmer.md",
+      "sha256": "761ffa3ebc4d5f925fc949cc557e69d7587d990f2b82ca5f1588e08d1a78b51e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0004-hold-out-compositions-with-distinct-behavior.md",
+      "sha256": "f9432f7d14f2c25dc6e22923f500f67be60c9f80209ec74602d63528a762d18c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0005-use-boolean-circuits-and-check-every-assignment.md",
+      "sha256": "efa028cdc9d95b8d6a30d97c76aa66f8d43c7ba2f27f219f418d6ac367325114",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0006-fix-the-specialist-architecture.md",
+      "sha256": "0c220959bd7798c0bb7895565c2b888ed8ad9f8575f3d6c1c969902ef2bf1b76",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0007-bound-and-reset-the-neural-programmer.md",
+      "sha256": "a392b1a9d0c7ef18dd65f64a6bf49955a28ff498387eb398b11c407a8ae26ce7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0008-standardize-and-audit-construction.md",
+      "sha256": "8c96dbf877c312270ca22ee3b93594010ad6e244b9fc51490c8b77e76a399ed3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0009-draw-private-tasks-at-matched-difficulty.md",
+      "sha256": "b622a0aaa51b6cc01061a5bf37e875f1d1a0f19f9754c0b789357c5c6e78e399",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0010-budget-the-three-stages-separately.md",
+      "sha256": "43d505d2c6691fc1b067ddea0e714ecc636fde8663a8267de17fdec42d683657",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0011-score-exact-tasks-and-replicate-construction.md",
+      "sha256": "2c6427aa1d2d1bc9056ca64623ce4dda483e4c2b6b1d08053face63135eaad20",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0012-require-controls-and-calibrate-claims.md",
+      "sha256": "58eb73732033807655a59bde21e1eca76de5f6954f23a8a449c831e98f4b695f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0013-test-training-assisted-construction-next.md",
+      "sha256": "f4fbaefc4dcec283b33fcae9c4c12c66f354410c0c4edeb93aec095590e53331",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0014-rank-models-within-comparable-rounds.md",
+      "sha256": "beb12323eca5fd2ee8cff069d19d5ecf1b8ed8e6b7e4f531959fad30119379e1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0015-use-one-programmer-across-task-families.md",
+      "sha256": "1d0b290bc8ba0722d43310f462e1612df3996b27e483926743369064b6de8d54",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0016-validate-frontier-headroom-before-release.md",
+      "sha256": "6c1a53cce5713a5e4710af16b322702ecfdc278757cb83500d2681e90a9e1f1d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0017-fix-a-specialist-architecture-per-task-family.md",
+      "sha256": "fee625d96c452461bc9da75f6a46b0f76371c682956986473f4b88af5651a55a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+      "sha256": "c6e8b52f7b165a056c2be50f648ebbc4e6af785840934053853ca38df99841e6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+      "sha256": "ccaf89b73b553bb50c047b606202017fe1056fd50dcd44ced513357323c9812b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+      "sha256": "aedef28948ad36114b652268fe7c71c711870908d9da2ac40cdd48afcf51abd2",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+      "sha256": "88525f7d987ad7535b10defe304b6e61ea8f70e56287a0cc2b35213acafdc8b3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/agents/issue-tracker.md",
+      "sha256": "ce9158c5c8d52e40dcd93caf21e1dfd24167391d8687c631b7cd10bed59517e0",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-design.md",
+      "sha256": "95b4be763cad51c8b696994fe7b4cda38ff0333f568ebfe57a87a8f4b2f9e0ae",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-profile-v0.1.md",
+      "sha256": "c1bde0c78b3bf170e39b1d2fed781daf87d3edd34b2619f1b44c1f748da9d30d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-profile-v0.2.md",
+      "sha256": "ca496c3ab31024564ff2d88e1f61ac0fc376dad3d9730ef4bf0b9bb260ee6564",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-profile-v0.3.md",
+      "sha256": "31a8319c041fe7ff5ef732e8c75d0fb273fe3705e182e8a0abca5d3adac8e7c9",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-profile-v0.4.md",
+      "sha256": "f8a9d40acb51a2b33cb46430a11853b671125025219aa944ce7119a83e46f1d6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/benchmark-spec.md",
+      "sha256": "6a922c6ffac3d65bf14a91ba706b8fb54774ead3cd6283c7a270e01f649b2405",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/bounded-transfer-escrow-v1.md",
+      "sha256": "39514c70840827d1b830ee9f4907f2d3acbb52f57c964c536e5af10723d59613",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/bounded-transfer-packet-v1.md",
+      "sha256": "ab011c08d58985b8b0a1de16228e5de7d44d16085092e31d24dd5471479eb0f6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/bounded-transfer-reference-v1.md",
+      "sha256": "8a33f55c4bac316310fc06be84f7ccd8f535424ce1bc2a69caa9ad6014ba49be",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/bounded-transfer-results-v1.md",
+      "sha256": "312d50e037068eb1cd92d10cba06f70231601cba2488e02daa0f0e1b07dffa24",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/cached-direct-readiness-v3.md",
+      "sha256": "00564702872dfd8a7a47060b7aceb6981d5cb08c07536bc02df7e5d3ba66819f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration-v3-results.md",
+      "sha256": "3310faadf251eb6439a3a32eff35277de94a64828ff23d71778f18aad2bf8046",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration-v4-results.md",
+      "sha256": "f1e983ce01b7e007d23ab30fa9ecaaefdd45d97de1592407d89f4e2dc8784c24",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration-v5-results.md",
+      "sha256": "4a662fbda5127dc3afe7697631eb3bed37bc74551e9248a3306bdaa2779921b3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration-v6-results.md",
+      "sha256": "4640d105ac6a5ec872d3dcb9911265027953d13cb919ee51791f9349283ea9c6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration-v7-results.md",
+      "sha256": "7e29108b13bdae6ce8f524ad4c8af33cddf596d117024a382443bbf529a02e8e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/calibration.md",
+      "sha256": "6cf4ccd2018c4520a98064ba93385e826dc091d0629f8ad4add640fca1250fd7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/capability-preview-v1.html",
+      "sha256": "5853bae5f55acb999da86bde31945d2b385d13594cadf957e46b5dbd98a5459e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/circuit-rounds.md",
+      "sha256": "1d5e0daf9bb77b88f02905201ff980eae8282a0007abd1dde9578946b3d5eb53",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/codec-baselines-v1.md",
+      "sha256": "7375dfbbf9232d1b4152ce3f0a0113223b40fa049133bb0b0649828a75a0ffa5",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/direct-comparison.md",
+      "sha256": "6ba8e0ad6c0f97ade698e4c5259e15bc2e5f0ac16ccf3a132593ec05fc692836",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/discovery-and-family-complexity.md",
+      "sha256": "d1b63b6d7cc1e84c656310a07201460bf26eb92abcdda26b86852d38f385f465",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/experimental-release-v0.4.md",
+      "sha256": "d8165cc9fb1821cfd5eab5c84e37a963d0bbb80d81c5dcf26eb3f907418a4a6c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/explicit-discovery-calibration.md",
+      "sha256": "5e2d8e9fe98205fc0701c412c9f418d372af4b6111d3906a18c22ccf8e2607db",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/export-review-v1.md",
+      "sha256": "72667a4db6d6aa4fd4a1167d310e21a7906f81c54dac96d9f35d1d127e3019b3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/frontier-pilot-blocked.md",
+      "sha256": "e9e533bcdfee60121b2864ba75b01d950798f87eb11de7d74cc4092c5ea4cd78",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/frontier-pilot-flash-lite.md",
+      "sha256": "7f9011f88af6d67ec9f92df1fafb478084727045463e6675ab00627d6a0620ba",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/frontier-pilot-protocol.md",
+      "sha256": "ae721b9c59bfea3ba1bad558bc8015789ffd50571436c0d3ff655895bd660cc8",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/generated-hidden-planner-v1.md",
+      "sha256": "77c39d18f4d22abbd647087fb582daf2dd37b1a343f64865a13614dc023c0412",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/graph-demo.md",
+      "sha256": "2aa3e326bbf02867f810507ff59a96d26f0c649d2e2b6c8c2426d20c9a948269",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/hypernetwork.md",
+      "sha256": "2586ec10df006540236a291ff3c07f3d94551e511660d5df9116b12781c25c0a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/index.html",
+      "sha256": "8a5feeb9e219f6cf3842cb9223d7bdf271a379ff0bfe362490f6b0d13e6d9c54",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/interface-replication-v2.md",
+      "sha256": "3329e60c2c17e6fc0e1982788e579ff6f78b37e5867811a1b34a53bcc6e53e6f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/learnbits-amortized.md",
+      "sha256": "c7220ce6754caef9ce3a0301f04e549c32b1557bf75a0ac38656624135ca52dd",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/learnbits-calibration.md",
+      "sha256": "7991844d8c80a2be294700eacddfb7040082a72c12f0a40af79787e336f7fa15",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/linked-composition-calibration-v1.md",
+      "sha256": "227c2768a420c11c4139f201f4e150446fa1527ebeb05eb48784cd7f6225f6f8",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/linked-composition-protocol-v1.md",
+      "sha256": "e647851a6783ac0b6f89647fa05848cc36bc6c9dc714e3e24f66e4f87c693f20",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/linked-operator-rehearsal-v1.md",
+      "sha256": "ef576c386d1195cc55986e7bfaf2adb38af29bd545c0d19eae84225549a4ed9b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/matched-scorecard-v1.md",
+      "sha256": "3372ab6bda93f263a9d1ccc98b737d03dca7d85b6b2ffd5e2fbc1149b96a16de",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-calibration.md",
+      "sha256": "936c6f1c9f228594e763676d58aabce5a8650013a41010dd252b009cb01f529b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-candidate-v1.md",
+      "sha256": "8d2b6617832a2195b29c89192a53d5350f2baf8c22fbbedbd73fdf768f1857e3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-explicit-enrollment-v1.md",
+      "sha256": "37848f9f2f41c73acaf129dfd2f2f708d3d40e71ec25dfd4b48f02293398f250",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-hypernetwork.md",
+      "sha256": "df35e224c9c6e6a9e09d9b059c5f66365089e98e4e8391503a1803aec32a7764",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-release.md",
+      "sha256": "b6726a30ce83052cf185efa564c07fd4314826bd061dca681c49fb5a7a75667c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-report.md",
+      "sha256": "e8eefca5b6ea7a3c76464108850c4b6d146a1df830a7ad9a763f331c9b3d4ae2",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/mixed-round.md",
+      "sha256": "f809b5708ada423d90ee3a9f5b7883482f5db57346e3437e5d5dc4ac473f9fb0",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-and-hidden-objective-research.md",
+      "sha256": "6b3323f705f7f0697d750b3a01aa9c7372da1c9dce056f8be4781ddde52e475c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-compact.md",
+      "sha256": "efeddbc7c015056426e1c974184d7489d2038220feeb5b57791cae7c04d697a7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-frontier-architectures.md",
+      "sha256": "2f86e7e58a2ff8a2626bdba46a74ebae56cbfb7dd1b980da7ab514ec4b09685a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-frontier-pilot.md",
+      "sha256": "b07157c36d7c825063e854c0ccc4b5604cd447aa4f64cac597554cb9cc0d159d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-frontier-proposal.json",
+      "sha256": "7f9e59ac99688c30caa99d75ca706aef81de2b6381679a2e178a536d1982656c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/nonlinear-runner.md",
+      "sha256": "a96ec72c2ff7ad8ff0cf8f4dc4e287bcc5bb040af8450af4e372598536c76842",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/order-sensitive-enrollment-v1.md",
+      "sha256": "af703939160f89c49ad4532e8c05e4fc042d7d9d5fccf591f55957a813c6c9b3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/paired-rounds.md",
+      "sha256": "ae6ad70414cf48dc2998802cae423f3625d777b87775c54d81a495832a4b90ca",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/pilot-design.md",
+      "sha256": "ca76140f54d5f6ea40c2e6c963435a2fdd74e6bf160d6f078f954754381c63d2",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/planning-constituents-v1.md",
+      "sha256": "77f89cf1f1402b8accceef3a7ae9112c64aedf167021e79fa37fb42becc7f9d3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/planning-demo.md",
+      "sha256": "eb3e3e2654b5b786b474d1dc9dc893a26b6827b373185f31cf6a51e9629e29ba",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/planning-readout-and-direct-learning.md",
+      "sha256": "4a5b50d39ceb2f02292cfeb553d8a2fd3f8ba1a9d8ef44b4346c48cf24a35d20",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/planning-v8-neural.md",
+      "sha256": "6497f2ee261906b24159db6aec9e7672735e46dbfb5bd060f6fae088936e8128",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/preview-reproduction-v1.md",
+      "sha256": "49d175aad6186a99c8c92e573b68c25375c4720ab924dbfd7372976dcd6136dd",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/provider-free-calibration.md",
+      "sha256": "0dd50faf2bfc1f8663c5609d6d931f99eb1f263b7610b1dc7eb606a62c1def82",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-focused-milestone.md",
+      "sha256": "644156a52552510bf229915c9ccb92fd111859d45b2d8cc663ad366de0bc5fd5",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-focused-preregistration.md",
+      "sha256": "5d62f46118317adc89b535287d2b328eeb1db2fd94f0cc16af3ec643d9353ba9",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-frontier-proposal.md",
+      "sha256": "42a2ba7d12d917564c6a7146f5ecdfed905136a603d4fe2d45081244ea11746a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-host.md",
+      "sha256": "2a937442846c7aebce224f14051ccbb154f3d390cafea069a9dbf7399603bdde",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-packet-audit.md",
+      "sha256": "17d70a3f054c300d1ab628697aa35b032c7f2fb5a8527fc7066486c0fee8163c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/quadratic-sol-architectures.md",
+      "sha256": "891eb73330ac603dfc180b4b006050ce00af28f7d178eeb84b441edbbeae5482",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/adaptive-prelaunch-v2.json",
+      "sha256": "b864e79312390e5ea0574a0ec30611da087fb75b884563a9e968207cbcc6284a",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/adaptive-sol-feasibility-20261130.json",
+      "sha256": "10cf8085b48171c9280f120426e08958196b81a6066c5cff7d9144f4f4921cd4",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/bounded-transfer-reference-v1.json",
+      "sha256": "1cbb0320a3de50774f700c09f92a0459ca6ab278a38fea60097bd672b5032544",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/bounded-transfer-v1.json",
+      "sha256": "31526c1c71122df983b4785619f517e44a3de48f76af02c9a40468f2f261a1c6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/export-candidate-v1.json",
+      "sha256": "9578c10e0aab0acdd9942134ce0fc1da6b9a5d01fa1b333b98ed62af844bd09f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/mixed-explicit-enrollment-v1.json",
+      "sha256": "e9acb76f0d84e56a352bcb7c55d40398a47340d1b9512511fe1c61136dbbf6bd",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/preview-export-v1.json",
+      "sha256": "e80b87b1fe940daa8383b4a0ceb888e0c9844d35af2da04df12c76dc0d943f1d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/quadratic-focused-15-v1.json",
+      "sha256": "0ad8042ed1ef139634a08d6eec7bd848d4a304447e059d329cb8003082006d6f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/quadratic-sol-15-20261201.json",
+      "sha256": "7dc32963d3b5d89c5589ae2f56d79ca9df86a6d9797f1e828d2e89e6773af7ef",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/structural-comparison-v1.json",
+      "sha256": "9e1b99c08f4f256d1bbf90427bcfe28fdcc494f97f1464f5bfbccfd089cf4dd3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/threshold-comparison-v1-launch.json",
+      "sha256": "79a4eaca6b7f493e11926ad1790134c787074e2695ca452cd06b67de3ac28925",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/registrations/threshold-comparison-v1.json",
+      "sha256": "c3cd84afa204e842aea361c09818c7d404d3f66e2067c6f16e1b00d520393b4f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": [
+        "text"
+      ]
+    },
+    {
+      "path": "docs/registrations/threshold-frontier-v1.json",
+      "sha256": "d1e5fea5be5b779b77e0e3fc5f427fe373b98dd0fe7434347fcf6d28f9ebd8c6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/relational-demo.md",
+      "sha256": "b614fd85303a31af400d87f461fbf9968b0ae9b871b63041d86faee4f9528372",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/release-baseline-inventory.csv",
+      "sha256": "db63ec86e8711f615fe84f34d587f0a4d7ef48cdd31829278d895d1851a22efa",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/release-baseline.md",
+      "sha256": "d4c6a78337a4efc1700827a0af89a2ba86624611bdfadbdd518189601faf7cba",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/release-gates-v1.md",
+      "sha256": "0e0282a29a994706843b351b8d280d945d29fb7e92e8b93dfedd23bca077527b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/release-v7-protocol.json",
+      "sha256": "c72fd841df6cdccd5906f41554f8e0174080b12c7833a54cf40ba83ba6e56bf8",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/release-v7-results.md",
+      "sha256": "0d39c42c7e79ed62f56278a46b64d3186eac820153143ab83cd8006ae02a8069",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-prelaunch-rehearsal-v2.json",
+      "sha256": "c40e83ad25c673ab3b18c89e32bb90c980e91e4cda1abc7082ef021f95dc3eaa",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-release-rehearsal-v1.json",
+      "sha256": "56913ca157844b5d12c6ebad9d3169139957ef7c8493f3b9c6f34ad0b0de8226",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-sol-20261130/REPLAY.md",
+      "sha256": "3e5780710b88121b0ffd98e1d3461120f245e5d137883dd59a9c12fdf906cbff",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+      "sha256": "e3e92f04e8b5ded6e5b5e306d157b5d4602a5c85c7736dd27ff0e508024bc29b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-sol-20261130/analysis.json",
+      "sha256": "e5a4d541bea0c658960f6894fb1a06740122b52a2272470ab08f9123a0b577e1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/adaptive-transfer-calibration.json",
+      "sha256": "e8462bb9f6e3fc7bdb91735f67ccc532cb135ca8169b116037527d471cba000b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/bounded-transfer-control-v1.json",
+      "sha256": "ab7efbe209e82a92f592aeaf1d49becb123e24d78f9eaccfcfe2c1c1a00297a1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-public-journal-v3.json",
+      "sha256": "ca436f6419091c84be5c9a48cc64159b58ebbfa86bcbe140c2781414d253cac0",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-public-rehearsal-v3.json",
+      "sha256": "25dd828533d989bf0873d78e5aa98811a683be56d9a831a17291f488fee490bb",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sha256": "178639735cec6276629d9b3b1bdb0a2bb83152d220fcfccbd3cb911d0fcc9c7d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-sol-luna-v3/architectures.md",
+      "sha256": "07416d50bc42d0fb5694e569b7c01614a88171ea859befed95916a0d83d06d9c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+      "sha256": "8144e568ef62cd5d5b99380ca2e1d55390bbc566d764044d5484770a99d99fdf",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "sha256": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cached-direct-sol-luna-v3/timing.json",
+      "sha256": "cfec3f99ba71f6586a38e6628b004a34441322fcff37c8b8ef985a841c9cdd56",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/codec-baselines-v1.json",
+      "sha256": "793afc42affca7f669173f607b4a056ff83697a830a8d52ed4b2a14bbec2e8c7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cutoff-host-controls-v1.json",
+      "sha256": "cd8c7c0f46b2f827daaa9afc5b2d22f725ce3ab2611def106bc02481062d92a6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cutoff-matched-readout-v2.json",
+      "sha256": "6a32e504eb5d07211fb08c9760f71d51a6eaeede733ba12a76a5f040e1fb6b64",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cutoff-neural-controls-v1.json",
+      "sha256": "ac773ef1dba506332ceb3b03d3768e210df63414838ae3636362cb02d99e64bc",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cutoff-neural-timing-v1.json",
+      "sha256": "ecd1aa6ec9585da2dc5124a7dfa07187d3aedfe77765e5b4e1a41f88c1a73fe4",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/cutoff-structure-calibration-v1.json",
+      "sha256": "51035669fbbd1a9d87eb893468bf2f93f14fbd63aac6bf4360db09740e32397e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/export-replay-v1.json",
+      "sha256": "db16c3a1c63fdbd7e331b1d0dc25652d32b73eeef62dfc51af375b6d79612409",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/forecast-scope-v2-rehearsal.json",
+      "sha256": "ae50f8c7ad855ed94a75604be435645293b010c64c899916348507f6a6896491",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/hidden-decisions-v1.json",
+      "sha256": "3fac8ef29757107c3e6a2142bca6c852e941ed29ae2f5b2f9029c00781471ac1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/hidden-neural-planner-v1.json",
+      "sha256": "07a04286d9580aab0245bf8819dde500de7778dfacf23d15adcb57026a918a89",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-host-preflight-v2.json",
+      "sha256": "2980d9001a511153a38c2f9e4d9bdc37cf4b71758d19f79da8cb6ea367e8125e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-operator-rehearsal-v2.json",
+      "sha256": "7816215b191484b041088188125c6fece7251be238f4aa50eb8684cab7edc860",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-preflight-v2.json",
+      "sha256": "437513caf18c21fcd261bb799c1b57914cb60d025c0e485c7bb520ee27ef094d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-sol-luna-v2/REPORT.md",
+      "sha256": "12ec2320a72d8403219f78054f9e9c9c42f2f4bbd4bc047a1ef3e6d87cbf2974",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-sol-luna-v2/architectures.md",
+      "sha256": "2d00ea8a623709432c6894bdce65c1f7f2a7bab395c96138c4fb12343108e897",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/interface-sol-luna-v2/timing.json",
+      "sha256": "870e863e5e632c41e077548cb6414d3e784d9d7a885ee4a0689512e6ec1871c6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/learnbits-amortized.json",
+      "sha256": "19c7cc794f298eb7f416f11cd4649185f39d365aaaa0b6cf009aa565afbe2417",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/learnbits-artifact-codec.json",
+      "sha256": "1761322855b67fa6ee80ac2a9f5f68f26acbdde0acc449a25eb1942271e099d1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-admission-v1.json",
+      "sha256": "93752beb6902b64d3a4cfc3759de5e4b115feb5077dbfad685a4905b0e2daa72",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-composition-public-v1/direct-control.json",
+      "sha256": "704664ce7678e04675372dbca657421884d84bbe0ec5b11dc01a2c4b46d2f131",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-composition-public-v1/fixed-control.json",
+      "sha256": "d9d1746819691a07f053c2579b0c8376aad4f4afc21871f4ca35676dc3255d32",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-composition-public-v1/public-traces.json.gz",
+      "sha256": "5f8d7cdc51bcd119d650448e0e2cb084ebbaf5128f1159baa00e61babafa71d2",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-composition-public-v1/rehearsal.json",
+      "sha256": "e901a9d419717030e7d7d990895077bb5d99462c7206435b5a4bd71c64e22017",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-composition-public-v1/scores.json",
+      "sha256": "6b6b9962b0ae73bc09d2ca6def3b0f355ff425b0dd207866f270848e8de4cca5",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/linked-cutoff-public-v1.json",
+      "sha256": "882b5691abc8d3322a12391547addb67ad3222751177a1990bc0a72a8b6fec90",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/mixed-admission-v1.json",
+      "sha256": "9552313fb48f9993e4183e340e88bd227ac73965e3cffe034806a58b10c9d1eb",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/mixed-explicit-rehearsal-v1.json",
+      "sha256": "c1b542f1eafc214a4ee440b77e8514e5ac3672bd64ce79505bbc08e633faa30c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-binary-readout.json",
+      "sha256": "55eddd1ca89b4120e8084f53905f51979257bcb6ee1637ce3d2ce5fe8b9c1f06",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/explicit.json",
+      "sha256": "97ecd98d9552614c76667e56a818192ad8c5eec98fdf6569df34d783d599b82c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/recurrence-packet.json",
+      "sha256": "a3d77d1045a39b5c6d6b82381c6741d1992b80b57b6710bc4ad7871f3d12004c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/reward-programmer.json",
+      "sha256": "5214b6c0112fc89f8d7626cab92db7fbb053ca0e72fdc56338f6040dd02b9aaa",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/reward.json",
+      "sha256": "079517bb248a987a09aacdc8cd6813e64b5dab8f5e7fb64f39c5b9958f653c9e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/semantics-packet.json",
+      "sha256": "124dd2ed656123c50235dde21b13f00cb0f7433e78eb0ac5baccc13f2c41ca94",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-constituents-v1/template_compiler-packet.json",
+      "sha256": "282a93574c82573abf18c798d0016c0a1be9a7c4666ab2d39fd443ac018028d2",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-enrollment-v1.json",
+      "sha256": "5856b14794a5295d568d32a974c740d51e84df8d284ea95c2854749030372cf4",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-objective-public-v1.json",
+      "sha256": "d03b34d5a5eda8f4f67166b2c2234e39eb1a5d20f32a708c0702c225408eed4c",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/planning-prefix-witnesses.json",
+      "sha256": "628f0ce0abe6b5fbc2dde0fb9d7f820dcd665e750fa1c9895cb310aa59bc6d7e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/preview-v1-profile.json",
+      "sha256": "743357d4a3219b607ced9990af8e195bd07223fa55088d628922e79dfd40c73d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-build-cost.json",
+      "sha256": "68dae7d72731d7ee8ff4ad2f18d3014094ce44cef8757040b2c16677c1351e3e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-direct-learning-rehearsal.json",
+      "sha256": "4aff74259d0b2117122befce265a00fa28977143825a1c1c8f7ba1272bc0e1fc",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-15-v1/REPLAY.md",
+      "sha256": "d14b167b4d782c11e9b956cb4edc13de6840f4b423409885490a846cdb3e2488",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-15-v1/REPORT.md",
+      "sha256": "048529cb12e6eb0a2fb10ee032e3171df7cc9edc3b917ba381002ddf2cf09789",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-15-v1/analysis.json",
+      "sha256": "b43e606ca19eb93a97051f3492f2c7fc51c0d72806b47c25d6d782bb451f5186",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-15-v1/architectures.json",
+      "sha256": "a262d6e0bb91e5dd70b24a601df62537bbb4672f4715cd4ff7618d8bbee10108",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-compression.json",
+      "sha256": "46b3e5fdaa8e98696991e54b709828c50cc8f87efa7f9f30eefa11b329efaf34",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-focused-recovery.json",
+      "sha256": "a0a5d99db0b9e454e8f641a627211d918ce17b124095d8e73c9a3bd3d8ddc909",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-host-rehearsal.json",
+      "sha256": "b2a4c086940d92000673cb25a28abacda6ae2d053680637a8c88ae9a3b2d9f53",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-neutral-packets.json",
+      "sha256": "64d50d05f3d23350968dd6dcf75fda5770106a7aba1873a637093e78cc1f6f83",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-prior-calibration.json",
+      "sha256": "e7caa85903f19d3dc071e9f4f488dddd92578655de573e98e3149dce8cb382d1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+      "sha256": "7f3d0fe7df7f7d117b09f38d05c4f05443efff48cf99f87d504ecea9465b12f0",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+      "sha256": "d67a5253489d01a4997eaf8bdaf0e8415bfd750cd9e1bc7ef2810978064870db",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-sol-15-20261201/analysis.json",
+      "sha256": "54f07282e80cf2c9ab18e7d21a731e27b9cbd9ddc5e68bd49bc52685fc297ea1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-sol-15-20261201/probe-learning-curve.png",
+      "sha256": "f83c0e51f6474e495d8e362103c87bc0d1696042cda2bdf256c0f51c564d3271",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/quadratic-strategies.json",
+      "sha256": "4c19a47ce1eb4ae7b1be8de9bef5ef9f02af70d5f753b655f37ec6f9e95c80b6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/scientific-supplement-v1.json",
+      "sha256": "bd72473a9fe4cd23a9316c5e3da23a21aab227bb4ca5c0301c19636d886dce85",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/specialization-profile-v1.json",
+      "sha256": "3c854066121c31ddbf613a1aea1cef3c5b695657751f547d2070a27d37538cd3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/structural-preparation-replay.md",
+      "sha256": "bac536f5b9482dc5f89895c124f833be477b88f95e706a89fb8c0051a843d702",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+      "sha256": "a19cd6e2b1f0ca78cfa5f01c884829ade90d219bd32486c1a5f1d1824b637e62",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/structural-sol-luna-v1/architectures.md",
+      "sha256": "a76af4d1f3ce2a24d27345296057e336653d233be9e3b2aa8a298d37409d317e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/structural-sol-luna-v1/timing.json",
+      "sha256": "b05f5b794c69a6cf925aeaf5c2305047555ceaea809efd663ef596cd74c5374e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/structured-uncertainty-calibration.json",
+      "sha256": "973005da9df7134b334b9b175749b9a0878b7f3a2c6fb5c5dfa9eca4c63fac8e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-controls-v1.json",
+      "sha256": "83af8ad078eb988eaec0062a3322b115157b6ac31231fc41c7765ef728254047",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-preflight.md",
+      "sha256": "c92e83e390deafdff2fa08dae3c5c578d49f2ca7fad42c655bf3bc19c2be2b14",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/REPLAY.md",
+      "sha256": "58601cfd7d7c75803c16808593aaf88e8c98caa25ba9a0c5e20e4b413dbb7c2e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sha256": "b90f3a6ecf1293ca001da8801fddcd2fc2a31010d46fb94dece362fece8f9874",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/direct-timing.json",
+      "sha256": "25cf1432ee24d0a0597d15e1dd80cef7456247463208c98a45959a9b94e04f55",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/final-vector-diagnostic.json",
+      "sha256": "28bd6fa7ed4fbe5b420bdccfa5e11baf89e5fab8bff338a7d6fb8a150ae6c74d",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/launch-checkpoint.json",
+      "sha256": "1649ee49580b3e158bd7243d66de0efe3aacb320c4003870b6f74fb4644d23f3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "sha256": "bb1ece281172d456246de4b97585110cbb63509b7cfd396100d9b6c3f4efeeab",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-host-controls-v1.json",
+      "sha256": "3b3bde237c5c5dfa2220443ba21df454dc0530dc2c88ca22dce329502bc40b1e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-host-preflight-v1.json",
+      "sha256": "8aa3eb0289733ff4f5e3f922c0348ff0bebcc64c8e6c7eec7793cc6480d6e480",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-layout-timing-v1.json",
+      "sha256": "82e7fb9fd7e9dd7d06affea4204997ae40383b66435a1f5e31c615d239de2bed",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-public-v1.json",
+      "sha256": "bb15aabb65e55f22d78bab889247e4eac162ee7991b6f999a7e7f4355a257e07",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-sol-fixed-v1/REPLAY.md",
+      "sha256": "8aff573a6100ed1ac0bca842a600f0e2627dc8592f9c06475ac30c9805bb5c19",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+      "sha256": "65c8e3eaede56d00521c60a8bb804196d4f5fa65daa42ac9b6aea64d61079644",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-sol-fixed-v1/summaries.json",
+      "sha256": "223bb6e56b46f126ffa1b50f1e95ed89b4200444cb7fb180e428d31bb728bbfc",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-sol-fixed-v1/supplemental-checks.json",
+      "sha256": "5726baac6022f63164484e1ae4a3ecc8dbc4fc50ab6860998dd69858223c8da3",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/results/threshold-transfer-v1.json",
+      "sha256": "1cb9d283671fe7e373c9b69cf22532cb69b556de0ebcad77c26a7f1394b1d372",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/rwsp-pilot-spec.md",
+      "sha256": "9512b9e4f81f3760f91dc0e9c51fc1400ccc9372f96f88373a0fb676b1de1e48",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/scientific-supplement-v1.md",
+      "sha256": "24210238c1bf55a43c20a602273eaacaa8c22b8dd9e5823a04ef93084d6cfc8e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/sequence-pilot-results.md",
+      "sha256": "585dffb2f05c4c9284266c08841555e2f8ec970b22a0a6e959a00df7d4de36eb",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/sequence-pilot.md",
+      "sha256": "c8a57a57b15342ed798eb2a0ea5874459c9949dead6fccbea774fe76c2e90e21",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/specialization-profile-v1.md",
+      "sha256": "02d0b87e4d4b149b7ea608c90c6e5aed46f6d6d771b17ac91ac163ac4915ddc6",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/strict-construction.md",
+      "sha256": "30916cfed68dc735d080902d988b6c82111e19bcc220dbdc3d8766aa6c54a092",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/structural-cached-direct-v3.md",
+      "sha256": "f2237906ad8cd5e64b81bcc9204f6b250dc69d419587027363ebd7593862f7fc",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/structural-calibration-v1.md",
+      "sha256": "cb2cfba03b8812a2632f3c23b106b33404f99046881bc67369f28f413b812c03",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/structural-comparison-protocol-v1.md",
+      "sha256": "1277ad4d8512bdd059ce07347d8534b4d11bb804be5da02457f3d056fcbf36e1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/structural-transfer-and-planning-v1.md",
+      "sha256": "ef4d77715ccb65df94012d1c8f4f59963b264e01cbfba06b5d24827c973a41b8",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/structured-uncertainty-calibration.md",
+      "sha256": "581d9c3c425c17585d755d248887665204f08a483f0be9d00c5f9e0ba77bae0e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/threshold-comparative-protocol.md",
+      "sha256": "a03d2bfb9cb27bc2bacd0234f04b6975fd7c409869bfdbd75136f8b692ed5478",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/threshold-followup-studies.md",
+      "sha256": "3b2e3aa46f1c5582e774d729697efdf440d8628fbac84510cbac2a28abdf06cf",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "docs/threshold-frontier-protocol.md",
+      "sha256": "d298672219cb0eadcf6f01f04573b672e64a700dbca29d3ab4a48a6fecd2c05b",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_boolean.py",
+      "sha256": "0e5c0a5af01c16ab35968e46a7d6399995387963be96f8617b868eaf0b2ab5a0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_prelaunch.py",
+      "sha256": "7f288294be760656e98e707bed6ec594fc473bbafaaf20f2400a578befaeb126",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_prelaunch_metrics.py",
+      "sha256": "c2cc09699c43a6422c7fb17f7031fe0f02b2ef4424f9968268b3eca6dc8a9cb2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_prelaunch_rehearsal.py",
+      "sha256": "a49ed157453fafc3a4104af9d5072fcd010545556ecf11ab983482d6849385de",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_prelaunch_seal.py",
+      "sha256": "ce075f55de2d2d4f323219c77c6eb7430e65250221ec6e53ce37e16ec32aca79",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_release.py",
+      "sha256": "4e19f4d93593c1ab5a7a1c32f0db58dfc706f6e8caa62f4fc01ca107d8e73ecb",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_release_replay.py",
+      "sha256": "bae3cb956238a64fe477b4842e820d2951a2a5510c4c788a2783b70d16910444",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/adaptive_transfer.py",
+      "sha256": "859cd6eb1dbed911993a7dae7f56ebf2337bc4c125b311cb3667ea51266ce7e5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_archive.py",
+      "sha256": "16150c969f2afe3d8fe4be38d37910357ef0cf15bc32a914b889afb997f3f6b1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_calibration.py",
+      "sha256": "dd9970511c22718de81c6643ac5cdae9b2635db90ec559580f093efc29792e9b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_campaign.py",
+      "sha256": "1546bc3c56812bcb18ade45a048e06d73716220854886853f6d1ebed01dc54aa",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_diagnostics.py",
+      "sha256": "e684b07fe3dac3264049335d828a670b95a03732619a8110975ff8276be75d59",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_faults.py",
+      "sha256": "dfd3b3aa449aa69f727a981d821b76d3af3a4f71c075e9dbb503c3c16db5defa",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_operator.py",
+      "sha256": "67fa45a4751d1d68a5909ac8ed4a8e0aae85f19c53845a363f0ce74eef275183",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_rehearsal.py",
+      "sha256": "a0dce35e7c50b5eff09fc66b57865d144fad7311db4c388bf0f155502e518cb0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_results.py",
+      "sha256": "4abccc58130c83d7af4783aea80624de37c3d73d41ada8af9468ff72ef4df617",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cached_direct_tables.py",
+      "sha256": "d5d27bcbd6c22515c5df7c14d59f81a158da30c7b1a8269fb3e115fecf38d193",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/calibration_replay.py",
+      "sha256": "3188ab7dfd84e0546a279313e0561aaf5641529d9f370db269efabb2381d7d2f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/codec_baselines.py",
+      "sha256": "305bd72d9d461a9091f8be060e77633cd67e6e70b6e93be2185a2b5844295f78",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/codec_rank_decoder.py",
+      "sha256": "0b2f702a65c57ac937bc433e472d277f454faf46a938eb09c888e684114c476a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/comparison_rehearsal.py",
+      "sha256": "db30b1ce5dc7e51d94b8ed2a5ed5059e4a8b105cc3d44dc53814314d9dc7442f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/composition_transfer.py",
+      "sha256": "a61fe04693babbf7929c6bdd6e4fb3a4cf4004f1b546041f1d02b86f344afbd2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/current_forecasts.py",
+      "sha256": "9750e414ad439f3058a482e922176bb63b236058455773d3c6e282c407c5947c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cutoff_calibration.py",
+      "sha256": "544e2f09bc51a4abcfd7be224c0ebe1b963d4b6d9ffe764d159e8103c59970ca",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cutoff_controls.py",
+      "sha256": "40b94ea372a66fdd2c9b6992c6ad35698ceea6f4de62f2c50547e882a0e2ca81",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cutoff_host_check.py",
+      "sha256": "0e76c45d31ee887920f2f446135c252bb7a584b599d5b483a7a42fed207a4ed8",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cutoff_neural.py",
+      "sha256": "fae0b0909ef35d9601c99bec7f752e26f3ee980886a8063e0a138b75a2d27535",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/cutoff_structure.py",
+      "sha256": "9ab079f0daa4963842e564888e379609829e21a488fbb9d616be27e5a46b71a3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/discovery_probe.py",
+      "sha256": "f65766ce04570558ead49d2fc1ba03320c95f2fc6eb2ba4d2d264b1bc92dff32",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/experimental_release.py",
+      "sha256": "273a3495c6acee3a204abb39038ab2bc50bae6a899d771feef05098380f2c689",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/export_candidate.py",
+      "sha256": "4bbb7a375ef8af3b13bc3ca5ff50bf9a2722f403cbf8b9c30f1943173d1c131b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/forecast_scope_rehearsal.py",
+      "sha256": "af76588b630299da101606cc73f269e0e8bfaa4532890de03818a7d7821fbf5a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/hidden_decisions.py",
+      "sha256": "3ecb81525c244a42ca0df9a2775a3952fefea8c02e4fee6a07563dbb36810bb0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/hidden_neural_planner.py",
+      "sha256": "fef97bce6d522f6cf450b9233cf40ceb993b3c79928ac3fd9245a7e5ed2a5bb8",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/interface_replication.py",
+      "sha256": "d548d979a2799ff386bdcbb4b0a27a3abe3d2189b599276e15149c4ecdfbbc2f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/learnbits_amortized.py",
+      "sha256": "ad4de84c3a1800cb021550ff8857e3891601c15f9e104f739f69f60e05a1de7b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/learnbits_artifact_codec.py",
+      "sha256": "b1657dd18beb1b5bb6d2b7fe404692a415dbcf50cadefae5d0b40cb601edc839",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/learnbits_calibration.json",
+      "sha256": "42b1fcaa31b3e660e942193fc8b0d430b541cec3a45ab9fe1406f8cbfed79eac",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/learnbits_calibration.py",
+      "sha256": "3f7c38085eb93ffef58b1b5ad2bb7946acdbfc2213acb4cdec503a0fc4f0e641",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/learnbits_decoder.py",
+      "sha256": "7f0a5603aa1564c583f41d3b39ce3ea25a5de21e174e02046d805204b4bf1fdd",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_admission.py",
+      "sha256": "a43e392a03b3a76350b08cbd988cef2a567b725f381a34fa3c789e8e405204d9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_calibration.py",
+      "sha256": "b9af1bd86f127477891409324778b98366b0415d40dc7e7d08f51edda042b629",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_contrasts.py",
+      "sha256": "db1f4828c19834f58893bfb426771f38d1afdc725c6b613b44633213cdc53164",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_forecasts.py",
+      "sha256": "7c4bb4141fd27be514b6acba50851c233cde464e5dd339e4ae5ef7baa58055a6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_frontier.py",
+      "sha256": "8185f18c19205edf0d339bd421f981f5fb565071bb1bb3f680e1bb432aa59a55",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_operator.py",
+      "sha256": "d3874b29542f5e38790581fb01301a303542711228c79340fe8053448ac607f6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_operator_rehearsal.py",
+      "sha256": "7e8ae939124c97f4ba4531fd7e7eb8803b13799bb43e2f810d221c2f675cafad",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_panel.py",
+      "sha256": "1f791ed2eb8f80cd6b724b0c2be8e1ce3b8dc68284c257bde35b934b54c2159b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/linked_rehearsal.py",
+      "sha256": "b6ee984970ea01403c954deaf7412ac5fbb173d08bd97277914de426a10fab70",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/matched_cutoff_readout.py",
+      "sha256": "b368c2342cfd23230cf594a40c4d4a76eb22797931f9a223be67ce530cbf8ca3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/matched_scorecard.py",
+      "sha256": "d160895faefff3ffc014f16fd368a6dd910f0ace35be5d3afc9866994f3d8816",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/mixed_admission.py",
+      "sha256": "0e4ce39cbe0b6a4de8b8efea6a5ea74db08a2b4e0bd7159aea227ffc430baafc",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/mixed_enrollment.py",
+      "sha256": "4d42f92de9fafa463c06f5bbf8b4f4d182512dc9d40f3579421e6ccd1f323a5b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/neural_isolation.py",
+      "sha256": "268ee66a816f48c5c4340cbe799ca3b8ac0a11769c2444ee32668f5b9df8c4ff",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/neural_runtime.py",
+      "sha256": "de47589ddb3b6e64e608af6ca134c40a5c3c6c1faff5e0ec1fc551535a537b04",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/neural_worker.cjs",
+      "sha256": "b4c76f712c2362cd49bf7d7661f0e60ebb2b981d35ce9d96b36845111cfb3347",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_admission.py",
+      "sha256": "a57a3a93d84fd4c2909f1b5844189d50a754c29ce62cae5cb31f59dd1d27f1cc",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_admission_results.json",
+      "sha256": "0c0a626046b40845fb299844972077ae7d98245adaf5c4c99dcb265cda63e1ef",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_compact_measure.py",
+      "sha256": "4bc47f644553766dd09622ad9ebfa99eaa5ae30caa1d4468e5a554efe06e70e2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_compact_measurements.json",
+      "sha256": "544123f960f3a7bb762fd0ad6da7d4223c15a347c1cb7ae73fe861b83b208ec7",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_construction_audit.py",
+      "sha256": "41f0b59fe02f9eb7d30cae439b2854eeeb82a257af3c18b7994acf166e0441ba",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_frontier.py",
+      "sha256": "72d50b960171dd98b0455aff7fb7171433121751dada22b2d7d4c0ffc1417c4e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_oracle.py",
+      "sha256": "9c08c196fd3aca60937457a6ffc6c1fae5f8268fa912fc64fe1d64c7aeb58bae",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_pilot_analysis.py",
+      "sha256": "01a3e10df1e35fc8ecdec36f3d332b3105a4acb16540fcbbcc99b9159dfe10f7",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_pilot_brief.py",
+      "sha256": "9ccf17149cbcb16e7956848ba4c75035e1e89c7b4b25e49365485c727cd55999",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_reference.py",
+      "sha256": "6c7db6f97daad1a4aaebfeea623d0d65f13ac134134b6cd242f2b03436914185",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_round.py",
+      "sha256": "fcf4c44afd285832808e467ca768a9756febbaa57c629ae0c8e1affaf8a1ae81",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/nonlinear_strategy.py",
+      "sha256": "d2d297f341604359f5bdf760cb9ca950b755c948b006099461ec66c8dcf03120",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/order_ladder.csv",
+      "sha256": "9998c0c409c5fbc82fcb80f9383145bd6f705e88786d58f712ea882b3ac9c873",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/order_ladder.md",
+      "sha256": "d3f55ef823d3fe8580ff5dc84593a875c6dae8a0a0d4ffcf9d3e375639bebb17",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/order_ladder.py",
+      "sha256": "6038f7a3b2b8b07786cc5c36e5af58ee50feb11939fc485117566586781a6daa",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_binary_readout.py",
+      "sha256": "078f31018cbf957ac63cdc0aa95c8b45fdd7861eb0f5f21f9bf6e05da587f5d5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_constituents.py",
+      "sha256": "aa19ab933848fdd03a6bc45cfcc0be68f665d45acaa750c04bd73dbe13dcdbf9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_discovery_calibration.py",
+      "sha256": "346a67ab8a2d0478ac4290335fc0f77cd5724be88ecc6788d57f4a2853ee617e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_discovery_measurements.json",
+      "sha256": "8db9cdb2bd752bade0e52d9770f3914e9bb540f9597f7a15540e9699b3ab5973",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_enrollment.py",
+      "sha256": "ffd7d43759e6032745eed62cc9de71cd08fa410f6989abf65b2c073cdd566fd3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_objective_study.py",
+      "sha256": "2d8cfb824da506465c435f7e5792e5dcb297b2d00425eae16d2623a0ca21e08c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_prefix_witnesses.py",
+      "sha256": "a2b99849e7656d46163057c8da27d48dc9dee6d3e73b8dcb673b464d79003600",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_v8_layouts.json",
+      "sha256": "f5dee80fd8ca7c28faf88b9e2fb71350feaa2bd9cda4d8fdcad0cc9ac1c2fd87",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_v8_measure.py",
+      "sha256": "8029de7e2c7bdb0ffc5adfe3a55f3b52b3b621f42bd892ee06c23e4ccdc543ce",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_v8_measurements.json",
+      "sha256": "f9c327b73c081a28673f471630cd59951604fa123031bf6fa3dd35edd0efcd86",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/planning_v8_neural.py",
+      "sha256": "28d2a75ed8be49f5aa5c6f6c8166f0f1c847e8476c20d652ea410495f0e9dd0a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/preview_export.py",
+      "sha256": "57ce32cfcad2c5b586c5ff6c092ab9bcdb1e071b2c9f91a4b0d8465f0347a518",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_archive_decoder.py",
+      "sha256": "ef00e18be676b5dc60d4bbbec8289050f9a20362d6fd7372f2a59d4a91398b78",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_archive_exact.py",
+      "sha256": "aad593bebe3f17e1c8ad231329e7dd002164b831362b9b5eb27c819534224d9e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_archive_neural.py",
+      "sha256": "15c96b6f38dcc0304b8b37a1bda3b7dc9a09491346b2d9eb15325fdb1983c678",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_build_cost.py",
+      "sha256": "624c662b9767ac203dc9a5b502df533389b9272ea7d32b71d4ca9706eefc1c50",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_calibration.py",
+      "sha256": "bf839461eb9e015a210b5a6cda532a1b697fd4fc5080046a829a938b6c6664c1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_calibration_results.json",
+      "sha256": "8bd689e62c09698a9bd8a390849a4b11f2f1dd15633b3ab4736b7ddf6675342e",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_compression.py",
+      "sha256": "8ce0ddffb8bde6cc1024eaedd0a8e1ad71654c67a8c0a7697edc53b645c94cfe",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_direct_learning.py",
+      "sha256": "f5d2aed6c2fe2ffc495a6b0b4653ac1a1457bd9506501b98823be4eaabbaf9af",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_focused_analysis.py",
+      "sha256": "38f1627788dbacec9fdf9e510957a0ca7a75627f4e6638c660b41f76a492a638",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_focused_campaign.py",
+      "sha256": "6e764c8b52d5fdaa0c86c700016802cc9f3f279ebdae3e740f9a73c62b1f5125",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_focused_evidence.py",
+      "sha256": "4bbaf3dbe6491cc2c0945e8e7beac6dc1a7885505e02ea97da81d2f01b20fd29",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_focused_job.py",
+      "sha256": "e2d0facd2ec2116977c50fba5ec3791090264678c204208a078aa3a36dea6689",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_focused_registration.py",
+      "sha256": "5281a5cb51facc681682641997212367455279ca17a12064f5e5ee3434110828",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_frontier.py",
+      "sha256": "a8d4468eda6fb42d5151d1f5a5637b27f8c9442eaf8a872cac2c5b1c2940c9ce",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_host.py",
+      "sha256": "3661033b954cb8a306c49e99472bd0086052ed6067885dd8b46da8c2c2bc4696",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_host_rehearsal.py",
+      "sha256": "466d242e50b14d1a6014c63b9b19de13105c332511cd60136e9d2bd7f0ec69d0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_interruption.py",
+      "sha256": "acb271fa93b24fcb923ab1b8a0ad86bdee4627cf97b8b6107a1095968b8c5457",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_neural.py",
+      "sha256": "3f6c96bd3279896eab410ed324b0a1d038e878a098f4d3fc9318ccfa004cf581",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_packet_audit.py",
+      "sha256": "ab0d74b1ff4c469e05fcb3db4de691a13560634c5d08b9bcd4063fdc5aa70fe0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_packets.py",
+      "sha256": "1d5090ce88375d6dd69497fcf534f8fae1cdcf838a5a34c89150f15e329b0ec2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_panel.py",
+      "sha256": "6ecf6155d52c5717be4238c9474763184a0e88c9d5945492ad2ac8535057fa59",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_prior.py",
+      "sha256": "2a5feb17563787c97c2b8d10f60684bc883efcc5377d86e77baeb3c902872542",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_receipts.py",
+      "sha256": "798e750af36e014cf93e9051359024e34077979f22acf8ad4371b15c8975d49f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_recover_build.py",
+      "sha256": "1784c264db96a432a717d367bbfc540951a99ea2d248e328407efc7b7117001b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_recovery.py",
+      "sha256": "c2bd1f9de9af0533c5459ec616ef0af248df5c7de766b5ceae04777e3862b3ae",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_recovery_rehearsal.py",
+      "sha256": "9a56aa74a11dfacc12c7432bed74be86fe86496929df0f996802d28387cd9c53",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_response_transport.py",
+      "sha256": "e2d6a6e9c3dbcf778bef8116211340f20b711bc3544e653a59696a0a54726803",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_strategy.py",
+      "sha256": "01da9ff44828bcceadee7a70dfe32a0b55e04f8a97063edc313f02418811a8a8",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/quadratic_submission.py",
+      "sha256": "aef9ba8399d26760aecc2c170809b9b3a27ab481081b66ba793908be23257a4f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/release_inventory.py",
+      "sha256": "3dca097d0e49f8eae1cbf3af66daf1d38beae9f37cc7ffd2287e4254383dcc95",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/release_profile.py",
+      "sha256": "d732072b656d51658e52333f757b4d174cd4c5d2583a7a4b2251bb5324d07ce5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_archive.py",
+      "sha256": "da029cf402758e91d86717d9f6f3d451b71602f23b5294f6b6e236f654f78e72",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_journal.py",
+      "sha256": "b7958773a3c61270e9fe1e7935faf2a96a5502b7020b449bcfe9d40641be049d",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_live.py",
+      "sha256": "02d0e86f064f9e9d258787cca68661a18c9414a70629e181f18cd7d1a506cc35",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_rehearsal.py",
+      "sha256": "1028a284e6449318169638f77e180b1c44c8aa5ea5d33dd2e3e14f0f307bcec8",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_report.py",
+      "sha256": "a5c6d54453bfdac7a82882b115bce3d39c78acd46bfb03fde476b1f81ab87109",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_results.py",
+      "sha256": "9f0492b33ce7e07c9b2c401d6868b3186d90a53aa464c796fab32b6b3104b7aa",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_runtime_diagnostic.py",
+      "sha256": "49618928492669450e6737e17a034f8fa22669ac5baa33c533e92f15b38c764a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/replication_source_review.py",
+      "sha256": "c649b7f4378f1b3403b88d331d0888e252780b84a5765c6586fdaae0d56b64dd",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/scientific_supplement.py",
+      "sha256": "2080c9fe6bf7523074455fa6c2ce4e8c2239ae444519aa6122b2ac01704d0ba3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/specialization_profile.py",
+      "sha256": "f8f014525adbf5e79aadbd8fdddfabffd30775807a26a53802957f59c85e5ca4",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_archive.py",
+      "sha256": "2746c089545550bd393f5e67f7b7ea46110b5aba6c92a4800b513289381969a5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_comparison.py",
+      "sha256": "389e0ca6f20b604234584e8e473559042ee0de6596ca332b76a3d89cbcaea6f8",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_diagnostic.py",
+      "sha256": "eb17c7c4ac7922109193026d29c38d75fbce44ce77ef466590bf093adb2c59f9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_journal.py",
+      "sha256": "eca63067b20723be58c386e34ed67f9abf39f1ee29d908421129c14893354bf2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_live.py",
+      "sha256": "c4b8849dd58baa08b1a620b8fbf2de30551f0c53815dd454d216f78325fb8c5c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_report.py",
+      "sha256": "87358e60256e2710d5abecb95f980f182281d44eb165954b3f5f6163de4e5b3a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structural_results.py",
+      "sha256": "d4d161ed163f1692eddcceaaf253d6c33272e19224b4eb08f330618b48b0a249",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/structured_uncertainty.py",
+      "sha256": "b28e8a530c826a183d37c3991c61ede0743f706dde4616c31ea02974a159fac1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_campaign.py",
+      "sha256": "020c9e83139cbcb411282c7b8d5b953887d896be5db8e07baf93f96956010e6b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_direct_learning.py",
+      "sha256": "96ce5c5db2118ab383ae7f42ac723f2749180f5d41fdd73afdf60bde6ae24d0a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_direct_results.py",
+      "sha256": "4c45cfc4fa20933a65a4e32e952d8ca624980815acc5156c5dad3c248b431624",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_gemini.py",
+      "sha256": "9cead2448fd05698d099101ef377247f75517b068a4a1c887589d654a3efd190",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_host_check.py",
+      "sha256": "8d5a9dcd0f857f3208fd35824421524129183c75e11a4dd4ae7bac1ec10136e1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_layout_timing.py",
+      "sha256": "c4ea05adead4a2500fb0693aba65495cb598cb26e5766faa1726ad496187bbfb",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_matched.py",
+      "sha256": "4529c0ea0b69dadd60705e3165d9d50273b7aba5087ae4289073bfefaf65825e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_neural.py",
+      "sha256": "b36d9a773f02c610648ba503778b2074a68329595ca70bd1363344cd118bacf9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_operator.py",
+      "sha256": "a9ca5dd1177b330994780db8b19c2283307cf0a53d18c448607617b298c7c382",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_partitions.py",
+      "sha256": "17276cc77dea228aadd150548e4f931b45d95ff01384234ed2a0064f8c7613a9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_protocol.py",
+      "sha256": "61b9665004af60b27341d3f5596a5c0baacb2a0a558889918756a822bf47b0e9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_registration.py",
+      "sha256": "7ef14f4c152159a133baedb06a8f4b2c14ac8d68f09810689b572aba562587b5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_rehearsal.py",
+      "sha256": "737488b268e02eed170d9d2d8897bdbc1c3e775d78443dac755b8f8733a61e6c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_requests.py",
+      "sha256": "519701adc3267a497472ccfc96f225ea52db950d30ccbefd61f401a647e06319",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_studies.py",
+      "sha256": "4c63e08d4628f27983f003e20a43812ca1ca25fc54420fd9f2d34098e9aadd03",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/threshold_transfer.py",
+      "sha256": "bce56bce653fd2b7d92ee64fce848bfd7a10f4581eae5c90cca857ac963c4191",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/transfer_escrow.py",
+      "sha256": "4a83fd08d83f10f04f4b4d84c8959c3e0ed7b81ba4aa1955cd51adee23291c74",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/transfer_reference.py",
+      "sha256": "2ae513b30593ac1df106498b57d0aa5810a70d8147adcd949144cb88cafbacd0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "experiments/transfer_round.py",
+      "sha256": "aad14459d5cb2dc8c30033ec2b7c3fbca239eceb8d5e97181b0d6189eccaae58",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "fixtures/development.json",
+      "sha256": "e8dbfd93d9650dadee5d24e659435668762d25481dcedf426d17e4e30b6bcb95",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "results/2026-11-29-flash-lite/manifest.json",
+      "sha256": "33ed323c3c356e439cb5dc5fc0e507eced6ccc9a2d4a3dc6a23991d946064a7f",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "results/2026-11-29-flash-lite/preflight-controls.json",
+      "sha256": "02a0034b15d31ad5cb3f0059f1cddf75bce24e194a01b04704ecfd26848c0cc1",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "results/2026-11-29-flash-lite/protocol.json",
+      "sha256": "90ea7c048448e264d8e3e2e45159145b51df49c6e8fd0ed2189398bf4d6db506",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "results/2026-11-29-flash-lite/round-controls.json",
+      "sha256": "bd53000b3d651858d1e0aa4dc71b3b85876aada361a8c1c912113c847cdbcbd8",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "results/2026-11-29-flash-lite/spend.json",
+      "sha256": "d967e5f85a2982d7d82bfde234d59a290f7c73b25388ee8031c7aa4fbf838677",
+      "license": "CC-BY-4.0",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/__init__.py",
+      "sha256": "3e2c634d476686210a1b8e0f16d8e9931f7121a4e14e3841b4b3d25f6a1fa798",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/__main__.py",
+      "sha256": "f8fafecd79ba8b3b0323537ffb3c60a964a587c24eb2466e6613de818dcb0646",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/baselines.py",
+      "sha256": "236660208ae1bf00ed72c7ab71b0d54a4077643f525e5c110d6b9ad6fa037d06",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/benchmark.py",
+      "sha256": "c6e4e7ce92eb936267570bb7a32c49f3e82f2465b8d33fe532ed1adb5210b562",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/calibration.py",
+      "sha256": "51ae80239ebe6b239e43308fd51277c13f97b30c790ec0db2267a6df7379ff30",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/calibration_audit.py",
+      "sha256": "994d0e5db52f1481e0cfa7b713ef18022efb8de370412a1be6f4b8ce38c2cf2c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/calibration_requests.py",
+      "sha256": "107b6f5ce984a8ad49c065b223612e0386a2eeb2181ed606bfbbaa0ca9a41f5a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/candidate_controls.py",
+      "sha256": "5888b7fe955d16e252093ff795341a6ba24e858f25ca233a975aca22732a7e84",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/circuit.py",
+      "sha256": "9a8f12dde9a9b00c568c6626d7cab5726dc31a537f0abef5594b9707cb93992f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/construction.py",
+      "sha256": "c623044ca767c617dd9f42c719e4febac50bdb816635596913fc44edd3783672",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/dense_relational.py",
+      "sha256": "0b5c4ffd4bfbb92d65e53a1fab5e5ec59d7258810c79529596589b3a6dd8f5ab",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/direct.py",
+      "sha256": "826146bb5c0605fab3ae6be57b44d78212c94018f557df075e6ccb8a45f33dc6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/evaluator.py",
+      "sha256": "a3c05c107c690757039c1163b78b4aac4eb16f917fb1f8969b876016f7a2dfa1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/fixtures.py",
+      "sha256": "c38fa41a2b90a94da0527e881bc75e37ac6249a6cb213af44601abb05226ca6c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/graph.py",
+      "sha256": "7c0cb34dab409344fb2902c15b2d0d9ea087aa131b341dd11d7e066ec56b13ba",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/graph_constraints.py",
+      "sha256": "73121c58ecb36a642f3219627239f2141ffc41456f3e1e999c8ef8f6cd31cb8d",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/graph_demo.py",
+      "sha256": "eed165dfe6be69cf510900937357ec9942717bae10025f61c820c1b3cb3c882b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/graph_round.py",
+      "sha256": "6d05cceb9ccef2850ed26bfa470434755b1074116095390a433e8c3728473d6c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/hard_graph.py",
+      "sha256": "d314e5482a7751cb9ffea0001a7806f4b42d369867196efecfa1d7601a78a7ed",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/hard_planning.py",
+      "sha256": "6644a79be854ce20bcd0cc3326b8433142f3a48addbe3e5942ecbc04503829b3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/hypernetwork.py",
+      "sha256": "bc61408fc5e623afb34b3f4d301f18b0d24b7c5850e9329e6ec03825fbaf0c73",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/manifest.py",
+      "sha256": "65adaad4b635c03fb406d8547e4d96ed7a47b4c8769b8b44864d016e4aa408e4",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/mixed_calibration.py",
+      "sha256": "a3a71b935c9a04c1c80e14386af762847142fe8c05c65c7bc70278d7b6fbe46f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/mixed_hypernetwork.py",
+      "sha256": "1c20e72a300bcbed834ab459c6cbc523012ef5c0173beff39cccca2be240ea33",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/mixed_release.py",
+      "sha256": "8decd74edcd03b9c1db889bbe86b4e813a076d2a2d315c4ff35dddb08abaff65",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/mixed_report.py",
+      "sha256": "89e3176b55840c3149e27aafdf145942065f37071bc5cb6e1981165651bc890e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/mixed_round.py",
+      "sha256": "24dd6204c6714b2be9d47f1455cf69433144e1e81969a3bb2f2a0cde50f00603",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/neural.py",
+      "sha256": "46e48ae0fe1bebe22abf1054178ce4d08dfb7ca02225fd51c546dc625181ce88",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/pilot.py",
+      "sha256": "0652961ae49fbc7179868c20e31cde0db75b6804bbefe790eb568d8f7f28331b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/planning.py",
+      "sha256": "a0547251609495b7164e1d4aa55f374bf6f7031e74fcae95e5f5d52260b4fa53",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/planning_demo.py",
+      "sha256": "1efbf6000b85963d5b660d02fe0a0d1949d0ecbca690578d4e4477a8a58c5088",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/planning_round.py",
+      "sha256": "b83bff0dfb6db2d2882e10907caa0e5c31886189bc1ab972469dcf1865f0d0c0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/recurrent_graph.py",
+      "sha256": "2135587b731a0673068d5514eba9a9d02b015c72c90520ae91fa5b1dcb719681",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/recurrent_planning.py",
+      "sha256": "af0f7f87ce87e4ab047215774fe0250f4d46f06e2a773786603272bb57784ba0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/relational.py",
+      "sha256": "1d56d37f9c00147b5a640ea70e8191c78102e1d056cea554b76d33a046aec963",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/relational_comparison.py",
+      "sha256": "942d363096315094e14ffe543f3a9425a6ff9344da05ac28d6e47ff0c4a5a272",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/relational_demo.py",
+      "sha256": "87f6d00f630f7ac25b14047c2699a31cc8b02f824151754bac055f0ffbead14a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/replay.py",
+      "sha256": "f40395add42af9294dddcea5e959871e076467b1dc7d709d1209e3f429fb27b3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/rounds.py",
+      "sha256": "b9060ee978e7afc952c9bce3c3042437d8f09ab715be723fc14e3395b0f760af",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/row_program.py",
+      "sha256": "746c2ecb466af5f2fc4fd544eab5582c655d9d400752b59b9f82ef1497848aee",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/sequence.py",
+      "sha256": "c67704004e72f0b5eecc75a49746e8f886a0529091625a1d196eed3e132abc84",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/sequence_pilot.py",
+      "sha256": "7223f437516c97d80ebc4f7956be5ab3621f7c8fc76583ce3b6a595a460b3805",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "rwsp/specialist.py",
+      "sha256": "ec46813488f49df1c456f36eb02b0bb7900a64bdf443298ae3607478377e7d03",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_adaptive_probe.py",
+      "sha256": "e0a49c763c0b1bb9b11dbd6c73107dcb435e1d6aac13a623c09daaae90adda17",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_baselines.py",
+      "sha256": "c9a32c30e3c72e0e81041126d0561913e6b557d2b68d7435833a30abb31a2dd5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "sha256": "18e8d508d88febba9caf934724816acbf5f6ccf276b874acb69925dd5a5e39c1",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_calibration_audit.py",
+      "sha256": "736c49ae36d79c8f2beb08e73aeebbc2f5d867eeb530afac0e62bafe99e5b51b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_candidate_controls.py",
+      "sha256": "36e80613fb124b7012f3310c1d205450ccedba1d13090b5754e156467bb1bfd2",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_candidate_round.py",
+      "sha256": "34c3bf432efe513b2b5146b2d43b46cd7849ef922e62507280b327142c4eeaef",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_codec_baselines.py",
+      "sha256": "86c8933c63655f2dced57f14aaddd3f63695cde07a0b664c6bdc31e555058734",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_construction.py",
+      "sha256": "ae15a6f88a63ddd73372bb48bc554deacf61ba3b710dce50c30f9d1ffcd67468",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_dense_relational.py",
+      "sha256": "23b2fe56fcd9f93a4bb2c58bd06e2422c68fe1fbdbf8f577998625236f7342c7",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_direct_comparison.py",
+      "sha256": "be520e1ad6ad3236451b5638f799663fe3c33c5ed467c1c648406d177e259b5d",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_evaluator.py",
+      "sha256": "32a028dcdb471c6ad69416e49115e3b6db8d9393b39a26cbebc2f4d0ae9ce285",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_export_candidate.py",
+      "sha256": "301aa7770bb694a51c0a12e1c6f151449c1756e2f1fb86633daef63b0d3234f9",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_frozen_evaluation.py",
+      "sha256": "e8264d9fac66e22272ef71b06197792c9db47869c7a7feae7575c1584680e04f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_graph_benchmark.py",
+      "sha256": "83965d0b3449fe91a1bb9839eaec33d1d4e8ab7f12b498377ddacde390294f90",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_graph_constraints.py",
+      "sha256": "2396105e6c1ba039c3fa681a4cc9a146fdb401d756a829d26b2d3ead70c518a3",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_graph_round.py",
+      "sha256": "b43b9ba3fa11c1b506585a17e27500b359bad3fbe308b9d97b902dd7f0ad104d",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_hard_graph.py",
+      "sha256": "bccb2ee232a8c876ce7c2255e2baad0afe98fe37711808723ad38f7c18d00097",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_hard_planning.py",
+      "sha256": "b880db4aa055cd51a56bd8184d0bbb83926c537708b63497d3b8c65a66eb2eb5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_hidden_decisions.py",
+      "sha256": "cfa4e0e3c4e1a59b4534c22e5ed6640a295b77dca5772703770fa9eaa00b6084",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_hidden_neural_planner.py",
+      "sha256": "d120196936016f300bdcbe91cf0cfdd9f7a7e118b6fb09b411614c764961bb7b",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_hypernetwork.py",
+      "sha256": "2e35c87caaa8b929d6a2c63a4b9b90cda02c0be62a7b8c2d3067b953cede8594",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_interface_replication.py",
+      "sha256": "41a84219969cbe26d9e6dfda15868a0e21e5afcc0601f635fc47a401d12cff8e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_learnbits_amortized.py",
+      "sha256": "7df0dd653884192a56070a301d112280643472a185a281357c491167bac5c547",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_learnbits_calibration.py",
+      "sha256": "aec30b1a0e3e69581e9b27ad0e7686b2fd75968805151a7466e87c01ca580208",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_linked_admission.py",
+      "sha256": "fc5c72b022f6bec81c63ec384ce55efb1eaaa4354995eba0572cbc06c77d530e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_linked_operator.py",
+      "sha256": "4354acf1b7973e36a297b0b8afb55895890ef97e3a5d3953a565f08325554c99",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_linked_study.py",
+      "sha256": "84d918a21d54b06ecde8bf2e9bbe0feae8c8f6f971a5940bcbea73c889f5cb23",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "sha256": "92e0e0cc8a4fa05d31c9c3409b6d84fdc1743ef63b78cc102cf073de97e44015",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_matched_scorecard.py",
+      "sha256": "74aeb583caeeac7df9d16b13f833dc6a7fae108a0b4fb09077ee779936ecb169",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_admission.py",
+      "sha256": "8843f29be1453d9d14584263236bb6fa9bef0d1f8cbc449103a05e75e59527a0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_calibration.py",
+      "sha256": "5f98c2531d3a359e6a6a8558871a081961e62e887293fad3f16441e9d34d1f2f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_hypernetwork.py",
+      "sha256": "bb8cd976e2d9dc3ef5ad7da43baf4bdfde07cddc02823c3706e8807976972d89",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_release.py",
+      "sha256": "cb9cff5c02e65b8092d0822f973af5a68599b5feae72dc8f480145c8b2325fdd",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_report.py",
+      "sha256": "9e35235bbca67b892690ef4613121ce349bcf052c4e586b4d377a40cd8ea88f6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_mixed_round.py",
+      "sha256": "c5ee833c6715f5fce0cfc5403fa6b2b5ffe6533b14a93456beb398dcb6a5bd65",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_frontier.py",
+      "sha256": "addd02feda7ea38ca49310d679c8f6525b3f80a766edc7f58ccb6eba8f6479b6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_oracle.py",
+      "sha256": "2273eced9b331b382ad38d310bc0aee0803b2300ae57dbac733ececfe506442c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_pilot_analysis.py",
+      "sha256": "d585216246a4fc93017a5a68b62bb3ae75283f460d9a1a7f880d06559d77733f",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_reference.py",
+      "sha256": "341a13c038b735d4b1aca306dd3d96f7f2584666c738bba9de9c430a348026ed",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_runner.py",
+      "sha256": "3b0887e01dd79845f1c6e0abe312e13c21fd4c54602b2ee921fea109d546b971",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_nonlinear_strategy.py",
+      "sha256": "697430149eba2f72bd42e52aa7982f489f965e89639f0682856bcb70822dc19c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_pilot.py",
+      "sha256": "ac67dbd479bd643293e2e86636a22432878e8f21ea429d2045585bfbc3c41825",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_planning_benchmark.py",
+      "sha256": "75bc55552f5584b80374378ea6f0fe4ff15ea186391349093c321ff699148542",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_planning_discovery_calibration.py",
+      "sha256": "c0756e96a01a7cc29df10fc3a74d3fb4d5918b3791b3fba225ae461fd9255c09",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_planning_round.py",
+      "sha256": "3a59f44ded23b86a06d33cc0666501c06cf39848b5f1203bfb3888649645ea45",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_planning_v8_neural.py",
+      "sha256": "3cb84e8e6f1491bc6e5c81b8db2f846474a86ac3a660cd2b3d437d22d7cd85f6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_preview_export.py",
+      "sha256": "76d548a976a4659428e91c076437babcc0a548c3453e8719b3e6d5629848e322",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_calibration.py",
+      "sha256": "3fe9552deab1a43e8dc612053655df440ad683da379f1fb33a4f1897baa7e485",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_focused.py",
+      "sha256": "d0ab99f9f5c14402d0a8961debb36095f3dc8146fa49c3796fcbb1eeac5c9aea",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_focused_campaign.py",
+      "sha256": "3e3d62f02c36b40d4ca2670b9f1e54910d6b33632743b13044bda9630d92b3aa",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_focused_job.py",
+      "sha256": "a811593caf6fc7a43474a81ffee32cd31bff4ac594fd672ba0b879bebffa9d80",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_frontier.py",
+      "sha256": "1d29450ba9d521d3afc3be05d5945b94fad13ba1e37e9915e1525783d4d423fd",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_host.py",
+      "sha256": "2457d3feed0cbd76fa463a8b2b42c7366e1b991d7d723e54edbc1344f83885b0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_interruption.py",
+      "sha256": "74019655b045bda0b7c0e559b6ce6ac4956e3dfed34d278e0916e259fe61c2d5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_packets.py",
+      "sha256": "f0f1b9af2f0fe062fafde36515d1c21827d3eb94b60775d216eefd49c5836d68",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_quadratic_response_transport.py",
+      "sha256": "adf2d002ef3af26653e556127124942bb6ca1433f24cd3fbe610357435ee7804",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_recurrent_graph.py",
+      "sha256": "6bd5742cd2fa1d1391da82e4ec357941b03f7d9d5eddcfa365edb0a38b8729d5",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_recurrent_planning.py",
+      "sha256": "7319480ca0bc8bcbacc7242cf7dfdfb7dce02945d23e7e80b158944700bf8fc6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_relational_benchmark.py",
+      "sha256": "6b6336b4e69a1725a07312918a58b7c47000d7e77e026b1504e1278cd44631bb",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_release_inventory.py",
+      "sha256": "7c35bd022da48d2a83a8aee737c411469bcc0f00ee2a9f5f3a9b9957522e3cfb",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_release_profile.py",
+      "sha256": "ddb84c8932b76409e4c2c6603d3d2640e968b006bde8ea2a74cc8ef51bf97690",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_rounds.py",
+      "sha256": "cf294d70125f42132445c12cfd4fa5677d2ede2dfe88ff9b6084ca3c2561d0e0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_scientific_supplement.py",
+      "sha256": "5f1e0ae65dd3e7311afd921b18a160b492b84afac5b77b0e28e3f43f07704114",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_sequence.py",
+      "sha256": "44bda1650d95b074d0e596f87497ac422fd99220565309c9ce566fef40fe7368",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_specialization_profile.py",
+      "sha256": "4b2340ca7abf5eb9296a71a132968b7179753582d69fde364344fba348326f3c",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_structural_comparison.py",
+      "sha256": "07808bbe045c1002243a28a6ae0f6a1cc29cd85488fa954a880c49d69e0d174e",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_structural_followup.py",
+      "sha256": "1bade8181d0374033b9d95fe1af6b8dc1bf89adfdb9266d6a1a9845ef20942c0",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_structural_results.py",
+      "sha256": "adc639a26f10775b5e74ff04e910d68a950ef18e37a7d6cec979d8e8f8cc2381",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_structured_uncertainty.py",
+      "sha256": "c441bdadeb42cb37c27acbc1801a745921835e795f08781c7097657ddcb4cec6",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_threshold_comparison.py",
+      "sha256": "c3f76d3ef4175c651465e478df94c6143209b8f834123c927fbe412ca5b6c77a",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_threshold_frontier.py",
+      "sha256": "511a3ab7cc8c48a74fcb6f3cdc13770292a754322f843cf5c0b29f8a460bba86",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_transfer_escrow.py",
+      "sha256": "5e6749167b8f6f10b9b67b30aa5dd1e9f81ca5d545aaa41049199d07642145ab",
+      "license": "MIT",
+      "embedded_text_fields": []
+    },
+    {
+      "path": "tests/test_transfer_round.py",
+      "sha256": "e3f7a17b1bcd9a9b4fcea29c49337ba78e7bf92800f64ce2028b057993c2cc37",
+      "license": "MIT",
+      "embedded_text_fields": []
+    }
+  ]
+}

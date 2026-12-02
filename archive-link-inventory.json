@@ -1,0 +1,5093 @@
+[
+  {
+    "source": "README.md",
+    "target": "docs/release-baseline.md",
+    "path": "docs/release-baseline.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/experimental-release-v0.4.md",
+    "path": "docs/experimental-release-v0.4.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/linked-composition-calibration-v1.md",
+    "path": "docs/linked-composition-calibration-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/planning-constituents-v1.md",
+    "path": "docs/planning-constituents-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/benchmark-profile-v0.3.md",
+    "path": "docs/benchmark-profile-v0.3.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/structural-cached-direct-v3.md",
+    "path": "docs/structural-cached-direct-v3.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/structural-transfer-and-planning-v1.md",
+    "path": "docs/structural-transfer-and-planning-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/benchmark-profile-v0.2.md",
+    "path": "docs/benchmark-profile-v0.2.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "path": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/interface-replication-v2.md",
+    "path": "docs/interface-replication-v2.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/benchmark-profile-v0.1.md",
+    "path": "docs/benchmark-profile-v0.1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/structural-calibration-v1.md",
+    "path": "docs/structural-calibration-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/threshold-comparative-protocol.md",
+    "path": "docs/threshold-comparative-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/threshold-frontier-protocol.md",
+    "path": "docs/threshold-frontier-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/threshold-followup-studies.md",
+    "path": "docs/threshold-followup-studies.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/index.html",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/quadratic-focused-milestone.md",
+    "path": "docs/quadratic-focused-milestone.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/quadratic-focused-preregistration.md",
+    "path": "docs/quadratic-focused-preregistration.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "path": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/sequence-pilot.md",
+    "path": "docs/sequence-pilot.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/relational-demo.md",
+    "path": "docs/relational-demo.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/mixed-round.md",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/mixed-calibration.md",
+    "path": "docs/mixed-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/provider-free-calibration.md",
+    "path": "docs/provider-free-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/planning-v8-neural.md",
+    "path": "docs/planning-v8-neural.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/discovery-and-family-complexity.md",
+    "path": "docs/discovery-and-family-complexity.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/rwsp-pilot-spec.md",
+    "path": "docs/rwsp-pilot-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/pilot-design.md",
+    "path": "docs/pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "GLOSSARY.md",
+    "path": "GLOSSARY.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/frontier-pilot-protocol.md",
+    "path": "docs/frontier-pilot-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/frontier-pilot-flash-lite.md",
+    "path": "docs/frontier-pilot-flash-lite.md",
+    "status": "ok"
+  },
+  {
+    "source": "README.md",
+    "target": "docs/frontier-pilot-blocked.md",
+    "path": "docs/frontier-pilot-blocked.md",
+    "status": "ok"
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d1e2f808a51842eedaf6ef0099d716c6-Paper-Conference.pdf",
+    "path": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d1e2f808a51842eedaf6ef0099d716c6-Paper-Conference.pdf",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/html/2610.00820#S4.SS4",
+    "path": "https://arxiv.org/html/2610.00820",
+    "status": "remote",
+    "http": 200,
+    "fragment": "present"
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.mlr.press/v162/zhmoginov22a.html",
+    "path": "https://proceedings.mlr.press/v162/zhmoginov22a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.mlr.press/v70/munkhdalai17a/munkhdalai17a.pdf",
+    "path": "https://proceedings.mlr.press/v70/munkhdalai17a/munkhdalai17a.pdf",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/1609.09106",
+    "path": "https://arxiv.org/abs/1609.09106",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2211.12485",
+    "path": "https://arxiv.org/abs/2211.12485",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2210.08942",
+    "path": "https://arxiv.org/abs/2210.08942",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://rikiyat.github.io/blog/weight-space-programming/",
+    "path": "https://rikiyat.github.io/blog/weight-space-programming/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/html/2611.18553",
+    "path": "https://arxiv.org/html/2611.18553",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://github.com/Aayush-Marasini/WeightBench",
+    "path": "https://github.com/Aayush-Marasini/WeightBench",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://www.benchflow.ai/weightbench/docs",
+    "path": "https://www.benchflow.ai/weightbench/docs",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://www.benchflow.ai/weightbench/tasks",
+    "path": "https://www.benchflow.ai/weightbench/tasks",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://www.wspbench.com/#protocol",
+    "path": "https://www.wspbench.com/",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://mbzuai-oryx.github.io/LoopedWSP/",
+    "path": "https://mbzuai-oryx.github.io/LoopedWSP/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2611.16981",
+    "path": "https://arxiv.org/abs/2611.16981",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2611.25476",
+    "path": "https://arxiv.org/abs/2611.25476",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2408.08435",
+    "path": "https://arxiv.org/abs/2408.08435",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://github.com/openai/mle-bench",
+    "path": "https://github.com/openai/mle-bench",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.mlr.press/v70/finn17a.html",
+    "path": "https://proceedings.mlr.press/v70/finn17a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/1606.04474",
+    "path": "https://arxiv.org/abs/1606.04474",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2202.05780",
+    "path": "https://arxiv.org/abs/2202.05780",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/1611.01578",
+    "path": "https://arxiv.org/abs/1611.01578",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/1810.05749",
+    "path": "https://arxiv.org/abs/1810.05749",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2301.05062",
+    "path": "https://arxiv.org/abs/2301.05062",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.mlr.press/v162/velickovic22a.html",
+    "path": "https://proceedings.mlr.press/v162/velickovic22a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/2404.07353",
+    "path": "https://arxiv.org/abs/2404.07353",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.mlr.press/v139/alet21a.html",
+    "path": "https://proceedings.mlr.press/v139/alet21a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/abs/1912.01588",
+    "path": "https://arxiv.org/abs/1912.01588",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://mbzuai-oryx.github.io/LoopedWSP/",
+    "path": "https://mbzuai-oryx.github.io/LoopedWSP/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d1e2f808a51842eedaf6ef0099d716c6-Paper-Conference.pdf",
+    "path": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d1e2f808a51842eedaf6ef0099d716c6-Paper-Conference.pdf",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "RWSP-prior-art.md",
+    "target": "https://arxiv.org/html/2610.00820#S4.SS4",
+    "path": "https://arxiv.org/html/2610.00820",
+    "status": "remote",
+    "http": 200,
+    "fragment": "present"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "path": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "path": "docs/adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "nonlinear-compact.md",
+    "path": "docs/nonlinear-compact.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "nonlinear-runner.md",
+    "path": "docs/nonlinear-runner.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "planning-v8-neural.md",
+    "path": "docs/planning-v8-neural.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "../experiments/adaptive_boolean.py",
+    "path": "experiments/adaptive_boolean.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "../tests/test_adaptive_probe.py",
+    "path": "tests/test_adaptive_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-pilot-design.md",
+    "target": "../experiments/order_ladder.md",
+    "path": "experiments/order_ladder.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-prelaunch-v2.md",
+    "target": "adaptive-release-v1.md",
+    "path": "docs/adaptive-release-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-release-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-release-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../GLOSSARY.md",
+    "path": "GLOSSARY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/",
+    "path": "docs/adr",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../rwsp/circuit.py",
+    "path": "rwsp/circuit.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../rwsp/neural.py",
+    "path": "rwsp/neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../rwsp/evaluator.py",
+    "path": "rwsp/evaluator.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../rwsp/mixed_round.py",
+    "path": "rwsp/mixed_round.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "mixed-report.md",
+    "path": "docs/mixed-report.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/0001-specify-held-out-tasks-after-freeze.md",
+    "path": "docs/adr/0001-specify-held-out-tasks-after-freeze.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/0007-bound-and-reset-the-neural-programmer.md",
+    "path": "docs/adr/0007-bound-and-reset-the-neural-programmer.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/0013-test-training-assisted-construction-next.md",
+    "path": "docs/adr/0013-test-training-assisted-construction-next.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v162/zhmoginov22a.html",
+    "path": "https://proceedings.mlr.press/v162/zhmoginov22a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/2610.00820",
+    "path": "https://arxiv.org/abs/2610.00820",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v80/garnelo18a.html",
+    "path": "https://proceedings.mlr.press/v80/garnelo18a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/1609.09106",
+    "path": "https://arxiv.org/abs/1609.09106",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v70/finn17a.html",
+    "path": "https://proceedings.mlr.press/v70/finn17a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../RWSP-prior-art.md",
+    "path": "RWSP-prior-art.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/1911.01547",
+    "path": "https://arxiv.org/abs/1911.01547",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/2003.12298",
+    "path": "https://arxiv.org/abs/2003.12298",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf",
+    "path": "https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/2404.09937",
+    "path": "https://arxiv.org/abs/2404.09937",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://openai.com/index/perplexity-and-intelligence/",
+    "path": "https://openai.com/index/perplexity-and-intelligence/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://github.com/google-deepmind/language_modeling_is_compression",
+    "path": "https://github.com/google-deepmind/language_modeling_is_compression",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://www.hutter1.net/prize/",
+    "path": "https://www.hutter1.net/prize/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "path": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../experiments/order_ladder.md",
+    "path": "experiments/order_ladder.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "nonlinear-compact.md",
+    "path": "docs/nonlinear-compact.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "planning-v8-neural.md",
+    "path": "docs/planning-v8-neural.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "nonlinear-frontier-pilot.md",
+    "path": "docs/nonlinear-frontier-pilot.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v202/genewein23a.html",
+    "path": "https://proceedings.mlr.press/v202/genewein23a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v235/grau-moya24a.html",
+    "path": "https://proceedings.mlr.press/v235/grau-moya24a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v70/devlin17a.html",
+    "path": "https://proceedings.mlr.press/v70/devlin17a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://pubmed.ncbi.nlm.nih.gov/26659050/",
+    "path": "https://pubmed.ncbi.nlm.nih.gov/26659050/",
+    "status": "remote",
+    "http": 203
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v80/krause18a.html",
+    "path": "https://proceedings.mlr.press/v80/krause18a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v119/sun20b.html",
+    "path": "https://proceedings.mlr.press/v119/sun20b.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/2203.13591",
+    "path": "https://arxiv.org/abs/2203.13591",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://openai.com/index/what-parameter-golf-taught-us/",
+    "path": "https://openai.com/index/what-parameter-golf-taught-us/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://arxiv.org/abs/2503.13992",
+    "path": "https://arxiv.org/abs/2503.13992",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://doi.org/10.2307/2981683",
+    "path": "https://doi.org/10.2307/2981683",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://github.com/hkust-nlp/llm-compression-intelligence",
+    "path": "https://github.com/hkust-nlp/llm-compression-intelligence",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "https://proceedings.mlr.press/v119/cobbe20a.html",
+    "path": "https://proceedings.mlr.press/v119/cobbe20a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/adaptive-research-audit.md",
+    "target": "../RWSP-prior-art.md",
+    "path": "RWSP-prior-art.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adr/0005-use-boolean-circuits-and-check-every-assignment.md",
+    "target": "0004-hold-out-compositions-with-distinct-behavior.md",
+    "path": "docs/adr/0004-hold-out-compositions-with-distinct-behavior.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adr/0008-standardize-and-audit-construction.md",
+    "target": "0002-construct-the-neural-programmer-without-fitting.md",
+    "path": "docs/adr/0002-construct-the-neural-programmer-without-fitting.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "target": "0001-specify-held-out-tasks-after-freeze.md",
+    "path": "docs/adr/0001-specify-held-out-tasks-after-freeze.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "target": "../adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "sequence-pilot-results.md",
+    "path": "docs/sequence-pilot-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "adr/0015-use-one-programmer-across-task-families.md",
+    "path": "docs/adr/0015-use-one-programmer-across-task-families.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "adr/0016-validate-frontier-headroom-before-release.md",
+    "path": "docs/adr/0016-validate-frontier-headroom-before-release.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "adr/0010-budget-the-three-stages-separately.md",
+    "path": "docs/adr/0010-budget-the-three-stages-separately.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "path": "docs/adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "path": "docs/adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md",
+    "path": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "https://arcprize.org/policy",
+    "path": "https://arcprize.org/policy",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/benchmark-design.md",
+    "target": "benchmark-spec.md",
+    "path": "docs/benchmark-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "../GLOSSARY.md",
+    "path": "GLOSSARY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "benchmark-spec.md",
+    "path": "docs/benchmark-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "path": "docs/adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "results/quadratic-focused-15-v1/REPORT.md",
+    "path": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "path": "docs/results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.1.md",
+    "target": "structural-calibration-v1.md",
+    "path": "docs/structural-calibration-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "../GLOSSARY.md",
+    "path": "GLOSSARY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "benchmark-profile-v0.1.md",
+    "path": "docs/benchmark-profile-v0.1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "results/structural-sol-luna-v1/REPORT.md",
+    "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "benchmark-spec.md",
+    "path": "docs/benchmark-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "results/structural-sol-luna-v1/architectures.md",
+    "path": "docs/results/structural-sol-luna-v1/architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "interface-replication-v2.md",
+    "path": "docs/interface-replication-v2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "results/cutoff-matched-readout-v2.json",
+    "path": "docs/results/cutoff-matched-readout-v2.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "../experiments/matched_cutoff_readout.py",
+    "path": "experiments/matched_cutoff_readout.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.2.md",
+    "target": "results/structural-sol-luna-v1/REPORT.md",
+    "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.3.md",
+    "target": "benchmark-profile-v0.2.md",
+    "path": "docs/benchmark-profile-v0.2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.3.md",
+    "target": "results/interface-sol-luna-v2/REPORT.md",
+    "path": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "benchmark-profile-v0.3.md",
+    "path": "docs/benchmark-profile-v0.3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "frontier-pilot-flash-lite.md",
+    "path": "docs/frontier-pilot-flash-lite.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/adaptive-sol-20261130/REPORT.md",
+    "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/quadratic-focused-15-v1/REPORT.md",
+    "path": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/quadratic-sol-15-20261201/REPORT.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/threshold-sol-fixed-v1/REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/structural-sol-luna-v1/REPORT.md",
+    "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/interface-sol-luna-v2/REPORT.md",
+    "path": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "linked-composition-calibration-v1.md",
+    "path": "docs/linked-composition-calibration-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-profile-v0.4.md",
+    "target": "planning-constituents-v1.md",
+    "path": "docs/planning-constituents-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/benchmark-spec.md",
+    "target": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md",
+    "path": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/benchmark-spec.md",
+    "target": "https://arcprize.org/policy",
+    "path": "https://arcprize.org/policy",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/bounded-transfer-escrow-v1.md",
+    "target": "bounded-transfer-packet-v1.md",
+    "path": "docs/bounded-transfer-packet-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/bounded-transfer-escrow-v1.md",
+    "target": "registrations/bounded-transfer-v1.json",
+    "path": "docs/registrations/bounded-transfer-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/bounded-transfer-results-v1.md",
+    "target": "results/bounded-transfer-control-v1.json",
+    "path": "docs/results/bounded-transfer-control-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/bounded-transfer-results-v1.md",
+    "target": "bounded-transfer-reference-v1.md",
+    "path": "docs/bounded-transfer-reference-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/bounded-transfer-results-v1.md",
+    "target": "bounded-transfer-escrow-v1.md",
+    "path": "docs/bounded-transfer-escrow-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "structural-cached-direct-v3.md",
+    "path": "docs/structural-cached-direct-v3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "registrations/structural-cached-direct-v3.json",
+    "path": "docs/registrations/structural-cached-direct-v3.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "benchmark-profile-v0.3.md",
+    "path": "docs/benchmark-profile-v0.3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "results/cached-direct-public-rehearsal-v3.json",
+    "path": "docs/results/cached-direct-public-rehearsal-v3.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "results/cached-direct-public-journal-v3.json",
+    "path": "docs/results/cached-direct-public-journal-v3.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "../experiments/cached_direct_results.py",
+    "path": "experiments/cached_direct_results.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/cached-direct-readiness-v3.md",
+    "target": "../experiments/cached_direct_operator.py",
+    "path": "experiments/cached_direct_operator.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration-v4-results.md",
+    "target": "mixed-calibration.md",
+    "path": "docs/mixed-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration-v5-results.md",
+    "target": "mixed-calibration.md",
+    "path": "docs/mixed-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration-v6-results.md",
+    "target": "mixed-calibration.md",
+    "path": "docs/mixed-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration-v7-results.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration.md",
+    "target": "circuit-rounds.md",
+    "path": "docs/circuit-rounds.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/calibration.md",
+    "target": "../rwsp/calibration.py",
+    "path": "rwsp/calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "index.html",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/preview-v1-profile.json",
+    "path": "docs/results/preview-v1-profile.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "release-gates-v1.md",
+    "path": "docs/release-gates-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "preview-reproduction-v1.md",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/threshold-comparison-v1/REPORT.md",
+    "path": "docs/results/threshold-comparison-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/capability-preview-v1.html",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/circuit-rounds.md",
+    "target": "../fixtures/development.json",
+    "path": "fixtures/development.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/codec-baselines-v1.md",
+    "target": "results/codec-baselines-v1.json",
+    "path": "docs/results/codec-baselines-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/codec-baselines-v1.md",
+    "target": "learnbits-amortized.md",
+    "path": "docs/learnbits-amortized.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/codec-baselines-v1.md",
+    "target": "quadratic-focused-milestone.md",
+    "path": "docs/quadratic-focused-milestone.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/direct-comparison.md",
+    "target": "relational-demo.md",
+    "path": "docs/relational-demo.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "planning-v8-neural.md",
+    "path": "docs/planning-v8-neural.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "nonlinear-compact.md",
+    "path": "docs/nonlinear-compact.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "path": "docs/adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/planning_v8_measure.py",
+    "path": "experiments/planning_v8_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/planning_v8_neural.py",
+    "path": "experiments/planning_v8_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/planning_v8_neural.py",
+    "path": "experiments/planning_v8_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "planning-v8-neural.md",
+    "path": "docs/planning-v8-neural.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "https://proceedings.mlr.press/v162/velickovic22a.html",
+    "path": "https://proceedings.mlr.press/v162/velickovic22a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "https://www.nature.com/articles/s41586-023-06004-9",
+    "path": "https://www.nature.com/articles/s41586-023-06004-9",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "path": "docs/adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../tests/test_nonlinear_reference.py",
+    "path": "tests/test_nonlinear_reference.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "nonlinear-compact.md",
+    "path": "docs/nonlinear-compact.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "nonlinear-and-hidden-objective-research.md",
+    "path": "docs/nonlinear-and-hidden-objective-research.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "../experiments/discovery_probe.py",
+    "path": "experiments/discovery_probe.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/discovery-and-family-complexity.md",
+    "target": "adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "path": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/experimental-release-v0.4.md",
+    "target": "benchmark-profile-v0.4.md",
+    "path": "docs/benchmark-profile-v0.4.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/experimental-release-v0.4.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/experimental-release-v0.4.md",
+    "target": "../results/rwsp-experimental-v0.4.zip",
+    "path": "results/rwsp-experimental-v0.4.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "../experiments/planning_discovery_calibration.py",
+    "path": "experiments/planning_discovery_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "../experiments/planning_discovery_measurements.json",
+    "path": "experiments/planning_discovery_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "discovery-and-family-complexity.md",
+    "path": "docs/discovery-and-family-complexity.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "path": "docs/adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "../experiments/planning_discovery_measurements.json",
+    "path": "experiments/planning_discovery_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems",
+    "path": "https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "../experiments/planning_discovery_measurements.json",
+    "path": "experiments/planning_discovery_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "../experiments/planning_discovery_calibration.py",
+    "path": "experiments/planning_discovery_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "path": "docs/adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "adr/0004-hold-out-compositions-with-distinct-behavior.md",
+    "path": "docs/adr/0004-hold-out-compositions-with-distinct-behavior.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "adr/0008-standardize-and-audit-construction.md",
+    "path": "docs/adr/0008-standardize-and-audit-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/explicit-discovery-calibration.md",
+    "target": "adr/0011-score-exact-tasks-and-replicate-construction.md",
+    "path": "docs/adr/0011-score-exact-tasks-and-replicate-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/export-review-v1.md",
+    "target": "release-baseline-inventory.csv",
+    "path": "docs/release-baseline-inventory.csv",
+    "status": "ok"
+  },
+  {
+    "source": "docs/export-review-v1.md",
+    "target": "release-baseline.md",
+    "path": "docs/release-baseline.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "frontier-pilot-protocol.md",
+    "path": "docs/frontier-pilot-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "https://aistudio.google.com/docs/billing#prepay",
+    "path": "https://aistudio.google.com/docs/billing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "calibration.md",
+    "path": "docs/calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "calibration.md",
+    "path": "docs/calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "paired-rounds.md",
+    "path": "docs/paired-rounds.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-blocked.md",
+    "target": "https://aistudio.google.com/docs/billing#verify-billing",
+    "path": "https://aistudio.google.com/docs/billing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-flash-lite.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-flash-lite.md",
+    "target": "../results/2026-11-29-flash-lite/",
+    "path": "results/2026-11-29-flash-lite",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-flash-lite.md",
+    "target": "https://github.com/KaiOda/RWSP/commit/e44c7d61834f76a1b8085f3f54216e44b6e4e808",
+    "path": "https://github.com/KaiOda/RWSP/commit/e44c7d61834f76a1b8085f3f54216e44b6e4e808",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "calibration.md",
+    "path": "docs/calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "circuit-rounds.md",
+    "path": "docs/circuit-rounds.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "../README.md",
+    "path": "README.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "strict-construction.md",
+    "path": "docs/strict-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "calibration.md",
+    "path": "docs/calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "paired-rounds.md",
+    "path": "docs/paired-rounds.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "path": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/frontier-pilot-protocol.md",
+    "target": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1",
+    "path": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/hypernetwork.md",
+    "target": "circuit-rounds.md",
+    "path": "docs/circuit-rounds.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/hypernetwork.md",
+    "target": "../rwsp/hypernetwork.py",
+    "path": "rwsp/hypernetwork.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/hypernetwork.md",
+    "target": "calibration.md",
+    "path": "docs/calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "#main",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "#top",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "#leaderboard",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "capability-preview-v1.html",
+    "path": "docs/capability-preview-v1.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "#method",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "https://github.com/KaiOda/RWSP",
+    "path": "https://github.com/KaiOda/RWSP",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/index.html",
+    "target": "#leaderboard",
+    "path": "docs/index.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/index.html",
+    "target": "https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/frontier-pilot-flash-lite.md",
+    "path": "https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/frontier-pilot-flash-lite.md",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/index.html",
+    "target": "https://github.com/KaiOda/RWSP/tree/bb1d74eef096eb41b324675e7f2f0113660a9147/results/2026-11-29-flash-lite",
+    "path": "https://github.com/KaiOda/RWSP/tree/bb1d74eef096eb41b324675e7f2f0113660a9147/results/2026-11-29-flash-lite",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/index.html",
+    "target": "https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/rwsp-pilot-spec.md",
+    "path": "https://github.com/KaiOda/RWSP/blob/bb1d74eef096eb41b324675e7f2f0113660a9147/docs/rwsp-pilot-spec.md",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/index.html",
+    "target": "https://github.com/KaiOda/RWSP",
+    "path": "https://github.com/KaiOda/RWSP",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "results/structural-sol-luna-v1/REPORT.md",
+    "path": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "../experiments/interface_replication.py",
+    "path": "experiments/interface_replication.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "registrations/interface-replication-v2.json",
+    "path": "docs/registrations/interface-replication-v2.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "registrations/interface-replication-v2.json",
+    "path": "docs/registrations/interface-replication-v2.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "https://developers.openai.com/api/docs/guides/reasoning",
+    "path": "https://developers.openai.com/api/docs/guides/reasoning",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "path": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/interface-replication-v2.md",
+    "target": "benchmark-profile-v0.2.md",
+    "path": "docs/benchmark-profile-v0.2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "results/learnbits-amortized.json",
+    "path": "docs/results/learnbits-amortized.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "learnbits-calibration.md",
+    "path": "docs/learnbits-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../experiments/learnbits_amortized.py",
+    "path": "experiments/learnbits_amortized.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../tests/test_learnbits_amortized.py",
+    "path": "tests/test_learnbits_amortized.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "learnbits-calibration.md",
+    "path": "docs/learnbits-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../experiments/learnbits_artifact_codec.py",
+    "path": "experiments/learnbits_artifact_codec.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../experiments/learnbits_amortized.py",
+    "path": "experiments/learnbits_amortized.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../experiments/learnbits_decoder.py",
+    "path": "experiments/learnbits_decoder.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "https://arxiv.org/abs/2309.10668",
+    "path": "https://arxiv.org/abs/2309.10668",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "https://aclanthology.org/2020.emnlp-main.14/",
+    "path": "https://aclanthology.org/2020.emnlp-main.14/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/learnbits-amortized.md",
+    "target": "planning-readout-and-direct-learning.md",
+    "path": "docs/planning-readout-and-direct-learning.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_calibration.json",
+    "path": "experiments/learnbits_calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/nonlinear_round.py",
+    "path": "experiments/nonlinear_round.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_calibration.py",
+    "path": "experiments/learnbits_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/nonlinear_reference.py",
+    "path": "experiments/nonlinear_reference.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_calibration.json",
+    "path": "experiments/learnbits_calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_decoder.py",
+    "path": "experiments/learnbits_decoder.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_calibration.py",
+    "path": "experiments/learnbits_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../tests/test_learnbits_calibration.py",
+    "path": "tests/test_learnbits_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "https://aclanthology.org/2020.emnlp-main.14/",
+    "path": "https://aclanthology.org/2020.emnlp-main.14/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "https://openreview.net/pdf/83396178411528f1d5578be2fb86d0e930d7ee96.pdf",
+    "path": "https://openreview.net/pdf/83396178411528f1d5578be2fb86d0e930d7ee96.pdf",
+    "status": "remote",
+    "http": 403
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "../experiments/learnbits_artifact_codec.py",
+    "path": "experiments/learnbits_artifact_codec.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "results/learnbits-artifact-codec.json",
+    "path": "docs/results/learnbits-artifact-codec.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/learnbits-calibration.md",
+    "target": "discovery-and-family-complexity.md",
+    "path": "docs/discovery-and-family-complexity.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-calibration-v1.md",
+    "target": "../experiments/linked_panel.py",
+    "path": "experiments/linked_panel.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-calibration-v1.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-calibration-v1.md",
+    "target": "results/linked-composition-public-v1/scores.json",
+    "path": "docs/results/linked-composition-public-v1/scores.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-calibration-v1.md",
+    "target": "results/linked-composition-public-v1/rehearsal.json",
+    "path": "docs/results/linked-composition-public-v1/rehearsal.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-calibration-v1.md",
+    "target": "results/linked-composition-public-v1/public-traces.json.gz",
+    "path": "docs/results/linked-composition-public-v1/public-traces.json.gz",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-protocol-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-protocol-v1.md",
+    "target": "../experiments/linked_frontier.py",
+    "path": "experiments/linked_frontier.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/linked-composition-protocol-v1.md",
+    "target": "registrations/linked-composition-v1.json",
+    "path": "docs/registrations/linked-composition-v1.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/linked-composition-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/linked-composition-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/linked-operator-rehearsal-v1.md",
+    "target": "results/linked-composition-public-v1/operator-rehearsal.zip",
+    "path": "docs/results/linked-composition-public-v1/operator-rehearsal.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/linked-operator-rehearsal-v1.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "calibration-v3-results.md",
+    "path": "docs/calibration-v3-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "calibration-v4-results.md",
+    "path": "docs/calibration-v4-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "calibration-v5-results.md",
+    "path": "docs/calibration-v5-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "calibration-v6-results.md",
+    "path": "docs/calibration-v6-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "calibration-v7-results.md",
+    "path": "docs/calibration-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-round.md#recurrent-planning-contract",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-round.md#recurrent-weighted-graph-contract",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-round.md#dense-recurrent-candidate-contract",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-round.md#harder-candidate-contract",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-round.md",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1",
+    "path": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "strict-construction.md",
+    "path": "docs/strict-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-hypernetwork.md",
+    "path": "docs/mixed-hypernetwork.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "mixed-report.md",
+    "path": "docs/mixed-report.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "https://developers.openai.com/api/docs/pricing",
+    "path": "https://developers.openai.com/api/docs/pricing",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "benchmark-spec.md",
+    "path": "docs/benchmark-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-calibration.md",
+    "target": "adr/0016-validate-frontier-headroom-before-release.md",
+    "path": "docs/adr/0016-validate-frontier-headroom-before-release.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "../tests/test_dense_relational.py",
+    "path": "tests/test_dense_relational.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "../experiments/mixed_enrollment.py",
+    "path": "experiments/mixed_enrollment.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "registrations/mixed-explicit-enrollment-v1.json",
+    "path": "docs/registrations/mixed-explicit-enrollment-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "strict-construction.md",
+    "path": "docs/strict-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "results/mixed-explicit-rehearsal-v1.json",
+    "path": "docs/results/mixed-explicit-rehearsal-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-explicit-enrollment-v1.md",
+    "target": "results/mixed-explicit-rehearsal-v1.zip",
+    "path": "docs/results/mixed-explicit-rehearsal-v1.zip",
+    "status": "missing file"
+  },
+  {
+    "source": "docs/mixed-release.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-release.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-round.md",
+    "target": "mixed-report.md",
+    "path": "docs/mixed-report.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-round.md",
+    "target": "mixed-calibration.md",
+    "path": "docs/mixed-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/mixed-round.md",
+    "target": "https://pubsonline.informs.org/doi/10.1287/mnsc.19.5.544",
+    "path": "https://pubsonline.informs.org/doi/10.1287/mnsc.19.5.544",
+    "status": "remote",
+    "http": 403
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../tests/test_nonlinear_oracle.py",
+    "path": "tests/test_nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "https://dspace.mit.edu/entities/publication/318bda02-f396-45c5-ab06-9f16238269c5",
+    "path": "https://dspace.mit.edu/entities/publication/318bda02-f396-45c5-ab06-9f16238269c5",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../tests/test_nonlinear_oracle.py",
+    "path": "tests/test_nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "https://www.math.univ-paris13.fr/%7Ecarlet/chap-fcts-Bool-corr.pdf",
+    "path": "https://www.math.univ-paris13.fr/%7Ecarlet/chap-fcts-Bool-corr.pdf",
+    "status": "remote",
+    "http": "ConnectTimeout"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../tests/test_nonlinear_oracle.py",
+    "path": "tests/test_nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../tests/test_nonlinear_oracle.py",
+    "path": "tests/test_nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "https://proceedings.mlr.press/v202/skalse23a.html",
+    "path": "https://proceedings.mlr.press/v202/skalse23a.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "https://arxiv.org/abs/2106.03498",
+    "path": "https://arxiv.org/abs/2106.03498",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "../experiments/order_ladder.md",
+    "path": "experiments/order_ladder.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "path": "docs/adr/0018-accept-any-solution-that-meets-the-task-objective.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-and-hidden-objective-research.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measurements.json",
+    "path": "experiments/nonlinear_compact_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_oracle.py",
+    "path": "experiments/nonlinear_oracle.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "path": "docs/adr/0019-measure-adaptation-within-a-public-rule-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_reference.py",
+    "path": "experiments/nonlinear_reference.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/neural_runtime.py",
+    "path": "experiments/neural_runtime.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../tests/test_nonlinear_reference.py",
+    "path": "tests/test_nonlinear_reference.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measure.py",
+    "path": "experiments/nonlinear_compact_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measurements.json",
+    "path": "experiments/nonlinear_compact_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measure.py",
+    "path": "experiments/nonlinear_compact_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measurements.json",
+    "path": "experiments/nonlinear_compact_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../tests/test_nonlinear_reference.py",
+    "path": "tests/test_nonlinear_reference.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measure.py",
+    "path": "experiments/nonlinear_compact_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-compact.md",
+    "target": "../experiments/nonlinear_compact_measurements.json",
+    "path": "experiments/nonlinear_compact_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/analysis.json",
+    "path": "docs/results/adaptive-sol-20261130/analysis.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/construction.json",
+    "path": "docs/results/adaptive-sol-20261130/construction.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/strategies.json",
+    "path": "docs/results/adaptive-sol-20261130/strategies.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "../experiments/nonlinear_pilot_brief.py",
+    "path": "experiments/nonlinear_pilot_brief.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/REPLAY.md",
+    "path": "docs/results/adaptive-sol-20261130/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/strategies.json",
+    "path": "docs/results/adaptive-sol-20261130/strategies.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "../experiments/nonlinear_round.py",
+    "path": "experiments/nonlinear_round.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "../experiments/nonlinear_strategy.py",
+    "path": "experiments/nonlinear_strategy.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "../tests/test_nonlinear_strategy.py",
+    "path": "tests/test_nonlinear_strategy.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "results/adaptive-sol-20261130/strategies.json",
+    "path": "docs/results/adaptive-sol-20261130/strategies.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "../experiments/nonlinear_compact_measure.py",
+    "path": "experiments/nonlinear_compact_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-architectures.md",
+    "target": "nonlinear-frontier-pilot.md",
+    "path": "docs/nonlinear-frontier-pilot.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-pilot.md",
+    "target": "nonlinear-runner.md",
+    "path": "docs/nonlinear-runner.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-pilot.md",
+    "target": "nonlinear-compact.md",
+    "path": "docs/nonlinear-compact.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-pilot.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-frontier-pilot.md",
+    "target": "nonlinear-frontier-proposal.json",
+    "path": "docs/nonlinear-frontier-proposal.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-frontier-pilot.md",
+    "target": "../experiments/nonlinear_pilot_brief.py",
+    "path": "experiments/nonlinear_pilot_brief.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "../experiments/nonlinear_admission.py",
+    "path": "experiments/nonlinear_admission.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "nonlinear-frontier-pilot.md",
+    "path": "docs/nonlinear-frontier-pilot.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "../experiments/nonlinear_admission_results.json",
+    "path": "experiments/nonlinear_admission_results.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "../experiments/neural_runtime.py",
+    "path": "experiments/neural_runtime.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "../experiments/neural_isolation.py",
+    "path": "experiments/neural_isolation.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "https://webassembly.org/docs/security/",
+    "path": "https://webassembly.org/docs/security/",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "https://nodejs.org/api/permissions.html",
+    "path": "https://nodejs.org/api/permissions.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/nonlinear-runner.md",
+    "target": "../tests/test_nonlinear_runner.py",
+    "path": "tests/test_nonlinear_runner.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/order-sensitive-enrollment-v1.md",
+    "target": "results/planning-enrollment-v1.json",
+    "path": "docs/results/planning-enrollment-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/order-sensitive-enrollment-v1.md",
+    "target": "threshold-frontier-protocol.md",
+    "path": "docs/threshold-frontier-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0001-specify-held-out-tasks-after-freeze.md",
+    "path": "docs/adr/0001-specify-held-out-tasks-after-freeze.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0002-construct-the-neural-programmer-without-fitting.md",
+    "path": "docs/adr/0002-construct-the-neural-programmer-without-fitting.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0003-generate-specialist-weights-in-the-neural-programmer.md",
+    "path": "docs/adr/0003-generate-specialist-weights-in-the-neural-programmer.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0004-hold-out-compositions-with-distinct-behavior.md",
+    "path": "docs/adr/0004-hold-out-compositions-with-distinct-behavior.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0005-use-boolean-circuits-and-check-every-assignment.md",
+    "path": "docs/adr/0005-use-boolean-circuits-and-check-every-assignment.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0006-fix-the-specialist-architecture.md",
+    "path": "docs/adr/0006-fix-the-specialist-architecture.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0007-bound-and-reset-the-neural-programmer.md",
+    "path": "docs/adr/0007-bound-and-reset-the-neural-programmer.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0008-standardize-and-audit-construction.md",
+    "path": "docs/adr/0008-standardize-and-audit-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0009-draw-private-tasks-at-matched-difficulty.md",
+    "path": "docs/adr/0009-draw-private-tasks-at-matched-difficulty.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0010-budget-the-three-stages-separately.md",
+    "path": "docs/adr/0010-budget-the-three-stages-separately.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0011-score-exact-tasks-and-replicate-construction.md",
+    "path": "docs/adr/0011-score-exact-tasks-and-replicate-construction.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0012-require-controls-and-calibrate-claims.md",
+    "path": "docs/adr/0012-require-controls-and-calibrate-claims.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "adr/0013-test-training-assisted-construction-next.md",
+    "path": "docs/adr/0013-test-training-assisted-construction-next.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "../GLOSSARY.md",
+    "path": "GLOSSARY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/pilot-design.md",
+    "target": "../RWSP-prior-art.md",
+    "path": "RWSP-prior-art.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/semantics-packet.json",
+    "path": "docs/results/planning-constituents-v1/semantics-packet.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/recurrence-packet.json",
+    "path": "docs/results/planning-constituents-v1/recurrence-packet.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/template_compiler-packet.json",
+    "path": "docs/results/planning-constituents-v1/template_compiler-packet.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/explicit.json",
+    "path": "docs/results/planning-constituents-v1/explicit.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-objective-public-v1.json",
+    "path": "docs/results/planning-objective-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/reward-programmer.json",
+    "path": "docs/results/planning-constituents-v1/reward-programmer.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "results/planning-constituents-v1/reward.json",
+    "path": "docs/results/planning-constituents-v1/reward.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-constituents-v1.md",
+    "target": "structural-transfer-and-planning-v1.md",
+    "path": "docs/structural-transfer-and-planning-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "results/planning-binary-readout.json",
+    "path": "docs/results/planning-binary-readout.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "../experiments/planning_binary_readout.py",
+    "path": "experiments/planning_binary_readout.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "../experiments/planning_v8_neural.py",
+    "path": "experiments/planning_v8_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "../tests/test_learnbits_amortized.py",
+    "path": "tests/test_learnbits_amortized.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems",
+    "path": "https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "results/adaptive-sol-20261130/REPORT.md",
+    "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "results/adaptive-sol-20261130/pre-draw-closures.json",
+    "path": "docs/results/adaptive-sol-20261130/pre-draw-closures.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "learnbits-calibration.md",
+    "path": "docs/learnbits-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "results/adaptive-sol-20261130/REPLAY.md",
+    "path": "docs/results/adaptive-sol-20261130/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "path": "docs/adr/0021-score-adaptive-predictions-and-meter-specialization.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-readout-and-direct-learning.md",
+    "target": "learnbits-amortized.md",
+    "path": "docs/learnbits-amortized.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "../experiments/planning_v8_layouts.json",
+    "path": "experiments/planning_v8_layouts.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "path": "docs/adr/0017-fix-a-specialist-architecture-per-task-family.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "../experiments/planning_v8_measure.py",
+    "path": "experiments/planning_v8_measure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "../experiments/planning_v8_neural.py",
+    "path": "experiments/planning_v8_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "../experiments/planning_v8_measurements.json",
+    "path": "experiments/planning_v8_measurements.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/planning-v8-neural.md",
+    "target": "../experiments/order_ladder.md",
+    "path": "experiments/order_ladder.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/preview-v1-profile.json",
+    "path": "docs/results/preview-v1-profile.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-gates-v1.md",
+    "path": "docs/release-gates-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/releases/tag/rwsp-v7-evidence",
+    "path": "https://github.com/KaiOda/RWSP/releases/tag/rwsp-v7-evidence",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/27",
+    "path": "https://github.com/KaiOda/RWSP/issues/27",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "export-review-v1.md",
+    "path": "docs/export-review-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "registrations/preview-export-v1.json",
+    "path": "docs/registrations/preview-export-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "registrations/export-candidate-v1.json",
+    "path": "docs/registrations/export-candidate-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "scientific-supplement-v1.md",
+    "path": "docs/scientific-supplement-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-baseline.md",
+    "path": "docs/release-baseline.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "registrations/threshold-comparison-v1-launch.json",
+    "path": "docs/registrations/threshold-comparison-v1-launch.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/threshold-comparison-v1/launch-checkpoint.json",
+    "path": "docs/results/threshold-comparison-v1/launch-checkpoint.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/threshold-comparison-v1/profile-input-v1.json",
+    "path": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/threshold-comparison-v1/REPLAY.md",
+    "path": "docs/results/threshold-comparison-v1/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "path": "docs/results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/scores.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/scores.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/measurements.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/timing.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "structural-cached-direct-v3.md",
+    "path": "docs/structural-cached-direct-v3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "release-baseline-inventory.csv",
+    "path": "docs/release-baseline-inventory.csv",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "registrations/export-candidate-v1.json",
+    "path": "docs/registrations/export-candidate-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/39",
+    "path": "https://github.com/KaiOda/RWSP/issues/39",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/preview-reproduction-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/46",
+    "path": "https://github.com/KaiOda/RWSP/issues/46",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "results/adaptive-sol-20261130/REPORT.md",
+    "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../tests/test_quadratic_calibration.py",
+    "path": "tests/test_quadratic_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_calibration.py",
+    "path": "experiments/quadratic_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_calibration_results.json",
+    "path": "experiments/quadratic_calibration_results.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_prior.py",
+    "path": "experiments/quadratic_prior.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "results/quadratic-prior-calibration.json",
+    "path": "docs/results/quadratic-prior-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_calibration_results.json",
+    "path": "experiments/quadratic_calibration_results.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_calibration.py",
+    "path": "experiments/quadratic_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../tests/test_quadratic_calibration.py",
+    "path": "tests/test_quadratic_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_neural.py",
+    "path": "experiments/quadratic_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_submission.py",
+    "path": "experiments/quadratic_submission.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/quadratic_calibration_results.json",
+    "path": "experiments/quadratic_calibration_results.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "results/quadratic-build-cost.json",
+    "path": "docs/results/quadratic-build-cost.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "structured-uncertainty-calibration.md",
+    "path": "docs/structured-uncertainty-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../experiments/adaptive_transfer.py",
+    "path": "experiments/adaptive_transfer.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "results/adaptive-transfer-calibration.json",
+    "path": "docs/results/adaptive-transfer-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "learnbits-calibration.md",
+    "path": "docs/learnbits-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "quadratic-frontier-proposal.md",
+    "path": "docs/quadratic-frontier-proposal.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/provider-free-calibration.md",
+    "target": "../results/2026-12-01-provider-free-calibration.zip",
+    "path": "results/2026-12-01-provider-free-calibration.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/quadratic-sol-15-20261201/REPORT.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "quadratic-focused-preregistration.md",
+    "path": "docs/quadratic-focused-preregistration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "registrations/quadratic-focused-15-v1.json",
+    "path": "docs/registrations/quadratic-focused-15-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/quadratic-focused-recovery.json",
+    "path": "docs/results/quadratic-focused-recovery.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "../experiments/quadratic_recovery.py",
+    "path": "experiments/quadratic_recovery.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "../tests/test_quadratic_response_transport.py",
+    "path": "tests/test_quadratic_response_transport.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "https://developers.openai.com/api/reference/resources/responses/methods/retrieve",
+    "path": "https://developers.openai.com/api/reference/resources/responses/methods/retrieve",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "https://developers.openai.com/api/docs/guides/background",
+    "path": "https://developers.openai.com/api/docs/guides/background",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "https://developers.openai.com/api/docs/guides/your-data",
+    "path": "https://developers.openai.com/api/docs/guides/your-data",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "../experiments/quadratic_direct_learning.py",
+    "path": "experiments/quadratic_direct_learning.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/quadratic-direct-learning-rehearsal.json",
+    "path": "docs/results/quadratic-direct-learning-rehearsal.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "planning-readout-and-direct-learning.md",
+    "path": "docs/planning-readout-and-direct-learning.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/quadratic-focused-compression.json",
+    "path": "docs/results/quadratic-focused-compression.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "../experiments/quadratic_compression.py",
+    "path": "experiments/quadratic_compression.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "learnbits-amortized.md",
+    "path": "docs/learnbits-amortized.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/planning-prefix-witnesses.json",
+    "path": "docs/results/planning-prefix-witnesses.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-milestone.md",
+    "target": "results/quadratic-sol-15-20261201/REPLAY.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "results/quadratic-sol-15-20261201/REPORT.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "../experiments/quadratic_panel.py",
+    "path": "experiments/quadratic_panel.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "quadratic-packet-audit.md",
+    "path": "docs/quadratic-packet-audit.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "quadratic-focused-milestone.md",
+    "path": "docs/quadratic-focused-milestone.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "../experiments/quadratic_strategy.py",
+    "path": "experiments/quadratic_strategy.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-focused-preregistration.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-frontier-proposal.md",
+    "target": "provider-free-calibration.md",
+    "path": "docs/provider-free-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-frontier-proposal.md",
+    "target": "../experiments/quadratic_submission.py",
+    "path": "experiments/quadratic_submission.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-frontier-proposal.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-frontier-proposal.md",
+    "target": "learnbits-calibration.md",
+    "path": "docs/learnbits-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-host.md",
+    "target": "https://docs.wasmtime.dev/security.html",
+    "path": "https://docs.wasmtime.dev/security.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-host.md",
+    "target": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+    "path": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-host.md",
+    "target": "https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.12.12",
+    "path": "https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.12.12",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/quadratic-host.md",
+    "target": "https://pypi.org/project/wasmtime/51.0.0/#files",
+    "path": "https://pypi.org/project/wasmtime/51.0.0/",
+    "status": "remote",
+    "http": 200,
+    "fragment": "present"
+  },
+  {
+    "source": "docs/quadratic-host.md",
+    "target": "results/quadratic-host-rehearsal.json",
+    "path": "docs/results/quadratic-host-rehearsal.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-packet-audit.md",
+    "target": "../experiments/quadratic_packets.py",
+    "path": "experiments/quadratic_packets.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-packet-audit.md",
+    "target": "../tests/test_quadratic_packets.py",
+    "path": "tests/test_quadratic_packets.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-packet-audit.md",
+    "target": "../experiments/quadratic_packet_audit.py",
+    "path": "experiments/quadratic_packet_audit.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-packet-audit.md",
+    "target": "results/quadratic-neutral-packets.json",
+    "path": "docs/results/quadratic-neutral-packets.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-sol-15-20261201/interrupted-closure.json",
+    "path": "docs/results/quadratic-sol-15-20261201/interrupted-closure.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "../experiments/quadratic_strategy.py",
+    "path": "experiments/quadratic_strategy.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/quadratic-sol-architectures.md",
+    "target": "results/quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "release-baseline-inventory.csv",
+    "path": "docs/release-baseline-inventory.csv",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "quadratic-host.md",
+    "path": "docs/quadratic-host.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "https://github.com/KaiOda/RWSP/releases/tag/rwsp-v7-evidence",
+    "path": "https://github.com/KaiOda/RWSP/releases/tag/rwsp-v7-evidence",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "release-v7-results.md",
+    "path": "docs/release-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/23",
+    "path": "https://github.com/KaiOda/RWSP/issues/23",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/24",
+    "path": "https://github.com/KaiOda/RWSP/issues/24",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/25",
+    "path": "https://github.com/KaiOda/RWSP/issues/25",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-baseline.md",
+    "target": "adr/0016-validate-frontier-headroom-before-release.md",
+    "path": "docs/adr/0016-validate-frontier-headroom-before-release.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/26",
+    "path": "https://github.com/KaiOda/RWSP/issues/26",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "release-baseline.md",
+    "path": "docs/release-baseline.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "matched-scorecard-v1.md",
+    "path": "docs/matched-scorecard-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "results/linked-admission-v1.json",
+    "path": "docs/results/linked-admission-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "bounded-transfer-results-v1.md",
+    "path": "docs/bounded-transfer-results-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "order-sensitive-enrollment-v1.md",
+    "path": "docs/order-sensitive-enrollment-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/41",
+    "path": "https://github.com/KaiOda/RWSP/issues/41",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "generated-hidden-planner-v1.md",
+    "path": "docs/generated-hidden-planner-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "scientific-supplement-v1.md",
+    "path": "docs/scientific-supplement-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "matched-scorecard-v1.md",
+    "path": "docs/matched-scorecard-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "codec-baselines-v1.md",
+    "path": "docs/codec-baselines-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "specialization-profile-v1.md",
+    "path": "docs/specialization-profile-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "mixed-candidate-v1.md",
+    "path": "docs/mixed-candidate-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "mixed-explicit-enrollment-v1.md",
+    "path": "docs/mixed-explicit-enrollment-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "adaptive-release-v1.md",
+    "path": "docs/adaptive-release-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/REPORT.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "capability-preview-v1.html",
+    "path": "docs/capability-preview-v1.html",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "results/export-replay-v1.json",
+    "path": "docs/results/export-replay-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "release-baseline-inventory.csv",
+    "path": "docs/release-baseline-inventory.csv",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "export-review-v1.md",
+    "path": "docs/export-review-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "https://github.com/KaiOda/RWSP/issues/26",
+    "path": "https://github.com/KaiOda/RWSP/issues/26",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "release-baseline.md",
+    "path": "docs/release-baseline.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "linked-composition-protocol-v1.md",
+    "path": "docs/linked-composition-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "mixed-round.md",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "release-baseline-inventory.csv",
+    "path": "docs/release-baseline-inventory.csv",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "benchmark-profile-v0.3.md",
+    "path": "docs/benchmark-profile-v0.3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-gates-v1.md",
+    "target": "agents/issue-tracker.md",
+    "path": "docs/agents/issue-tracker.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "benchmark-spec.md",
+    "path": "docs/benchmark-spec.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "mixed-round.md",
+    "path": "docs/mixed-round.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "release-v7-protocol.json",
+    "path": "docs/release-v7-protocol.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "calibration-v7-results.md",
+    "path": "docs/calibration-v7-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "adr/0016-validate-frontier-headroom-before-release.md",
+    "path": "docs/adr/0016-validate-frontier-headroom-before-release.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "mixed-report.md",
+    "path": "docs/mixed-report.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md#3-evaluation-metrics",
+    "path": "https://github.com/Aayush-Marasini/WeightBench/blob/main/docs/SPEC.md",
+    "status": "remote",
+    "http": 200,
+    "fragment": "present"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "https://arcprize.org/competitions/2026/arc-agi-2#scoring-methodology",
+    "path": "https://arcprize.org/competitions/2026/arc-agi-2",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/release-v7-results.md",
+    "target": "https://arcprize.org/policy#how-we-run-evaluations-arc-agi-1-arc-agi-2",
+    "path": "https://arcprize.org/policy",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "../../registrations/adaptive-sol-feasibility-20261130.json",
+    "path": "docs/registrations/adaptive-sol-feasibility-20261130.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "pre-draw-closures.json",
+    "path": "docs/results/adaptive-sol-20261130/pre-draw-closures.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "analysis.json",
+    "path": "docs/results/adaptive-sol-20261130/analysis.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "construction.json",
+    "path": "docs/results/adaptive-sol-20261130/construction.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "../../nonlinear-frontier-architectures.md",
+    "path": "docs/nonlinear-frontier-architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "../../nonlinear-frontier-architectures.md",
+    "path": "docs/nonlinear-frontier-architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "../../discovery-and-family-complexity.md",
+    "path": "docs/discovery-and-family-complexity.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "../../discovery-and-family-complexity.md",
+    "path": "docs/discovery-and-family-complexity.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "target": "REPLAY.md",
+    "path": "docs/results/adaptive-sol-20261130/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../structural-cached-direct-v3.md",
+    "path": "docs/structural-cached-direct-v3.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "measurements.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "architectures.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "scores.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/scores.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "measurements.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "timing.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../structural-transfer-and-planning-v1.md",
+    "path": "docs/structural-transfer-and-planning-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+    "target": "measurements.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/architectures.md",
+    "target": "scores.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/scores.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/architectures.md",
+    "target": "posthoc-runtime.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/posthoc-runtime.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "target": "scores.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/scores.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "target": "predictions.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/predictions.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "target": "timing.json",
+    "path": "docs/results/cached-direct-sol-luna-v3/timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "architectures.md",
+    "path": "docs/results/interface-sol-luna-v2/architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "../../../results/interface-sol-luna-v2-evidence.zip",
+    "path": "results/interface-sol-luna-v2-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "architectures.md",
+    "path": "docs/results/interface-sol-luna-v2/architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "../../interface-replication-v2.md",
+    "path": "docs/interface-replication-v2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "scores.json",
+    "path": "docs/results/interface-sol-luna-v2/scores.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "predictions.json",
+    "path": "docs/results/interface-sol-luna-v2/predictions.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "target": "timing.json",
+    "path": "docs/results/interface-sol-luna-v2/timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/architectures.md",
+    "target": "source-review.json",
+    "path": "docs/results/interface-sol-luna-v2/source-review.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/architectures.md",
+    "target": "predictions.json",
+    "path": "docs/results/interface-sol-luna-v2/predictions.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/architectures.md",
+    "target": "posthoc-runtime.json",
+    "path": "docs/results/interface-sol-luna-v2/posthoc-runtime.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/architectures.md",
+    "target": "REPORT.md",
+    "path": "docs/results/interface-sol-luna-v2/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/interface-sol-luna-v2/architectures.md",
+    "target": "../../benchmark-profile-v0.2.md",
+    "path": "docs/benchmark-profile-v0.2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPLAY.md",
+    "target": "../../quadratic-focused-preregistration.md",
+    "path": "docs/quadratic-focused-preregistration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPLAY.md",
+    "target": "../../quadratic-host.md",
+    "path": "docs/quadratic-host.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "../../quadratic-focused-preregistration.md",
+    "path": "docs/quadratic-focused-preregistration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "../quadratic-sol-15-20261201/REPORT.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "analysis.json",
+    "path": "docs/results/quadratic-focused-15-v1/analysis.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "architectures.json",
+    "path": "docs/results/quadratic-focused-15-v1/architectures.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "../../structured-uncertainty-calibration.md",
+    "path": "docs/structured-uncertainty-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "../../quadratic-focused-milestone.md",
+    "path": "docs/quadratic-focused-milestone.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "REPLAY.md",
+    "path": "docs/results/quadratic-focused-15-v1/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "../../../results/quadratic-focused-15-v1-evidence.zip",
+    "path": "results/quadratic-focused-15-v1-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "draw.json",
+    "path": "docs/results/quadratic-focused-15-v1/draw.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "target": "pre-draw-closures.json",
+    "path": "docs/results/quadratic-focused-15-v1/pre-draw-closures.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+    "target": "../../../results/quadratic-sol-15-20261201-evidence.zip",
+    "path": "results/quadratic-sol-15-20261201-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+    "target": "build-replay.json",
+    "path": "docs/results/quadratic-sol-15-20261201/build-replay.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+    "target": "../../quadratic-host.md",
+    "path": "docs/quadratic-host.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../registrations/quadratic-sol-15-20261201.json",
+    "path": "docs/registrations/quadratic-sol-15-20261201.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../quadratic-packet-audit.md",
+    "path": "docs/quadratic-packet-audit.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "interrupted-closure.json",
+    "path": "docs/results/quadratic-sol-15-20261201/interrupted-closure.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "path": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../quadratic-host.md",
+    "path": "docs/quadratic-host.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "interrupted-closure.json",
+    "path": "docs/results/quadratic-sol-15-20261201/interrupted-closure.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "analysis.json",
+    "path": "docs/results/quadratic-sol-15-20261201/analysis.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "probe-learning-curve.png",
+    "path": "docs/results/quadratic-sol-15-20261201/probe-learning-curve.png",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../quadratic-sol-architectures.md",
+    "path": "docs/quadratic-sol-architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../quadratic-strategies.json",
+    "path": "docs/results/quadratic-strategies.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "REPLAY.md",
+    "path": "docs/results/quadratic-sol-15-20261201/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../provider-free-calibration.md",
+    "path": "docs/provider-free-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../structured-uncertainty-calibration.md",
+    "path": "docs/structured-uncertainty-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../learnbits-amortized.md",
+    "path": "docs/learnbits-amortized.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../../planning-readout-and-direct-learning.md",
+    "path": "docs/planning-readout-and-direct-learning.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/quadratic-sol-15-20261201/REPORT.md",
+    "target": "../adaptive-sol-20261130/REPORT.md",
+    "path": "docs/results/adaptive-sol-20261130/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "architectures.md",
+    "path": "docs/results/structural-sol-luna-v1/architectures.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "../../../results/structural-sol-luna-v1-evidence.zip",
+    "path": "results/structural-sol-luna-v1-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "scores.json",
+    "path": "docs/results/structural-sol-luna-v1/scores.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "predictions.json",
+    "path": "docs/results/structural-sol-luna-v1/predictions.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "timing.json",
+    "path": "docs/results/structural-sol-luna-v1/timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/REPORT.md",
+    "target": "../../structural-comparison-protocol-v1.md",
+    "path": "docs/structural-comparison-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/architectures.md",
+    "target": "posthoc-envelope-diagnostic.json",
+    "path": "docs/results/structural-sol-luna-v1/posthoc-envelope-diagnostic.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/structural-sol-luna-v1/architectures.md",
+    "target": "scores.json",
+    "path": "docs/results/structural-sol-luna-v1/scores.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/threshold-comparison-preflight.md",
+    "target": "../threshold-comparative-protocol.md",
+    "path": "docs/threshold-comparative-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-preflight.md",
+    "target": "../../results/threshold-comparison-v1-preparation.zip",
+    "path": "results/threshold-comparison-v1-preparation.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "../../threshold-comparative-protocol.md",
+    "path": "docs/threshold-comparative-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "final-vector-diagnostic.json",
+    "path": "docs/results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "../../preview-reproduction-v1.md#restricted-evidence",
+    "path": "docs/preview-reproduction-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "direct-timing.json",
+    "path": "docs/results/threshold-comparison-v1/direct-timing.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "../threshold-sol-fixed-v1/REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "launch-checkpoint.json",
+    "path": "docs/results/threshold-comparison-v1/launch-checkpoint.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-comparison-v1/REPORT.md",
+    "target": "REPLAY.md",
+    "path": "docs/results/threshold-comparison-v1/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPLAY.md",
+    "target": "REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "../../threshold-frontier-protocol.md",
+    "path": "docs/threshold-frontier-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "../../registrations/threshold-frontier-v1.json",
+    "path": "docs/registrations/threshold-frontier-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "supplemental-checks.json",
+    "path": "docs/results/threshold-sol-fixed-v1/supplemental-checks.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "../../threshold-followup-studies.md",
+    "path": "docs/threshold-followup-studies.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "summaries.json",
+    "path": "docs/results/threshold-sol-fixed-v1/summaries.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "panel.json",
+    "path": "docs/results/threshold-sol-fixed-v1/panel.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "pre-draw.json",
+    "path": "docs/results/threshold-sol-fixed-v1/pre-draw.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "REPLAY.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "target": "../../../results/threshold-sol-fixed-v1-evidence.zip",
+    "path": "results/threshold-sol-fixed-v1-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/rwsp-pilot-spec.md",
+    "target": "https://www.wspbench.com/#protocol",
+    "path": "https://www.wspbench.com/",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/rwsp-pilot-spec.md",
+    "target": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d1e2f808a51842eedaf6ef0099d716c6-Abstract-Conference.html",
+    "path": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d1e2f808a51842eedaf6ef0099d716c6-Abstract-Conference.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/rwsp-pilot-spec.md",
+    "target": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d1e2f808a51842eedaf6ef0099d716c6-Abstract-Conference.html",
+    "path": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d1e2f808a51842eedaf6ef0099d716c6-Abstract-Conference.html",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/rwsp-pilot-spec.md",
+    "target": "https://arxiv.org/html/2610.00820v1#S4.SS4",
+    "path": "https://arxiv.org/html/2610.00820v1",
+    "status": "remote",
+    "http": 200,
+    "fragment": "present"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/scientific-supplement-v1.json",
+    "path": "docs/results/scientific-supplement-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "../experiments/scientific_supplement.py",
+    "path": "experiments/scientific_supplement.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/bounded-transfer-control-v1.json",
+    "path": "docs/results/bounded-transfer-control-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "../experiments/transfer_round.py",
+    "path": "experiments/transfer_round.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "bounded-transfer-results-v1.md",
+    "path": "docs/bounded-transfer-results-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/mixed-admission-v1.json",
+    "path": "docs/results/mixed-admission-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "mixed-explicit-enrollment-v1.md",
+    "path": "docs/mixed-explicit-enrollment-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/hidden-decisions-v1.json",
+    "path": "docs/results/hidden-decisions-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "../experiments/hidden_neural_planner.py",
+    "path": "experiments/hidden_neural_planner.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "../experiments/hidden_decisions.py",
+    "path": "experiments/hidden_decisions.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/hidden-neural-planner-v1.json",
+    "path": "docs/results/hidden-neural-planner-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "results/scientific-supplement-v1.json",
+    "path": "docs/results/scientific-supplement-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/scientific-supplement-v1.md",
+    "target": "generated-hidden-planner-v1.md",
+    "path": "docs/generated-hidden-planner-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/sequence-pilot-results.md",
+    "target": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1#Resource:Usage",
+    "path": "https://aistudio.google.com/api-reference/interactions-api?api-version=v1",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/sequence-pilot-results.md",
+    "target": "sequence-pilot.md",
+    "path": "docs/sequence-pilot.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/sequence-pilot.md",
+    "target": "sequence-pilot-results.md",
+    "path": "docs/sequence-pilot-results.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/sequence-pilot.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/sequence-pilot.md",
+    "target": "https://ai.google.dev/gemini-api/docs/thought-signatures",
+    "path": "https://ai.google.dev/gemini-api/docs/thought-signatures",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/specialization-profile-v1.md",
+    "target": "results/cached-direct-sol-luna-v3/measurements.md",
+    "path": "docs/results/cached-direct-sol-luna-v3/measurements.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/specialization-profile-v1.md",
+    "target": "results/specialization-profile-v1.json",
+    "path": "docs/results/specialization-profile-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-cached-direct-v3.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-cached-direct-v3.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-cached-direct-v3.md",
+    "target": "registrations/structural-cached-direct-v3.json",
+    "path": "docs/registrations/structural-cached-direct-v3.json",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/structural-cached-direct-v3.md",
+    "target": "interface-replication-v2.md",
+    "path": "docs/interface-replication-v2.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "../experiments/cutoff_calibration.py",
+    "path": "experiments/cutoff_calibration.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "results/cutoff-structure-calibration-v1.json",
+    "path": "docs/results/cutoff-structure-calibration-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "../experiments/cutoff_structure.py",
+    "path": "experiments/cutoff_structure.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "results/cutoff-neural-controls-v1.json",
+    "path": "docs/results/cutoff-neural-controls-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "results/cutoff-host-controls-v1.json",
+    "path": "docs/results/cutoff-host-controls-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "results/cutoff-neural-timing-v1.json",
+    "path": "docs/results/cutoff-neural-timing-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "../results/threshold-direct-sol-v1-evidence.zip",
+    "path": "results/threshold-direct-sol-v1-evidence.zip",
+    "status": "registered omission"
+  },
+  {
+    "source": "docs/structural-calibration-v1.md",
+    "target": "structural-comparison-protocol-v1.md",
+    "path": "docs/structural-comparison-protocol-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "structural-calibration-v1.md",
+    "path": "docs/structural-calibration-v1.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "registrations/structural-comparison-v1.json",
+    "path": "docs/registrations/structural-comparison-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "../experiments/current_forecasts.py",
+    "path": "experiments/current_forecasts.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "path": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "results/forecast-scope-v2-rehearsal.json",
+    "path": "docs/results/forecast-scope-v2-rehearsal.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "path": "docs/results/threshold-comparison-v1/final-vector-diagnostic.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "path": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://developers.openai.com/api/docs/models",
+    "path": "https://developers.openai.com/api/docs/models",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-comparison-protocol-v1.md",
+    "target": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "path": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "../experiments/composition_transfer.py",
+    "path": "experiments/composition_transfer.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "results/linked-cutoff-public-v1.json",
+    "path": "docs/results/linked-cutoff-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "results/planning-objective-public-v1.json",
+    "path": "docs/results/planning-objective-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "explicit-discovery-calibration.md",
+    "path": "docs/explicit-discovery-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "../experiments/planning_objective_study.py",
+    "path": "experiments/planning_objective_study.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structural-transfer-and-planning-v1.md",
+    "target": "results/planning-objective-public-v1.json",
+    "path": "docs/results/planning-objective-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "results/structured-uncertainty-calibration.json",
+    "path": "docs/results/structured-uncertainty-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "adr/0020-pair-passive-observations-across-learners.md",
+    "path": "docs/adr/0020-pair-passive-observations-across-learners.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "adaptive-pilot-design.md",
+    "path": "docs/adaptive-pilot-design.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "nonlinear-and-hidden-objective-research.md",
+    "path": "docs/nonlinear-and-hidden-objective-research.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "results/structured-uncertainty-calibration.json",
+    "path": "docs/results/structured-uncertainty-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "results/structured-uncertainty-calibration.json",
+    "path": "docs/results/structured-uncertainty-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/generalization-similarityand-bayesian-inference/595CAA321C9C56270C624057021DE77A",
+    "path": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/generalization-similarityand-bayesian-inference/595CAA321C9C56270C624057021DE77A",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "../experiments/structured_uncertainty.py",
+    "path": "experiments/structured_uncertainty.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "../tests/test_structured_uncertainty.py",
+    "path": "tests/test_structured_uncertainty.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "../experiments/neural_isolation.py",
+    "path": "experiments/neural_isolation.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/structured-uncertainty-calibration.md",
+    "target": "results/structured-uncertainty-calibration.json",
+    "path": "docs/results/structured-uncertainty-calibration.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "results/threshold-sol-fixed-v1/REPORT.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "threshold-frontier-protocol.md",
+    "path": "docs/threshold-frontier-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "registrations/threshold-comparison-v1.json",
+    "path": "docs/registrations/threshold-comparison-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "path": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://aistudio.google.com/docs/thinking?generate-content=true#token-limits",
+    "path": "https://aistudio.google.com/docs/thinking?generate-content=true",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://ai.google.dev/api/models",
+    "path": "https://ai.google.dev/api/models",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://ai.google.dev/api/tokens",
+    "path": "https://ai.google.dev/api/tokens",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "path": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "../experiments/threshold_studies.py",
+    "path": "experiments/threshold_studies.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "../experiments/threshold_gemini.py",
+    "path": "experiments/threshold_gemini.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "../experiments/threshold_matched.py",
+    "path": "experiments/threshold_matched.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "results/threshold-comparison-controls-v1.json",
+    "path": "docs/results/threshold-comparison-controls-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "results/threshold-sol-fixed-v1/REPLAY.md",
+    "path": "docs/results/threshold-sol-fixed-v1/REPLAY.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "threshold-followup-studies.md",
+    "path": "docs/threshold-followup-studies.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "../experiments/threshold_partitions.py",
+    "path": "experiments/threshold_partitions.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-comparative-protocol.md",
+    "target": "results/threshold-comparison-controls-v1.json",
+    "path": "docs/results/threshold-comparison-controls-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "threshold-frontier-protocol.md",
+    "path": "docs/threshold-frontier-protocol.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "../experiments/threshold_neural.py",
+    "path": "experiments/threshold_neural.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "results/threshold-public-v1.json",
+    "path": "docs/results/threshold-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "results/threshold-layout-timing-v1.json",
+    "path": "docs/results/threshold-layout-timing-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "path": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "path": "https://aistudio.google.com/docs/pricing",
+    "status": "remote",
+    "http": 200,
+    "fragment": "unconfirmed"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "../experiments/threshold_direct_learning.py",
+    "path": "experiments/threshold_direct_learning.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "../experiments/threshold_requests.py",
+    "path": "experiments/threshold_requests.py",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-followup-studies.md",
+    "target": "results/threshold-transfer-v1.json",
+    "path": "docs/results/threshold-transfer-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "results/quadratic-focused-15-v1/REPORT.md",
+    "path": "docs/results/quadratic-focused-15-v1/REPORT.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "structured-uncertainty-calibration.md",
+    "path": "docs/structured-uncertainty-calibration.md",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "path": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "status": "remote",
+    "http": 200
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "registrations/threshold-frontier-v1.json",
+    "path": "docs/registrations/threshold-frontier-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "results/threshold-public-v1.json",
+    "path": "docs/results/threshold-public-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "results/threshold-host-preflight-v1.json",
+    "path": "docs/results/threshold-host-preflight-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "results/threshold-host-controls-v1.json",
+    "path": "docs/results/threshold-host-controls-v1.json",
+    "status": "ok"
+  },
+  {
+    "source": "docs/threshold-frontier-protocol.md",
+    "target": "../experiments/threshold_campaign.py",
+    "path": "experiments/threshold_campaign.py",
+    "status": "ok"
+  },
+  {
+    "source": "experiments/order_ladder.md",
+    "target": "order_ladder.csv",
+    "path": "experiments/order_ladder.csv",
+    "status": "ok"
+  },
+  {
+    "source": "experiments/order_ladder.md",
+    "target": "order_ladder.py",
+    "path": "experiments/order_ladder.py",
+    "status": "ok"
+  }
+]
