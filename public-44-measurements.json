@@ -1,0 +1,351 @@
+{
+  "acknowledged": 99,
+  "all_scheduled_predictive_loss": null,
+  "builds": [
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 33204000,
+      "input_tokens": 812,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 3158,
+      "reasoning_tokens": 2421,
+      "replicate": 1,
+      "role": "direct",
+      "static_resources": {
+        "bytes": {
+          "artifact": 12065,
+          "history": 96,
+          "prepared": 48,
+          "wiring": 0
+        },
+        "prepare_work": 532,
+        "query_work": 1934
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "numeric_return",
+      "cohort": 1,
+      "cost_nusd": 800900,
+      "input_tokens": 764,
+      "model": "gpt-6-luna",
+      "output_tokens": 1449,
+      "reasoning_tokens": 1395,
+      "replicate": 1,
+      "role": "fixed",
+      "static_resources": {
+        "bytes": {
+          "artifact": 118,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 82
+        },
+        "prepare_work": 13,
+        "query_work": 13
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 35638000,
+      "input_tokens": 764,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 3411,
+      "reasoning_tokens": 2670,
+      "replicate": 1,
+      "role": "fixed",
+      "static_resources": {
+        "bytes": {
+          "artifact": 112770,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 82
+        },
+        "prepare_work": 23189,
+        "query_work": 13
+      }
+    },
+    {
+      "admitted": false,
+      "cached_input_tokens": 0,
+      "closure_reason": "invalid_artifact",
+      "cohort": 1,
+      "cost_nusd": 5387200,
+      "input_tokens": 812,
+      "model": "gpt-6-luna",
+      "output_tokens": 10612,
+      "reasoning_tokens": 9419,
+      "replicate": 1,
+      "role": "direct"
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 7675700,
+      "input_tokens": 812,
+      "model": "gpt-6-luna",
+      "output_tokens": 15189,
+      "reasoning_tokens": 13911,
+      "replicate": 2,
+      "role": "direct",
+      "static_resources": {
+        "bytes": {
+          "artifact": 22472,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 0
+        },
+        "prepare_work": 433,
+        "query_work": 4384
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 31304000,
+      "input_tokens": 812,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 2968,
+      "reasoning_tokens": 2160,
+      "replicate": 2,
+      "role": "direct",
+      "static_resources": {
+        "bytes": {
+          "artifact": 60380,
+          "history": 96,
+          "prepared": 48,
+          "wiring": 0
+        },
+        "prepare_work": 12160,
+        "query_work": 61
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 30528000,
+      "input_tokens": 764,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 2900,
+      "reasoning_tokens": 2187,
+      "replicate": 2,
+      "role": "fixed",
+      "static_resources": {
+        "bytes": {
+          "artifact": 112770,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 82
+        },
+        "prepare_work": 23189,
+        "query_work": 13
+      }
+    },
+    {
+      "admitted": false,
+      "cached_input_tokens": 0,
+      "closure_reason": "invalid",
+      "cohort": 1,
+      "cost_nusd": 9437400,
+      "input_tokens": 764,
+      "model": "gpt-6-luna",
+      "output_tokens": 18722,
+      "reasoning_tokens": 17039,
+      "replicate": 2,
+      "role": "fixed"
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 25658000,
+      "input_tokens": 764,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 2413,
+      "reasoning_tokens": 1642,
+      "replicate": 3,
+      "role": "fixed",
+      "static_resources": {
+        "bytes": {
+          "artifact": 113239,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 82
+        },
+        "prepare_work": 23261,
+        "query_work": 13
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 9626400,
+      "input_tokens": 764,
+      "model": "gpt-6-luna",
+      "output_tokens": 19100,
+      "reasoning_tokens": 18038,
+      "replicate": 3,
+      "role": "fixed",
+      "static_resources": {
+        "bytes": {
+          "artifact": 300822,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 82
+        },
+        "prepare_work": 64694,
+        "query_work": 13
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 25044000,
+      "input_tokens": 812,
+      "model": "gpt-6.2-sol",
+      "output_tokens": 2342,
+      "reasoning_tokens": 1510,
+      "replicate": 3,
+      "role": "direct",
+      "static_resources": {
+        "bytes": {
+          "artifact": 11358,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 0
+        },
+        "prepare_work": 433,
+        "query_work": 1946
+      }
+    },
+    {
+      "admitted": true,
+      "cached_input_tokens": 0,
+      "closure_reason": "ok",
+      "cohort": 1,
+      "cost_nusd": 7627700,
+      "input_tokens": 812,
+      "model": "gpt-6-luna",
+      "output_tokens": 15093,
+      "reasoning_tokens": 14286,
+      "replicate": 3,
+      "role": "direct",
+      "static_resources": {
+        "bytes": {
+          "artifact": 15112,
+          "history": 96,
+          "prepared": 52,
+          "wiring": 0
+        },
+        "prepare_work": 433,
+        "query_work": 2906
+      }
+    }
+  ],
+  "cap_nusd": 14570640000,
+  "closed": 98,
+  "conditional_comparison_eligible": false,
+  "cost_unit": "nano-US dollars",
+  "disposition": "administratively interrupted; unscored",
+  "expected_regret_interval": null,
+  "historical_unresolved_nusd": 4003525000,
+  "independent_receipt_sha256": "713d8b0d0ebaf4892ce1617170f32df793257d1e51d0fb9b6e98dabcbe646c6f",
+  "matched_direct_comparison": null,
+  "original_cancelled_slot_hold_nusd": 66560000,
+  "original_denominator": 312,
+  "primary_bayesian_regret_contrast": null,
+  "private_archive_sha256": "5c0beb10caed260e37fad7c51227f2f5ca3ae3b78cca1b5a4a6a81d65957f276",
+  "queue_wait_seconds": 3600.410216331482,
+  "reconciled_cancelled_cost_nusd": 0,
+  "reconciled_new_unresolved_nusd": 0,
+  "registered_gross_nusd": 5198664000,
+  "related_context_effect": null,
+  "rounds": [
+    {
+      "builds_admitted": 10,
+      "builds_closed": 12,
+      "builds_scheduled": 12,
+      "episodes_drawn": 128,
+      "exposed_panels": 2,
+      "forecasts_cancelled": 1,
+      "forecasts_closed": 86,
+      "forecasts_scheduled": 144,
+      "forecasts_unsent": 57,
+      "round": 1,
+      "score_sealed": false
+    },
+    {
+      "builds_closed": 0,
+      "builds_scheduled": 12,
+      "enrolled": false,
+      "episodes_drawn": 0,
+      "exposed_panels": 0,
+      "forecasts_cancelled": 0,
+      "forecasts_closed": 0,
+      "forecasts_scheduled": 144,
+      "forecasts_unsent": 144,
+      "round": 2,
+      "score_sealed": false
+    }
+  ],
+  "settled_nusd": 357025400,
+  "stage_totals": {
+    "gpt-6-luna/build": {
+      "acknowledged": 6,
+      "cached_input_tokens": 0,
+      "closed": 6,
+      "cost_nusd": 40555300,
+      "input_tokens": 4728,
+      "output_tokens": 80165,
+      "reasoning_tokens": 74088
+    },
+    "gpt-6-luna/forecast": {
+      "acknowledged": 45,
+      "cached_input_tokens": 0,
+      "closed": 45,
+      "cost_nusd": 32456100,
+      "input_tokens": 12496,
+      "output_tokens": 62413,
+      "reasoning_tokens": 61709
+    },
+    "gpt-6.2-sol/build": {
+      "acknowledged": 6,
+      "cached_input_tokens": 0,
+      "closed": 6,
+      "cost_nusd": 181376000,
+      "input_tokens": 4728,
+      "output_tokens": 17192,
+      "reasoning_tokens": 12590
+    },
+    "gpt-6.2-sol/forecast": {
+      "acknowledged": 42,
+      "cached_input_tokens": 0,
+      "cancelled": 1,
+      "closed": 41,
+      "cost_nusd": 102638000,
+      "input_tokens": 11344,
+      "output_tokens": 7995,
+      "reasoning_tokens": 7351
+    }
+  },
+  "study": 44,
+  "unsent": 213,
+  "valid_only_comparison": null
+}
