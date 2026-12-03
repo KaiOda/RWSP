@@ -1,5 +1,9 @@
 # Recursive Weight-Space Programming
 
+**RWSP v1.0 is final as an experimental research preview.** Read the [fourteen-gate disposition](https://github.com/KaiOda/RWSP/blob/release/rwsp-v1.0-preview/FINAL-DISPOSITION.md) and the [public run and replay guide](https://github.com/KaiOda/RWSP/blob/release/rwsp-v1.0-preview/README.md). The guide includes the final capability profile, verified downloads, commands for all three tracks and the limits on public reproduction.
+
+The instructions below describe the earlier circuit proof of concept on this branch.
+
 The [benchmark page source](docs/index.html) explains what RWSP tests and shows the published model leaderboard. Open `docs/index.html` in a browser to preview it locally.
 
 Run the local proof of concept from the repository root with Python 3.12 or later. It uses only the standard library.
