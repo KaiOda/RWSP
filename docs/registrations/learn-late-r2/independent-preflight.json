@@ -1,0 +1,159 @@
+{
+  "study": "LEARN-LATE-R2",
+  "disposition": "passed_independent_provider_free_preflight",
+  "reviewed_utc": "2026-12-04T19:37:22.160389+00:00",
+  "sha256_lf": {
+    "docs/registrations/learn-late-r2-proposal/README.md": "571166eed3b4e74430ec7d486c90585dfc77aa697285fb383cc6e5f87166b0d1",
+    "docs/registrations/learn-late-r2-proposal/enrollment.json": "93f616fee52e560fbe45709377eb18a7ed268dce493608b7020f02151f7c8ab1",
+    "experiments/conflict_exact.py": "b3d7d4f694e24c7b9b1d6791a37d8ef3f474c879cb155c5a82474f39815d44e7",
+    "experiments/conflict_measurement.py": "f7d0f66c9e05ea117f6195032b6532bf886bba4a247ee919398b50345319a9de",
+    "experiments/conflict_vm.py": "32353681194ccf3b33786a2a82f00c929861b5553348d4e3bdfd9fda4a54cb5e",
+    "experiments/frontier_proposal_budget.py": "807dc7521707c722c150a4d06c993625b1c10b6bb915e3aa74af5f987b862e52",
+    "experiments/learn_paid_evaluation.py": "baecdf332f2a9260df8b4458e7a589cc6369bed0fcfae8e31aabf6d6b496ae22",
+    "experiments/learn_paid_finance.py": "1ae0bbad58125b1ec92b49df0168ca228cde9c628f08610034667f1070d4d30a",
+    "experiments/learn_paid_independent_replay.py": "ce0216e033a85bec50dc34582ee0a485547d4f30e4d4f5b034c5a349826eb725",
+    "experiments/learn_paid_operator.py": "19413f4ac94fcd12f1f88932e8f41ac7f77ae23537dd6cda03313c728e535177",
+    "experiments/learn_paid_report.py": "fd194c2cef663d25a918fa3efd56eeb7621fe5cd82b30d2a1266b376853951df",
+    "experiments/learn_paid_runtime.py": "b34e510e6bfb25b72ac7f399c63d08d72c3e57e2f9dc847e9bfd9de72fa1c1ad",
+    "experiments/learn_paid_scoring.py": "f0b4257593038e145a4b273aa40293f3d6eb34581ed026651828a91318f374e6",
+    "experiments/learn_r2_account.py": "078cf48ef2bb062659c4641d2114f7cf6dfe067e7f1081ae8e9f9fca9efe91f8",
+    "experiments/learn_r2_evaluation.py": "1ae18e57204a98a2e452dbac9661444d407245041ed9732eaa5706f7935f3cdf",
+    "experiments/learn_r2_finance.py": "072632189153a13d422e8eba2667d0a8748793153dbb196053601c7a0d2f1278",
+    "experiments/learn_r2_independent_replay.py": "a20d6153eff68cb0ca9b81d0c17e253a4d40e4e5fe32451698e58e5286b32836",
+    "experiments/learn_r2_launch_seal.py": "0e9ea869cdffad76731bef192383b7edea64fd190c4bc51b0e75154f9748acfa",
+    "experiments/learn_r2_operator.py": "7a26f60c3410826c4b93e0422125eb389dd7b74e85e15dcda6404c1c6b46063f",
+    "experiments/learn_r2_preflight.py": "ac123a971f1b41b47494b87be362b47746c4082353942254592d2fce14c94f20",
+    "experiments/learn_r2_report.py": "02e9e6818b2f1557f4f77f6a5069df2447204fc14b938c2cea961d1e5684b5e3",
+    "experiments/learn_r2_scoring.py": "8f9eb48f2ec8e8f25d253a8d77f818a6002056b3db64e6faa9cdffea4eb7049f",
+    "experiments/mwis_paid_evaluation.py": "b1b4f254a3a7da8b65357300348254ba49ecf6dd9cd70a92ffa372d47dd4bf70",
+    "experiments/mwis_paid_operator.py": "f106dd6cee71416b78abe3fef2cd79923bc2230c1298e2ee0de76dc5edfc398c",
+    "experiments/mwis_paid_runtime.py": "f2427e8e7b7521171ab26c2feda5e17b7a3ba010e6f75c22b5ae8be9be7c9834",
+    "experiments/mwis_paid_scoring.py": "1132213c4c603d2b2fd2db104af16ad2ecd18ee6da3cfe734ba998b86e6c8673",
+    "experiments/neural_isolation.py": "fe9d83ce9445cc69aa4e61b7765c46de1914e72908a56a5b51dd773fb3be2885",
+    "experiments/neural_runtime.py": "66325eca39ca6251af31735a821d82ea5d74d69bdb7155596d7d41fb36af7f97",
+    "experiments/neural_worker.cjs": "8f9a82c651960e29d4f573eec107bc1902d64d840223b38fea9b7f21fc941308",
+    "experiments/quadratic_host.py": "44fef41b8c5d2f124e0b32723c49761cc0bce81ffd9e77f2bdcab3ae45194f63",
+    "experiments/successor_checks.py": "508d6d68e972bcac419c40dc42ec14155f96107ae460e607c79fccc40453e206",
+    "experiments/successor_learning.py": "066811b3b680c260b3e18a5546c78a18b386de42e198bdd1d96f018416b2922a",
+    "experiments/successor_population.py": "6259e0e3455664c8a7565c8135a720a51f22943b384db9d4ab8505519ef95647",
+    "experiments/successor_public.py": "82933d9fc28fa7b63da0b9cf19440480f6c10ae22c7f6a0fd8bc26f4f15c2fe0",
+    "experiments/successor_public_learning.py": "b16736ab263e48b71ec91271bbf2a16e3b1d5cd143858b7e7c85d46fe67f93fb",
+    "experiments/successor_public_mwis.py": "ca260d19d3334d69355f8ed196fc25242de17c0f63de52ef92f5be0cd7ce0fe0",
+    "experiments/successor_public_replay.py": "170efd0896c1921ac345a55898c772c95be855a49f50c8fb2910ec3689b0fc24",
+    "experiments/successor_scaling.py": "c33dc03e930b23717503149f00af433ee0d81b8330bb4746304129f7eadd5e42",
+    "experiments/successor_specialists.py": "f3eef10fe5b23d8eb11ac1724e5e8aaafed87bded265c812d124ef689d33b7ec",
+    "experiments/v2_conflict_controls.py": "a81814726f6b4fbf0989bae7c795edc2f8de883f76371851362dfb3b7dd5bbcc",
+    "experiments/v2_conflict_round.py": "cabd3ad6ce3b646b9fec72347584234453c705a201f1055a23e651e2c0893f1f",
+    "experiments/v2_draw_journal.py": "19452f4555964a7d161091d7a044788e2c5d774c9e6712916bbc6203d9df5a7c",
+    "experiments/v2_interruption_replay.py": "281108eecf3b114d4267f538f2674ce64f1afc6c0b22ce620788ecdba7b4ca7a",
+    "experiments/v2_registration.py": "af128a0c0ed86d45e482b37ddce4bef0d39cbf19e7049060ff364932d34025f2",
+    "tests/test_learn_paid_evaluation.py": "37911c544df994f887e407767db6b111677401773e2a42dd7a69c34b42c7bebb",
+    "tests/test_learn_paid_operator.py": "23e403e39f09ff69f3b1d1344c8e417d3bdb8a10238d93fcb21b10f7d0127857",
+    "tests/test_learn_paid_runtime.py": "0aba4dd079060e0173868f7e19e26d58d7e151686929df9f844bb918efaf6ba6",
+    "tests/test_mwis_paid_operator.py": "ec5f3383ef8c09623f6359661f4f2dcd054a6d383ecbd8d2e21cdcf4c8b70759"
+  },
+  "reviewer_provider_requests": 0,
+  "reviewer_private_draws": 0,
+  "reviewer_reserved_rows_read": 0,
+  "packet_bindings": {
+    "ordered_slots": 12,
+    "unchanged_role_model_bodies": 4,
+    "attempts_per_cell": 3
+  },
+  "funding": {
+    "gross_cap_nusd": 2193408000,
+    "subcaps_nusd": {
+      "gpt-6.2-sol": 2088960000,
+      "gpt-6-luna": 104448000
+    },
+    "historical_unresolved_nusd": 4020933000,
+    "separate_live_checks_required": true
+  },
+  "windows_sandbox": {
+    "guest": "CPython 3.12.12 WASIp1",
+    "engine": "Wasmtime 51.0.0 Windows x64",
+    "archives_sha256": {
+      "guest.zip": "e40dac3ae68c988b9dcbf2ff6a1fb1b84435aa05b20defcd155801339f35feb2",
+      "wasmtime.whl": "ee0f1c5da515e1b8caaeb755102421a610704777830771d06290fb1e37a9cc49"
+    },
+    "host_code_sha256": "44fef41b8c5d2f124e0b32723c49761cc0bce81ffd9e77f2bdcab3ae45194f63",
+    "cpu_seconds": 60,
+    "wall_seconds": 120,
+    "logical_cpus": 1,
+    "memory_bytes": 268435456,
+    "output_bytes": 2097152,
+    "image_sha256": "b19488fd9862ae6704f9ec5dbb7452f9541832d3a4080148c0141801fc11f2dc"
+  },
+  "tests": {
+    "synthetic_transport": 11,
+    "in_progress_and_lost_cancel": 2,
+    "information_and_scoring": 5,
+    "pinned_host_runtime": 5
+  },
+  "public_episode_replay": {
+    "episodes": 1,
+    "calls": 520,
+    "source": "first public calibration bank and original first episode",
+    "stream_per_arm": 5,
+    "probes_per_arm": 30,
+    "separately_masked_per_arm": 30,
+    "verified_by_separate_replay": true,
+    "setup_ns": {
+      "exact": 2428400,
+      "compatible": 2364000,
+      "prior": 2586700,
+      "memorization": 1593900,
+      "organizer_executable": 8364200,
+      "organizer_neural": 9205900,
+      "executable": 300620400,
+      "neural": 247375600
+    }
+  },
+  "prior_rehearsals": [
+    {
+      "stage": "first offline integration",
+      "outcome": "independent replay rejected R2 study seal through inherited R1-only compare",
+      "fixture": "first previously public calibration episode",
+      "correction": "R2 compare now checks its own independent replay with bank ordinal two"
+    },
+    {
+      "stage": "second offline integration",
+      "outcome": "failed original 1-second public-fixture coverage",
+      "fixture": "same originally exposed public episode and seed",
+      "synthetic_journal_tests_passed": 13,
+      "information_scoring_tests_passed": 5,
+      "pinned_windows_runtime_tests_passed": 5,
+      "independent_scoring_replay": "passed before checking complete public coverage",
+      "role": "public uniform neural constructor",
+      "bank_specific_setup_ns": 1150306900,
+      "wasm_generation_and_transfer_ns": 1140789900,
+      "isolated_constructor_wall_ns": 1134903200,
+      "isolated_constructor_cpu_seconds": 0.34375,
+      "unchanged_warm_setup_limit_ns": 1000000000,
+      "native_host_observations": {
+        "measured_after_fixture": true,
+        "registered_logical_cpu": 0,
+        "percent_busy": [
+          78.23,
+          83.03,
+          79.89
+        ],
+        "host_total_percent_busy": [
+          66.81,
+          71.75,
+          73.85
+        ],
+        "system_run_queue": [
+          4,
+          0,
+          3
+        ],
+        "sample_duration_seconds": 2,
+        "largest_competing_process_cpu_seconds_per_2s": 17.72,
+        "second_competing_process_cpu_seconds_per_2s": 4.52,
+        "logical_processors": 16,
+        "competing_process_affinity_mask": 65535
+      }
+    }
+  ]
+}

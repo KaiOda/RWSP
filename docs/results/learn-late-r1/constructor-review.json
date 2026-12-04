@@ -1,0 +1,105 @@
+{
+  "study": "LEARN-LATE-R1",
+  "review_stage": "source only, after admission freeze, before viewing scores",
+  "sealed_utc": "2026-12-04T18:06:47.762412+00:00",
+  "admitted_sources_reviewed": 10,
+  "method": "Read the anonymous Python source as text. The review used the disclosed ABI and inspected no private bank, episode, learner return, score or model identity.",
+  "scope": "Claims describe the code paths. Preparation, the branch actually selected, runtime validity, timing and observed loss require separate evidence.",
+  "findings": [
+    "All ten constructors compile finite-bank weighted predictions and test compatibility against the five evidence blocks. An unknown block permits every label.",
+    "Seven main sparse paths enumerate the five stream and five probe targets in the disclosed order. Three enumerate only probe targets starting at selector zero.",
+    "The three shifted main paths route probe distributions to stream IDs 0–4 and leave zero mass on actual probe IDs 5–9. These are static predictions about those paths."
+  ],
+  "constructors": [
+    {
+      "blind_id": "05989d59507211ce89063757",
+      "source_sha256": "b1e29bc1505ce9b1c2e0e4581fc8915f0cb175943f9a4ef16e0fa1554131edb1",
+      "representation": "neural",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Folds the row masses into a joint table indexed by the five stream outcomes. For up to 16,500 occupied cells, each ReLU tests all five permitted labels, weights the match, and accumulates ten query histograms. The query bit selects the output histogram.",
+      "approximations_and_limitations": "Sparse weights above a total of 2^43 are rounded with a positive floor. The dense alternative compresses per-block weights and uses staged tables. A zero-vector guard supplies unit masses.",
+      "source_lines": "25-45, 56-92, 93-150, 208-227"
+    },
+    {
+      "blind_id": "0f584405de329fe7c8b46fe1",
+      "source_sha256": "6b2cd935290a8ceabcbf4bd3e384a15bd419dc3e35abe3b1184d1556228f5161",
+      "representation": "executable",
+      "query_wiring": "five probes wired to stream selectors",
+      "weighted_rows_and_visibility": "Groups rows by stream signature and probe outcomes. A shared prefix tree of bitwise ANDs tests all five visibility blocks. Compatible prior masses are routed through per-label query masks.",
+      "approximations_and_limitations": "The target tuple contains only the five probes. enumerate(t) assigns them query selectors 0–4, so the main path predicts probes on stream calls and all zeros on actual probe calls. GCD reduction preserves ratios; above 2^46 it rounds weights. Instruction or size overflow selects an unconditional uniform predictor.",
+      "source_lines": "15-36, 61-92, 94-115"
+    },
+    {
+      "blind_id": "3bc99594a914914e2787eb95",
+      "source_sha256": "6a7124c49120d72bb5b76078437e66d126791fa27291fdbb0590f20303e89d32",
+      "representation": "neural",
+      "query_wiring": "five probes wired to stream selectors",
+      "weighted_rows_and_visibility": "Groups equal stream/probe trajectories and builds a per-signature query-by-label mass table. Chunked ReLU units match the five visible-label indicators and the query selector. A weighted output layer sums matching contributions.",
+      "approximations_and_limitations": "The histogram enumerates only the five probe outcomes into rows 0–4; rows 5–9 remain empty. The main network therefore shifts the task onto stream selectors and returns zero total on probe selectors. The ordinary nonempty prior-only fallback has the same offset. GCD reduction and, if needed, capped largest-remainder apportionment adjust weights.",
+      "source_lines": "33-49, 52-65, 98-113, 124-165, 178-184"
+    },
+    {
+      "blind_id": "3c510483fcc97ab7800b28b4",
+      "source_sha256": "df8ec9b3cf070b383d2d1b93eb7c0c90040cbe1b379f8e8dce884e71a5456ffa",
+      "representation": "executable",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Indexes joint row mass by the five stream outputs. Sparse bytecode multiplies two affine-function visibility indicators and three quadratic-function indicators, attaches each compatible row's mass, then accumulates single-function and composed-label histograms. The selector covers all ten outputs.",
+      "approximations_and_limitations": "Oversized totals are reduced by GCD when possible or rounded with a positive floor. A separate large-bank implementation packs and quantizes tables and can combine A and B marginal predictions. Zero total triggers unit masses.",
+      "source_lines": "10-16, 66-112, 124-132, 180-218, 291-320"
+    },
+    {
+      "blind_id": "3c7b1ca2e3f15281b7519943",
+      "source_sha256": "4945a74cf18487966530d15650b6ad7e93dfb99cd5668c749e4338b566723688",
+      "representation": "executable",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Accumulates weights in an A-type by B-type matrix. The sparse path ANDs each type's compatibility flags, weights the surviving joint cells and builds all ten requested histograms. Shared entries aggregate the unary predictions separately from the three compositions.",
+      "approximations_and_limitations": "Large totals can be GCD-reduced or rounded. If sparse compilation exceeds limits, it tries grouping proportional conditional weight profiles, then packed and quantized histograms; the final fallback factorizes the row and column marginals. A zero total receives unit masses.",
+      "source_lines": "18-39, 51-63, 150-208, 210-233, 272-323, 325-349"
+    },
+    {
+      "blind_id": "46adb9910036f73c9f8522a0",
+      "source_sha256": "7c82a7f8966db44e723fa629698d0a9462c4910ae677444d761eeddf91206a2e",
+      "representation": "executable",
+      "query_wiring": "five probes wired to stream selectors",
+      "weighted_rows_and_visibility": "Aggregates positive weights by the five stream outcomes. Shared multiplication prefixes test whether all visible labels are compatible. The learner multiplies that indicator by the signature's prior mass and groups selector bits by target label.",
+      "approximations_and_limitations": "The table retains only the five probes as targets. Their indices start at zero, directing probe predictions to stream query bits and leaving all actual probe calls at zero total. Very large prior totals are compressed by ceiling division. The source raises an error if the emitted program exceeds its limits.",
+      "source_lines": "16-42, 57-79, 81-87"
+    },
+    {
+      "blind_id": "4f1e7eb39f21e3b398336c97",
+      "source_sha256": "0158043d7a9507df86753c9f8cd1527610e8ff09e63aa1803d2a33432d805f15",
+      "representation": "neural",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Builds a weighted table of knot tuples and derives all ten outcomes. Each sparse ReLU uses the prior mass as its coefficient so it yields that mass only if all five evidence indicators permit the row. Query-specific bins collect the matches.",
+      "approximations_and_limitations": "The sparse path rescales large masses and floors positive weights. A dense alternative uses visibility-dependent tables and reduces coefficient precision to fit. An oversized dense output falls back to equal masses. A zero-vector guard also adds unit masses.",
+      "source_lines": "27-56, 62-83, 167-195, 280-305"
+    },
+    {
+      "blind_id": "79a1ea2918258f7a17092ee8",
+      "source_sha256": "853619616ae8b6c4f7f1a103237c134fc0d7fcef58dc40fdd9373ae0559c05f2",
+      "representation": "neural",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Aggregates prior mass by stream signature and retains a ten-outcome tuple. Each detector combines five permitted-label indicators with the selected query from a group sharing the same target. Its weighted activation contributes to one label.",
+      "approximations_and_limitations": "When the total exceeds 2^48, a positive floor plus largest-remainder apportionment approximates the prior. If detector count, width, work, depth or byte size is too high, it emits a per-query weighted prior histogram that ignores the evidence.",
+      "source_lines": "26-51, 54-96, 99-131, 149-189"
+    },
+    {
+      "blind_id": "d29cb782cbdbba63b8edd9e6",
+      "source_sha256": "e05107e3d350b728de5e6ecffe8b283b41a366d2dfbc3fa459ad04b13c7941b7",
+      "representation": "neural",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Transforms rows to a joint key for the affine and quadratic functions and sums their masses. A sparse ReLU tests five allowed evidence bits. Its outgoing weights place that row's mass into the appropriate label in each of ten histograms, with a final query gate.",
+      "approximations_and_limitations": "Totals above 2^47 trigger GCD reduction or further downscaling with a positive floor. A large-bank alternative uses joint weights and precomputed early-evidence summaries and can reduce coefficient precision to fit the byte budget.",
+      "source_lines": "60-99, 103-148, 210-252, 255-284"
+    },
+    {
+      "blind_id": "fc8537bf6360d0c1a6604bcd",
+      "source_sha256": "5a5078d48dbb104c7a534edf2817827e21cbfd5e2a479a4e083e77bd6b246f4e",
+      "representation": "executable",
+      "query_wiring": "all ten",
+      "weighted_rows_and_visibility": "Stores summed prior weights in a five-dimensional stream-outcome table. The sparse path caches ANDs over permitted evidence prefixes, multiplies a complete match by its weight and accumulates masses for all ten outcomes. A final selector reads the requested histogram.",
+      "approximations_and_limitations": "GCD reduction or positive-floor scaling applies to totals above 2^48. A dense alternative packs and quantizes conditional histograms and enforces algebraic identities when labels are determined by evidence. The sparse zero-mass fallback returns equal masses.",
+      "source_lines": "8-23, 90-121, 123-150, 296-348, 350-358"
+    }
+  ]
+}

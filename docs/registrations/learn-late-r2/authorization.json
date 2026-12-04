@@ -1,0 +1,65 @@
+{
+  "study": "LEARN-LATE-R2",
+  "verified_utc": "2026-12-04T19:01:30.046739+00:00",
+  "owner_authorized_cap_nusd": 2193408000,
+  "subcaps_nusd": {
+    "gpt-6.2-sol": 2088960000,
+    "gpt-6-luna": 104448000
+  },
+  "account": {
+    "gpt-6.2-sol": {
+      "http": 200,
+      "id_matches": true
+    },
+    "gpt-6-luna": {
+      "http": 200,
+      "id_matches": true
+    },
+    "stored_response": {
+      "http": 200,
+      "original_matches": true
+    },
+    "project_rate_limits_http": 403,
+    "models_with_positive_request_and_token_limits": [],
+    "credit_grants": {
+      "http": 403,
+      "sufficient": null
+    },
+    "generation_requests": 0
+  },
+  "tariffs": {
+    "unit": "USD per 1M tokens: input, cached read, 30-minute cache write, inclusive output",
+    "gpt-6.2-sol": [
+      2,
+      0.1,
+      2.5,
+      10
+    ],
+    "gpt-6-luna": [
+      0.1,
+      0.01,
+      0.125,
+      0.5
+    ]
+  },
+  "tariff_sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  ],
+  "historical_unresolved_nusd": 4020933000,
+  "openai_holds_nusd": 1002200000,
+  "gemini_holds_nusd": 3018733000,
+  "prior_learning_closed_and_settled_nusd": 1099285500,
+  "prior_learning_new_holds_nusd": 0,
+  "verified_restricted_inventory_counts": {
+    "learn-late-r1": 79,
+    "mwis-exec-r1": 2775
+  },
+  "learning_bank_ordinal": 2,
+  "learning_bank_capacity_verified": 245,
+  "mwis_candidates_reserved": 144,
+  "separate_funded_quota_attestation_required": true,
+  "funded_quota_verified": true,
+  "quota_verification_method": "Owner confirmed current generation quota for both registered configurations and sufficient funds above prior holds in reply to the outstanding factual quota check.",
+  "owner_confirmation_utc_recorded": "2026-12-04T19:48:13.313560+00:00"
+}

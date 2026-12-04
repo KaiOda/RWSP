@@ -1,0 +1,53 @@
+# Final learning replication and research disposition
+
+**The current RWSP v2 research cycle is closed.** The R2 provider interruption stopped construction dispatch. The registered local evaluation completed for all five admitted learners on the original shared 128-episode panel. Four exactly matched the Bayesian predictive distribution on every stream, withheld and masked call. One produced infinite stream loss. Six scheduled opportunities lacked a delivered provider response; a seventh delivered an output-limited response without a usable learner. Behavioral scores for these seven slots are unavailable.
+
+## First cohort · LEARN-LATE-R1
+
+All twelve requests settled. Ten learners were admitted, prepared and executed. Seven were fully exact (Sol executable 3/3, Sol neural 3/3, Luna executable 0/3, Luna neural 1/3). Among executing artifacts, Sol was 6/6 exact and Luna was 1/4. Each exact learner earned 7.076 stream bits per episode on the same 128 draws (80 distinct assignments from 243). The three other executing Luna learners assigned zero probability to 198 realized stream labels apiece. Two remaining Luna attempts were unavailable after truncation or invalid source. A retrospective mapping diagnostic earned no credit. All original R1 construction charges settled for $1.0992855. [Original results](../learn-late-r1/README.md) · [Separate retrospective audit](../../audits/learn-late-r1-interface/README.md)
+
+## Second cohort · LEARN-LATE-R2
+
+The registered cohort had twelve slots (three per model/representation). Seven were dispatched: five admitted responses, one output-limited response and one provider failure. Deployment of all five admitted learners completed before the private draw. Each learner saw the same evidence and the same individual queries. The 128 independent weighted draws covered 73 distinct assignments in the previously reserved bank of 245. All five learners prepared within budget and returned 640 valid stream distributions each. Sol was exact on 3/3 executing artifacts; Luna was exact on 1/2. The remaining executing Luna learner was wrong on 638/640 stream distributions and returned invalid mass on every withheld or masked query.
+
+The seventh request terminated with a provider server error and absent verified usage. Original-ID recovery left the charge unresolved. Dispatch stopped with five slots unsent. The study recorded all twelve outcomes and kept the earlier completed artifacts eligible for independent behavioral scoring. The twelve fresh construction opportunities remain the denominator throughout. [Registered R2 endpoints and stops](../../registrations/learn-late-r2-proposal/README.md) · [Financial replay](financial-replay.json) · [Original score distributions](behavior.json)
+
+## What replicated
+
+| Question | R1 | R2 | Interpretation |
+|---|---:|---:|---|
+| Exact stream construction yield, Sol versus Luna | 6/6 versus 1/6 | 3/6 versus 1/6 | The direction of the observed scheduled yield recurred. The gap shrank from 83.3 to 33.3 percentage points. Provider missingness leaves the complete-delivery R2 difference between −16.7 and +83.3 points. |
+| Fully exact among executing artifacts | 7/10 | 4/5 | All eleven exact artifacts across both rounds matched the weighted posterior at every stream, withheld and masked query. The conditional samples are selected by construction success. |
+| Weighted inference, realized stream advantage over uniform-compatible | 0.849 bits/episode [0.633, 1.065] | 0.795 [0.567, 1.024] | The exact learners used the unequal prior in both banks. Their expected KL regret and realized excess were each zero. Uniform-compatible's expected KL regret was 0.665 and 0.662 bits/episode, respectively. |
+| Later B(3) demonstration, loss from masking at reveal / final AB(6) probe | 1.731 / 0.859 bits | 1.612 / 0.560 bits | Later evidence helped in both rounds; the final B(4) observation rendered part of the B(3) evidence redundant. The omitted final B(4) alone cost 0.737 / 0.538 bits in R1 / R2. |
+| Five probe targets bound to stream selectors | 3/12 scheduled; 3/10 admitted | 1/12 scheduled; 1/5 admitted | The specific implementation error recurred in a fresh Luna executable. Its unmodified stream forecasts matched the displaced probe target. Source review alone did not determine this classification. |
+| Smaller and faster neural learners at equal quality within Sol | All three neural builds were smaller and had lower median stream latency than all three executable builds | One neural build was smaller/faster and the other larger/slower than the single exact executable | The uniform size and latency ordering did not replicate. Neural services used more committed memory in both cohorts on the registered host. |
+
+The intervals in the two learning comparisons condition on frozen artifacts and pair observations **within episodes**. The independent construction is the relevant unit for construction success. Even the R1 3/3 exact yields have two-sided 95% binomial intervals from 0.292 to 1.000. The R2 complete-delivery bound for the executable gap is −33.3 to +100 points and for the neural gap is 0 to +66.7 points. Provider failure and halted dispatch supply no evidence about the hypothetical artifacts in those slots. A ranking of model populations remains unsupported.
+
+## Predictive behavior and evidence use
+
+Each exact R2 learner earned **7.142 cumulative stream bits per episode** (paired-panel episode interval 6.913–7.370). The uniform-compatible control earned 7.937, prior-only 11.750 and exact-key memory 17.297. Both organizer-built bounded learners matched the exact reference. The unequal prior changed 523/640 stream distributions. On those events, exact learners saved 0.196 realized bits per event (episode-paired interval 0.134–0.258). The sole inexact learner assigned zero to 191 realized labels; its other 449 valid stream forecasts had a conditional finite mean of 3.507 bits per event. Its full stream loss and expected KL were infinite. A finite-only average would omit the consequence of those zero predictions.
+
+| Mean loss in bits per event for exact learners | R1 | R2 |
+|---|---|---|
+| Five stream events in registered order | 0.445, 3.157, 0.301, 2.436, 0.737 | 0.591, 3.167, 0.678, 2.167, 0.538 |
+| Same withheld AB(6) before evidence and after each reveal | 3.293, 3.277, 2.632, 2.468, 0.737, 0 | 3.424, 3.371, 2.620, 2.150, 0.538, 0 |
+
+The stream query changes across checkpoints. The withheld series measures updating for a fixed target. In R2 the paired B(3) masking intervals were 1.414–1.811 bits at reveal and 0.440–0.680 at the final checkpoint. Masking B(4) at the end cost 0.538 bits (0.395–0.681). The five ordinary withheld probes and both masking schedules retain their own denominators. Their losses are separate from the primary cumulative stream score.
+
+R1 had AB=B whole-function agreement in 111/128 draws (85.4% prior mass) and a changed focal answer under reversal in 16/128. In R2, AB=B held in 97/128 draws (77.5% prior mass), AB differed from BA on at least one input in 32/128, and reversing order changed the focal answer in 28/128. These are descriptive subsets of disclosed banks. Bank-specific lookup and exact enumeration were legitimate. The design does not test undisclosed mechanisms or establish broad structural transfer.
+
+## Representation and deployment
+
+For the three exact Sol R2 artifacts the executable occupied 61,863 bytes with 0.288 ms median stream dispatch, 365.7 ms preparation and 19.8 MB service peak commit. Neural build 1 occupied 27,853 bytes with 0.248 ms dispatch, 382.0 ms preparation and 68.0 MB peak commit. Neural build 2 occupied 68,612 bytes with 0.363 ms dispatch, 362.7 ms preparation and 118.7 MB peak commit. The exact Luna neural artifact occupied 31,033 bytes and had 0.258 ms median dispatch. There was no exact Luna executable for an equal-quality pairing. Both representations produced useful independent learners; these measurements do not isolate incremental intelligence-measurement value from ordinary programming.
+
+The per-construction tables include source and serialized bank-specific bytes, native compiled storage, cold runtime dependencies, generation and transfer, compilation, loading, service startup and teardown, memory, per-endpoint timings, work and paid tokens. Cold runtime dependencies and shared clocks have their own receipts. Neural Wasm code bytes and executable interpreter object bytes describe different physical representations; native work units also differ. Physical FLOPs and local energy remain unknown. [Individual results and construction intervals](individual-results.md) · [Both rounds in machine-readable form](round-comparisons.json) · [R2 original resource measurements](resources.json) · [Cold and warm service lifecycle](services.json) · [R1 resource account](../../learn-late-r1-representation-account.md)
+
+## Accounting, replay and stop
+
+R2 reserved $1.114112 gross across seven original requests, settled **$0.6678934**, and retained **$0.017408** against the failed Luna request. The original $4.020933 historical unresolved reservations remain separately held, bringing total unresolved exposure to **$4.038341**. Learning R1 and R2 together settled $1.7671789. Including MWIS-EXEC-R1, the three successor frontier studies settled $1.8833638. No other studies are included in that settled total.
+
+The original R2 admission, bank opening, preparation barrier, episode draw, local endpoint and scoring receipts are archived. Independent replay verified 91,520 original calls (five participants and six controls) and all 18 scheduled learner/control entries. The shifted Luna executable returned the displaced posterior on all 638 discriminating stream calls, coincided with the requested posterior on the other two, and produced eleven zeros on all 7,680 ordinary and masked probes. The restricted archive binds 54 files. It did not replace missing constructions or redraw episodes. Public aggregate replay and restricted full replay have separate instructions in the release. The measured outcomes support exact finite-bank learning in both cohorts and recurrence of a specific selector error. The complete-delivery construction contrast remains unresolved and the size/latency comparison was mixed.
+
+The current cycle stops here. The final learning bank has been used. MWIS stays closed with 144 candidates reserved, Gemini stays paused, and the v1.0 and original v2 MVP dispositions retain their historical meanings. [Blinded source classifications](constructor-review.json) · [Selector mechanism check](selector-mechanism.json) · [Independent replay](independent-replay.json) · [Evidence inventory](evidence-receipt.json)

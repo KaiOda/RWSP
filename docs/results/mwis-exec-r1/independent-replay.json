@@ -1,0 +1,297 @@
+{
+  "admitted_builds": 2,
+  "audit_provider_calls": 0,
+  "availability_sensitivity": {
+    "alternative_failed_slot_upper_successes": 4608,
+    "behavior_unobserved_for_four_opportunities": true,
+    "by_configuration": {
+      "gpt-6-luna": {
+        "all_unavailable_unobserved_possible_successes": [
+          4416,
+          13632
+        ],
+        "registered_possible_successes": [
+          4416,
+          9024
+        ],
+        "scheduled_queries": 13824,
+        "verified_successes": 4416
+      },
+      "gpt-6.2-sol": {
+        "all_unavailable_unobserved_possible_successes": [
+          4416,
+          13632
+        ],
+        "registered_possible_successes": [
+          4416,
+          13632
+        ],
+        "scheduled_queries": 13824,
+        "verified_successes": 4416
+      }
+    },
+    "registered_failed_slot_upper_successes": 0,
+    "registered_score_modified": false,
+    "terminal_error_code": "server_error",
+    "terminal_http_status": 200,
+    "terminal_provider_failures": 1,
+    "terminal_response_status": "failed",
+    "terminal_usage_available": false,
+    "unsent_opportunities": 3,
+    "whole_study": {
+      "all_unavailable_unobserved_possible_successes": [
+        8832,
+        27264
+      ],
+      "registered_possible_successes": [
+        8832,
+        22656
+      ],
+      "scheduled_queries": 27648,
+      "verified_successes": 8832
+    }
+  },
+  "baselines": {
+    "all_masks": {
+      "budgeted_successes": 1536,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    "cached_direct": {
+      "budgeted_successes": 4608,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "qualified": true
+    },
+    "feasible_sets": {
+      "budgeted_successes": 2801,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        0,
+        8,
+        8,
+        0,
+        0,
+        1
+      ],
+      "qualified": false
+    },
+    "generated_vm": {
+      "budgeted_successes": 4608,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "qualified": true
+    },
+    "highs": {
+      "budgeted_successes": 4608,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "qualified": true
+    },
+    "separator_dp": {
+      "budgeted_successes": 4608,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "qualified": true
+    }
+  },
+  "builds": {
+    "68a4df0bb46a4f6433526e11": {
+      "budgeted_successes": 0,
+      "cell_graph_pass_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    "9652289da82db267e2c1c526": {
+      "budgeted_successes": 0,
+      "cell_graph_pass_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    "9ab423f2bec9e61e41be8cf6": {
+      "budgeted_successes": 0,
+      "cell_graph_pass_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    "b4cae4e7a640d5cf0760fc83": {
+      "budgeted_successes": 4416,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        6,
+        8
+      ],
+      "qualified": false
+    },
+    "df80a034495ce0a8163f5f8d": {
+      "budgeted_successes": 0,
+      "cell_graph_pass_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    "f40cdab1979cf06d5b8cab19": {
+      "budgeted_successes": 4416,
+      "cell_graph_pass_counts": [
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        6,
+        8
+      ],
+      "qualified": false
+    }
+  },
+  "frozen_comparison_pairs": 15,
+  "graphs": 72,
+  "graphs_per_stratum": 8,
+  "independent_exact_method": "memoized vertex include/exclude on the scrambled graph",
+  "independent_exact_optima": 4608,
+  "official_grader_invoked": false,
+  "public_archive_hashes_verified": 448,
+  "qualifying_builds": 0,
+  "queries_per_graph": 64,
+  "registered_score_sha256": "a70be43c0ec3ebd343bbdf93d9ba9a9c7ad928ee07d1ca811d748c1dedfc452d",
+  "replication_eligible": false,
+  "reserved_bank_candidates": 144,
+  "reserved_bank_selected": 0,
+  "restricted_deposit_hashes_verified": 2,
+  "scheduled_builds": 6,
+  "schema": "mwis-exec-r1-independent-replay-1",
+  "scored_observations_reissued": 0,
+  "source_hashes_verified": 2,
+  "status": "independent_replay_agreed",
+  "strata_order": [
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      28,
+      1
+    ],
+    [
+      28,
+      3
+    ],
+    [
+      28,
+      6
+    ],
+    [
+      36,
+      1
+    ],
+    [
+      36,
+      3
+    ],
+    [
+      36,
+      6
+    ]
+  ],
+  "study": "MWIS-EXEC-R1",
+  "verified_objectives": 4608
+}

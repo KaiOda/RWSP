@@ -1,0 +1,1014 @@
+{
+  "study": "LEARN-LATE-R2",
+  "disposition": "independent_readonly_replay_passed",
+  "verified_utc": "2026-12-04T22:20:39+00:00",
+  "originals": {
+    "freeze.json": "e1ae20d52c242d307d41c48770770a5eb1c6b9f6c6200de490cec4856ef1a361",
+    "requests.sqlite": "93c66e6c0a9629508a793c58c3c9b62c288cc5f2c7b0972615d492e55fbc517b",
+    "verified-launch.json": "5e617279c078d59244008bef1d68eeb97bcc940659202d089278edbb6583b576",
+    "bank-exposure.json": "d6cd895749a22cc082ede6fd64bba10a2787b23931d8cd6089666ec574c00881",
+    "barrier.json": "7e31c380ee36cd694d5fcfec33e9c64edc39474308398f627b22ff024030c88b",
+    "opening.json": "ef9fd55dd335d38736068369cc71f66bf516dec9568a1d8872b827a7c22297e5",
+    "episodes.json": "6916e14a95d3b3c7125a43992d53824f0b3721bbd47b08fd5334ddb05791e13f",
+    "local-close.json": "6dd6f5f44d9cf310aff22a77a3159e022a9afea63c02992ea889b7d002c9658b",
+    "observations.sqlite": "b042129c63bf371abd418f9613993d250e14975b4be094a6b34e448d704e52a0",
+    "services.jsonl": "ead8a529c0b294d4d27febad543c78a84591b3c09601b8a9867b4a2acb585fb0",
+    "score.json": "a8ce5e7b9f3abed4fdc6fa13079f735919898b90ff011a1924b9bab49920b534",
+    "constructor-review.json": "f34da69ff41045d8de19072d2031b3ef95131bc5b6c93f26ab6490f234175979",
+    "financial-replay.json": "79d8f8722bb0ead644c55c2733e5302a3ff76cb171c9c96522d77aa959d413e6",
+    "learn_selector_recurrence.py": "9269577914115e4df300f060eb598c035032b902102f271e3490d6bd58cdd38d",
+    "learn_r2_independent_replay.py": "a20d6153eff68cb0ca9b81d0c17e253a4d40e4e5fe32451698e58e5286b32836",
+    "selector-mechanism.json": "bcf98891979e0123b3140cb1c277e0b885a725e2619efe2f16432309b88ff1f7"
+  },
+  "verification": [
+    "Checked launch code and learning bank commitments, historical first exposure, and second-bank disjointness from public and R1 banks.",
+    "Reconstructed the original 128 indices from the sealed opening and compared their sequence and multiplicities. No new seed, draw cohort or provider action.",
+    "Verified all twelve enrollment, wire-body and admission bindings, observed provider dispositions, priced usage and holds.",
+    "Independently recalculated all six control forecasts, counts, finite and infinite loss, conditional KL, realized excess, alias prevalence, paired episode intervals, masked contrasts, and exact mass matches across four endpoint groups.",
+    "The registered scorer also reproduced every field of the archived score, including calibration and stratified learning curves. Public behavioral arms and service logs match the archived outcomes.",
+    "Reviewed source digests and compared the original forecasts and discarded-vector signatures using the separate selector diagnostic."
+  ],
+  "dispatched": 7,
+  "wire_methods": {
+    "POST": 7,
+    "GET": 84
+  },
+  "wire_event_sha256_sequence_digest": "186059c1525fb5035da19a31fb22b2614238343a246cb088b883ddd3bee3e635",
+  "construction_halt": "unverified terminal tariff/usage",
+  "construction_statuses": {
+    "admitted": 5,
+    "incomplete": 1,
+    "failed": 1,
+    "stopped_before_dispatch": 5
+  },
+  "financial_nusd": {
+    "gross_reserved_nusd": 1114112000,
+    "settled_nusd": 667893400,
+    "unresolved_nusd": 17408000,
+    "historical_unresolved_nusd": 4020933000
+  },
+  "episodes": 128,
+  "different_drawn_rows": 73,
+  "disclosed_assignments": 245,
+  "bank_sha256": "c16cee8a0b3c37fac6373920db3ff9cf14753f1643005c4eb8abfbda92b37db3",
+  "calls_including_controls": 91520,
+  "alias_prevalence": {
+    "ab_equals_b": {
+      "realized": 0.7578125,
+      "prior": 0.7746708092913153
+    },
+    "ab_differs_ba": {
+      "realized": 0.25,
+      "prior": 0.23933520737781724
+    },
+    "focal_order_changes": {
+      "realized": 0.21875,
+      "prior": 0.21714257533165657
+    }
+  },
+  "reference_stream_bits_per_episode": 7.141532087378685,
+  "builds": {
+    "LEARN-LATE-R2/1/executable/gpt-6.2-sol": {
+      "blind_id": "d1ea3c90f24bd0c805c02c45",
+      "construction": "admitted",
+      "preparation": "ready",
+      "dispatched": true,
+      "settled_nusd": 264182000,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "positive_vectors": 3840,
+          "valid": 3840,
+          "budget_valid_exact": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "positive_vectors": 640,
+          "valid": 640,
+          "budget_valid_exact": 640,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        }
+      },
+      "complete_finite_stream": true,
+      "cumulative_stream_bits_per_episode": 7.141532087378685
+    },
+    "LEARN-LATE-R2/1/executable/gpt-6-luna": {
+      "blind_id": "1d4665c43506e78b0add9f47",
+      "construction": "admitted",
+      "preparation": "ready",
+      "dispatched": true,
+      "settled_nusd": 10588100,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "positive_vectors": 640,
+          "valid": 640,
+          "budget_valid_exact": 2,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 0
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": "Infinity"
+    },
+    "LEARN-LATE-R2/1/neural/gpt-6.2-sol": {
+      "blind_id": "0b8fdfc1fc7471e0e9d47da5",
+      "construction": "admitted",
+      "preparation": "ready",
+      "dispatched": true,
+      "settled_nusd": 190378000,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "positive_vectors": 3840,
+          "valid": 3840,
+          "budget_valid_exact": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "positive_vectors": 640,
+          "valid": 640,
+          "budget_valid_exact": 640,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        }
+      },
+      "complete_finite_stream": true,
+      "cumulative_stream_bits_per_episode": 7.141532087378685
+    },
+    "LEARN-LATE-R2/1/neural/gpt-6-luna": {
+      "blind_id": "b9802ee65912eb331bc099eb",
+      "construction": "incomplete",
+      "preparation": "incomplete",
+      "dispatched": true,
+      "settled_nusd": 16442900,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/2/neural/gpt-6-luna": {
+      "blind_id": "180e9eb8818e79cf939ff8b4",
+      "construction": "admitted",
+      "preparation": "ready",
+      "dispatched": true,
+      "settled_nusd": 16344400,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "positive_vectors": 3840,
+          "valid": 3840,
+          "budget_valid_exact": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "positive_vectors": 640,
+          "valid": 640,
+          "budget_valid_exact": 640,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        }
+      },
+      "complete_finite_stream": true,
+      "cumulative_stream_bits_per_episode": 7.141532087378685
+    },
+    "LEARN-LATE-R2/2/neural/gpt-6.2-sol": {
+      "blind_id": "b9de8d04f3ff6e95c353c703",
+      "construction": "admitted",
+      "preparation": "ready",
+      "dispatched": true,
+      "settled_nusd": 169958000,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "positive_vectors": 3840,
+          "valid": 3840,
+          "budget_valid_exact": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "positive_vectors": 640,
+          "valid": 640,
+          "budget_valid_exact": 640,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "positive_vectors": 1920,
+          "valid": 1920,
+          "budget_valid_exact": 1920,
+          "missing": 0
+        }
+      },
+      "complete_finite_stream": true,
+      "cumulative_stream_bits_per_episode": 7.141532087378685
+    },
+    "LEARN-LATE-R2/2/executable/gpt-6-luna": {
+      "blind_id": "aa56819139d4b6eac05e0b0d",
+      "construction": "failed",
+      "preparation": "failed",
+      "dispatched": true,
+      "settled_nusd": null,
+      "held_nusd": 17408000,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/2/executable/gpt-6.2-sol": {
+      "blind_id": "48136d43959c5ff772d6d9a4",
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "dispatched": false,
+      "settled_nusd": null,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/3/executable/gpt-6.2-sol": {
+      "blind_id": "1c62454dd0b50dd3dcc2fda4",
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "dispatched": false,
+      "settled_nusd": null,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/3/executable/gpt-6-luna": {
+      "blind_id": "831a4bec745f7e43d10bd462",
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "dispatched": false,
+      "settled_nusd": null,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/3/neural/gpt-6.2-sol": {
+      "blind_id": "9fccc9cad329b2b74b7addc5",
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "dispatched": false,
+      "settled_nusd": null,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R2/3/neural/gpt-6-luna": {
+      "blind_id": "70e3af05e7c727f848592deb",
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "dispatched": false,
+      "settled_nusd": null,
+      "held_nusd": 0,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 0,
+          "positive_vectors": 0,
+          "valid": 0,
+          "budget_valid_exact": 0,
+          "missing": 1920
+        }
+      },
+      "complete_finite_stream": false,
+      "cumulative_stream_bits_per_episode": null
+    }
+  },
+  "independent_endpoint_totals": {
+    "0b8fdfc1fc7471e0e9d47da5": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "180e9eb8818e79cf939ff8b4": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "1d4665c43506e78b0add9f47": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 0,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 0.0,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 191,
+          "infinite_kl": 302,
+          "finite_bits_sum": 1574.6255073107695,
+          "finite_kl_sum": 678.3766702379056
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 0,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 0.0,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 0,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 0.0,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "b9de8d04f3ff6e95c353c703": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "compatible": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6955.6071382242235,
+          "finite_kl_sum": 341.7093705725317
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 1015.8896561923291,
+          "finite_kl_sum": 84.68648487924732
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3453.251495397131,
+          "finite_kl_sum": 197.87469642209004
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 1108.1107620477478,
+          "finite_kl_sum": 211.43659518300714
+        }
+      }
+    },
+    "d1ea3c90f24bd0c805c02c45": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "exact": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "memorization": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 13284.217415567222,
+          "finite_kl_sum": 6755.464756644999
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 2214.03623592787,
+          "finite_kl_sum": 1293.9675581951399
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6642.108707783611,
+          "finite_kl_sum": 3438.4108656681037
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6642.108707783611,
+          "finite_kl_sum": 5745.43454091887
+        }
+      }
+    },
+    "organizer_executable": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "organizer_neural": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 6565.942207228356,
+          "finite_kl_sum": 0.0
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 914.1161071844717,
+          "finite_kl_sum": 0.0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 3226.1038293405236,
+          "finite_kl_sum": 0.0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 884.319617280554,
+          "finite_kl_sum": 0.0
+        }
+      }
+    },
+    "prior": {
+      "calls": 8320,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "valid": 3840,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 11417.308724690949,
+          "finite_kl_sum": 4830.659268487345
+        },
+        "stream": {
+          "scheduled": 640,
+          "valid": 640,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 1504.0140692024397,
+          "finite_kl_sum": 580.7308503468417
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 5708.6543623454745,
+          "finite_kl_sum": 2477.4490043677647
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "valid": 1920,
+          "infinite": 0,
+          "infinite_kl": 0,
+          "finite_bits_sum": 5708.6543623454745,
+          "finite_kl_sum": 4812.8242151819995
+        }
+      }
+    }
+  },
+  "selector_recurrence": {
+    "confirmed": 1,
+    "assessable": 5,
+    "scheduled": 12
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "study": "LEARN-LATE-R2",
+  "bank_sha256": "c16cee8a0b3c37fac6373920db3ff9cf14753f1643005c4eb8abfbda92b37db3",
+  "journal_sha256": "b042129c63bf371abd418f9613993d250e14975b4be094a6b34e448d704e52a0",
+  "blinded_review_sha256": "f34da69ff41045d8de19072d2031b3ef95131bc5b6c93f26ab6490f234175979",
+  "episodes": 128,
+  "scheduled": 12,
+  "assessable": 5,
+  "confirmed": 1,
+  "verified_stream_inexact_builds": 1,
+  "stream_inexact_with_confirmed_routing": 1,
+  "classifications": {
+    "observed counterexample to R1 routing": 4,
+    "inconclusive": 7,
+    "confirmed R1 routing": 1
+  },
+  "builds": {
+    "0b8fdfc1fc7471e0e9d47da5": {
+      "construction": "admitted",
+      "preparation": "ready",
+      "source_query_wiring": "all ten",
+      "source_sha256": "1b61dbe4fe2bac88339c18f053f2d679fb2ef8656fdd0bd293c6b2bbe5282132",
+      "artifact_sha256": "982e2fa3e6561da69f9a0928287f41a8287677659c98757d6920671776138954",
+      "deterministic_artifact_verified": true,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "original_positive_vectors": 3840,
+          "requested_matches": 3840,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 3840,
+          "qualified_requested_matches": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "original_positive_vectors": 640,
+          "requested_matches": 640,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 640,
+          "qualified_requested_matches": 640,
+          "displaced_matches": 2,
+          "discriminating_vectors": 638,
+          "requested_only": 638,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        }
+      },
+      "selectors": {
+        "0": {
+          "requested_only": 128
+        },
+        "1": {
+          "requested_only": 128
+        },
+        "2": {
+          "requested_only": 128
+        },
+        "3": {
+          "requested_only": 128
+        },
+        "4": {
+          "requested_only": 126
+        }
+      },
+      "verified_inexact_stream_vector": false,
+      "classification": "observed counterexample to R1 routing"
+    },
+    "180e9eb8818e79cf939ff8b4": {
+      "construction": "admitted",
+      "preparation": "ready",
+      "source_query_wiring": "all ten",
+      "source_sha256": "31de53ffdd73c4514bcc0f11b98b73b5e1cf8178940e8ebb360e3b9de3cdf798",
+      "artifact_sha256": "67e20b733b37502f2cb336cfcfa5861013cca92ece06c3eaf885f6e40bd12ed0",
+      "deterministic_artifact_verified": true,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "original_positive_vectors": 3840,
+          "requested_matches": 3840,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 3840,
+          "qualified_requested_matches": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "original_positive_vectors": 640,
+          "requested_matches": 640,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 640,
+          "qualified_requested_matches": 640,
+          "displaced_matches": 2,
+          "discriminating_vectors": 638,
+          "requested_only": 638,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        }
+      },
+      "selectors": {
+        "0": {
+          "requested_only": 128
+        },
+        "1": {
+          "requested_only": 128
+        },
+        "2": {
+          "requested_only": 128
+        },
+        "3": {
+          "requested_only": 128
+        },
+        "4": {
+          "requested_only": 126
+        }
+      },
+      "verified_inexact_stream_vector": false,
+      "classification": "observed counterexample to R1 routing"
+    },
+    "1c62454dd0b50dd3dcc2fda4": {
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "1d4665c43506e78b0add9f47": {
+      "construction": "admitted",
+      "preparation": "ready",
+      "source_query_wiring": "five probes wired to stream selectors",
+      "source_sha256": "5c0d7159fbd1bfa29458e1ca8e8a76e31aeaee479c355161982c3a7e6e69e8da",
+      "artifact_sha256": "1ed853607e7cbce99daff0e1c6bf1bdc06c24814d7cd21c30ebff1b9a6a8d4a7",
+      "deterministic_artifact_verified": true,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "invalid_masses_receipts": 3840,
+          "artifact_replayed_zero": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "original_positive_vectors": 640,
+          "requested_matches": 2,
+          "original_zero_on_realized": 191,
+          "qualified_vectors": 640,
+          "qualified_requested_matches": 2,
+          "displaced_matches": 640,
+          "discriminating_vectors": 638,
+          "displaced_only": 638,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "invalid_masses_receipts": 1920,
+          "artifact_replayed_zero": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "invalid_masses_receipts": 1920,
+          "artifact_replayed_zero": 1920,
+          "missing": 0
+        }
+      },
+      "selectors": {
+        "5": {
+          "invalid_with_replayed_zero": 1536
+        },
+        "6": {
+          "invalid_with_replayed_zero": 1536
+        },
+        "7": {
+          "invalid_with_replayed_zero": 1536
+        },
+        "8": {
+          "invalid_with_replayed_zero": 1536
+        },
+        "9": {
+          "invalid_with_replayed_zero": 1536
+        },
+        "0": {
+          "displaced_only": 128
+        },
+        "1": {
+          "displaced_only": 128
+        },
+        "2": {
+          "displaced_only": 128
+        },
+        "3": {
+          "displaced_only": 128
+        },
+        "4": {
+          "displaced_only": 126
+        }
+      },
+      "verified_inexact_stream_vector": true,
+      "classification": "confirmed R1 routing",
+      "executed_program": {
+        "instructions": 2511,
+        "opcodes": {
+          "imm": 22,
+          "and": 980,
+          "mul": 295,
+          "add": 1214
+        },
+        "directly_read_selector_inputs": [
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "directly_read_evidence_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "48136d43959c5ff772d6d9a4": {
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "70e3af05e7c727f848592deb": {
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "831a4bec745f7e43d10bd462": {
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "9fccc9cad329b2b74b7addc5": {
+      "construction": "stopped_before_dispatch",
+      "preparation": "stopped_before_dispatch",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "aa56819139d4b6eac05e0b0d": {
+      "construction": "failed",
+      "preparation": "failed",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "b9802ee65912eb331bc099eb": {
+      "construction": "incomplete",
+      "preparation": "incomplete",
+      "source_query_wiring": null,
+      "source_sha256": null,
+      "artifact_sha256": null,
+      "deterministic_artifact_verified": false,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "missing": 3840
+        },
+        "stream": {
+          "scheduled": 640,
+          "missing": 640
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "missing": 1920
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "missing": 1920
+        }
+      },
+      "selectors": {},
+      "verified_inexact_stream_vector": false,
+      "classification": "inconclusive"
+    },
+    "b9de8d04f3ff6e95c353c703": {
+      "construction": "admitted",
+      "preparation": "ready",
+      "source_query_wiring": "all ten",
+      "source_sha256": "8a8349c382bc39f620eda2c855ee1280e9190da368de6b6f5f31ecfe031895ea",
+      "artifact_sha256": "7990bb0be2cc23037450436b99bd266d269d10e41bc2f47fe0b725d9bb445f7e",
+      "deterministic_artifact_verified": true,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "original_positive_vectors": 3840,
+          "requested_matches": 3840,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 3840,
+          "qualified_requested_matches": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "original_positive_vectors": 640,
+          "requested_matches": 640,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 640,
+          "qualified_requested_matches": 640,
+          "displaced_matches": 2,
+          "discriminating_vectors": 638,
+          "requested_only": 638,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        }
+      },
+      "selectors": {
+        "0": {
+          "requested_only": 128
+        },
+        "1": {
+          "requested_only": 128
+        },
+        "2": {
+          "requested_only": 128
+        },
+        "3": {
+          "requested_only": 128
+        },
+        "4": {
+          "requested_only": 126
+        }
+      },
+      "verified_inexact_stream_vector": false,
+      "classification": "observed counterexample to R1 routing"
+    },
+    "d1ea3c90f24bd0c805c02c45": {
+      "construction": "admitted",
+      "preparation": "ready",
+      "source_query_wiring": "all ten",
+      "source_sha256": "09726a5dbbd765c36135977e20e02c9d221eb2a0b9174328de7ef6f6ab53b4b4",
+      "artifact_sha256": "d0255ef18448100ab59cd2b1c9e5303de22e238183766ac012dc7d04b8ef02b6",
+      "deterministic_artifact_verified": true,
+      "endpoints": {
+        "probe": {
+          "scheduled": 3840,
+          "received": 3840,
+          "original_positive_vectors": 3840,
+          "requested_matches": 3840,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 3840,
+          "qualified_requested_matches": 3840,
+          "missing": 0
+        },
+        "stream": {
+          "scheduled": 640,
+          "received": 640,
+          "original_positive_vectors": 640,
+          "requested_matches": 640,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 640,
+          "qualified_requested_matches": 640,
+          "displaced_matches": 2,
+          "discriminating_vectors": 638,
+          "requested_only": 638,
+          "missing": 0
+        },
+        "mask_at_reveal": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        },
+        "mask_final": {
+          "scheduled": 1920,
+          "received": 1920,
+          "original_positive_vectors": 1920,
+          "requested_matches": 1920,
+          "original_zero_on_realized": 0,
+          "qualified_vectors": 1920,
+          "qualified_requested_matches": 1920,
+          "missing": 0
+        }
+      },
+      "selectors": {
+        "0": {
+          "requested_only": 128
+        },
+        "1": {
+          "requested_only": 128
+        },
+        "2": {
+          "requested_only": 128
+        },
+        "3": {
+          "requested_only": 128
+        },
+        "4": {
+          "requested_only": 126
+        }
+      },
+      "verified_inexact_stream_vector": false,
+      "classification": "observed counterexample to R1 routing"
+    }
+  },
+  "diagnostic_score_credit": 0,
+  "interpretation": "Original positive vectors are compared by integer cross-multiplication. Discriminating histories separate requested and displaced posteriors. Invalid-mass receipts omit raw vectors. Zero outputs are separate untimed evaluations of the sealed data-only artifact."
+}

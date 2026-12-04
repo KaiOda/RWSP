@@ -1,0 +1,138 @@
+{
+  "builds": [
+    {
+      "dispatched": true,
+      "frozen_receipt_sha256": "842fb5463913eb1c95f054a710aa27161f61ddabc280f488ad5b009022933a29",
+      "held_nusd": 0,
+      "model": "gpt-6.2-sol",
+      "reservation_nusd": 348160000,
+      "settled_nusd": 110268000,
+      "slot": "MWIS-EXEC-R1/1/programmer/gpt-6.2-sol",
+      "source_sha256": "32fb1617d75bd2bdb2b95abae1a8663d26fe6cc76f82f280d7dc09afd2369b0f",
+      "status": "admitted",
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 0,
+        "input": 624,
+        "output": 10902,
+        "reasoning": 7343
+      },
+      "wire_evidence_sha256": [
+        "23b8ac0a39dca13b2e9ceddc9d43fc48b8f3e6d2279e69c978cc8ebe577c7f89",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "6f99d5894eb3e36db0b2d6bc5c7818fb4391361f9f7fca0a94e47917af6fba15",
+        "842fb5463913eb1c95f054a710aa27161f61ddabc280f488ad5b009022933a29"
+      ]
+    },
+    {
+      "dispatched": true,
+      "frozen_receipt_sha256": "a77a6a69db60b2d62cbfa81da4f817cf84f6b8767bc7de0401347deeeafa9386",
+      "held_nusd": 0,
+      "model": "gpt-6-luna",
+      "reservation_nusd": 17408000,
+      "settled_nusd": 5916900,
+      "slot": "MWIS-EXEC-R1/1/programmer/gpt-6-luna",
+      "source_sha256": "a7c51976079408ecabc2027debe4ad7d7b41596f985bd6dd3b8f09cd863f5393",
+      "status": "admitted",
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 0,
+        "input": 624,
+        "output": 11709,
+        "reasoning": 9576
+      },
+      "wire_evidence_sha256": [
+        "6d248b1966ef344cfdacdde5d06e9958bd1d09e73d7254964d01a8b104fcb452",
+        "a5cc6c2d9903f168b65cf7740085475de61b52eebe7662341e192980eb3c1f0f",
+        "a5cc6c2d9903f168b65cf7740085475de61b52eebe7662341e192980eb3c1f0f",
+        "a77a6a69db60b2d62cbfa81da4f817cf84f6b8767bc7de0401347deeeafa9386"
+      ]
+    },
+    {
+      "dispatched": true,
+      "frozen_receipt_sha256": "8324e63abb7527e2bdec8be93624352c6475e679a416250fb74f8d7865a8bf0c",
+      "held_nusd": 17408000,
+      "model": "gpt-6-luna",
+      "reservation_nusd": 17408000,
+      "settled_nusd": null,
+      "slot": "MWIS-EXEC-R1/2/programmer/gpt-6-luna",
+      "source_sha256": null,
+      "status": "failed",
+      "tokens": null,
+      "wire_evidence_sha256": [
+        "7ef9a5d523e452ecf553405d647aa79d28836771291b7e82df49045d679375bf",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "01029f3ffe6e2f2d78fc61e99050504c80b6863499b9f5a9d99fd74ac312a920",
+        "8324e63abb7527e2bdec8be93624352c6475e679a416250fb74f8d7865a8bf0c",
+        "8324e63abb7527e2bdec8be93624352c6475e679a416250fb74f8d7865a8bf0c"
+      ]
+    },
+    {
+      "dispatched": false,
+      "frozen_receipt_sha256": null,
+      "held_nusd": 0,
+      "model": "gpt-6.2-sol",
+      "reservation_nusd": 348160000,
+      "settled_nusd": null,
+      "slot": "MWIS-EXEC-R1/2/programmer/gpt-6.2-sol",
+      "source_sha256": null,
+      "status": "stopped_before_dispatch",
+      "tokens": null,
+      "wire_evidence_sha256": []
+    },
+    {
+      "dispatched": false,
+      "frozen_receipt_sha256": null,
+      "held_nusd": 0,
+      "model": "gpt-6.2-sol",
+      "reservation_nusd": 348160000,
+      "settled_nusd": null,
+      "slot": "MWIS-EXEC-R1/3/programmer/gpt-6.2-sol",
+      "source_sha256": null,
+      "status": "stopped_before_dispatch",
+      "tokens": null,
+      "wire_evidence_sha256": []
+    },
+    {
+      "dispatched": false,
+      "frozen_receipt_sha256": null,
+      "held_nusd": 0,
+      "model": "gpt-6-luna",
+      "reservation_nusd": 17408000,
+      "settled_nusd": null,
+      "slot": "MWIS-EXEC-R1/3/programmer/gpt-6-luna",
+      "source_sha256": null,
+      "status": "stopped_before_dispatch",
+      "tokens": null,
+      "wire_evidence_sha256": []
+    }
+  ],
+  "gross_reserved_nusd": 382976000,
+  "historical_unresolved_nusd": 4003525000,
+  "scheduled": 6,
+  "settled_nusd": 116184900,
+  "study": "MWIS-EXEC-R1",
+  "unresolved_nusd": 17408000
+}

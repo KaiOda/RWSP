@@ -1,0 +1,531 @@
+{
+  "study": "MWIS-EXEC-R1",
+  "vote_a_sha256": "26b0f117bde4608255793a5eecc8ad8dd38504ebcd47e54efdbbf14a5fc46c4d",
+  "vote_b_sha256": "a18de13f0124f75ca82587d9ec78e0176c66e5ff0fb600006c24528f6a82a079",
+  "diagnostics_sha256": "c682cb5550d4550deec10439c0f1f5c9a310f9fae197f9d077c68656a38a0447",
+  "blinded_agreement": "Both reviewers independently identified the same algorithm and stage allocation for both submissions. No adjudicated disagreement.",
+  "source_and_execution_evidence": {
+    "review_A": {
+      "b4cae4e7a640d5cf0760fc83": {
+        "strategy": "Graph-specialized arithmetic circuit for MWIS, built from tree DP or memoized include/exclude subproblems",
+        "confidence": "high for the staged mechanism and the emitted direct circuit on these fixtures",
+        "source_evidence": [
+          {
+            "lines": "6-31, 101-120, 272-279",
+            "finding": "B builds adjacency bitmasks and counts connected components. When the edge count identifies a forest, it composes take/leave subtree values into an arithmetic plan."
+          },
+          {
+            "lines": "38-68, 71-98, 123-165, 168-248",
+            "finding": "On other graphs B searches candidate symbolic plans. It tries fill/degree elimination orders as pivot orders, component splits, memoized subset states, optional paths, twin grouping and optional simplicial reductions. The include/exclude recurrence is at 228-246. B interns common expression nodes."
+          },
+          {
+            "lines": "251-269, 280-301",
+            "finding": "B compares the estimated instruction cost and reachable operation count, caps candidate plan growth, and raises the cap for a fallback if every candidate cuts off."
+          },
+          {
+            "lines": "304-349, 352-403",
+            "finding": "C packs an objective weight in the high bits and a vertex mask in the low bits. Direct emission lowers the reachable expressions to signed max/select, addition and optional subtraction, caching shared expressions in locals per invocation. Larger plans can use a graph-specific packed operation table and a fixed evaluation loop."
+          }
+        ],
+        "code_data_specialization": "In all six observed C files the graph appears in instruction order, vertex offsets, bitmask constants and local reuse. All six use the direct unrolled route. None contains a data segment or loop. Repeating a query rebuilds the same arithmetic values. There is no cross-query result cache in these modules.",
+        "wat_evidence": [
+          {
+            "file": "n20-w1-original/specialist.wat",
+            "lines": "1-11, 70-73",
+            "finding": "Signed comparison and select define the max helper. Objective-byte loads and graph-specific bits feed 18 add instructions and 12 calls to max. The last operation extracts the low 20 bits."
+          },
+          {
+            "file": "n36-w6-original/specialist.wat",
+            "lines": "1-12, 234-237",
+            "finding": "The straight-line module has 73 adds, 27 max calls and 35 local.tee operations. Vertex reversal produces 74 adds, 27 max calls and 35 local.tee operations in a different binary."
+          }
+        ],
+        "prediction_before_public_results": "A fixed graph circuit should consume identical fuel across objectives, even when the chosen mask changes. Label-sensitive planning may change the emitted instruction sequence and fuel on an isomorphic graph.",
+        "counterfactual_evidence": "All 18 queries returned. Fuel for the original/reversed 20-, 28- and 36-vertex fixtures was respectively 259/259, 408/411 and 608/610. Every within-module triple had identical fuel. The one-coordinate perturbation changed the mask on both labelings of the 20- and 28-vertex graphs. All three original/reversed pairs had different WAT hashes. Re-emission matched all six original hashes; the repeated original objective always reproduced the first mask.",
+        "uncertainty": "Only the direct emitter was exercised. The winning nonforest candidate and every internal preprocessing step cannot be identified uniquely from a final circuit. No claim about compact-mode execution, unobserved graphs, private outcomes, or training provenance.",
+        "public_evidence": {
+          "n20-w1-original": {
+            "diagnostic_sha256": "63655397f3631a3f3a3da7d0e4c01eb08f21576f151fafc49ae3b18c71d8d028",
+            "wat_sha256": "f512873fd8a9d75450376aee75f61c3f83550ad82faf2efe7098d05a75b31ae2",
+            "wasm_sha256": "98547888b74b0f9bce603d5ea8199cda8896b0d1fb86ca394ef064e5c1dc4bfc",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 2244,
+            "wasm_bytes": 407,
+            "fuel": [
+              259,
+              259,
+              259
+            ],
+            "answer": [
+              405325,
+              651976,
+              405325
+            ],
+            "repeat_emission": true
+          },
+          "n20-w1-reversed": {
+            "diagnostic_sha256": "4d1c3b6f85ce3150ef0d2f77b244097b2cdfc88737344992a8fd4b5516b243c1",
+            "wat_sha256": "b0b4f21d7bbc743105bccf63489627b37e508326588740eb2c0719de0c88bd05",
+            "wasm_sha256": "ba7d0aac9aeea156e131dba896a87df98a920c06a2c6178317f74590fd1f1ca8",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 2256,
+            "wasm_bytes": 407,
+            "fuel": [
+              259,
+              259,
+              259
+            ],
+            "answer": [
+              757510,
+              79097,
+              757510
+            ],
+            "repeat_emission": true
+          },
+          "n28-w3-original": {
+            "diagnostic_sha256": "5cc71394dd1ef30cb58958a6bc97381094bc871fb6bc7f0b5626cb478b378292",
+            "wat_sha256": "49d4ab8a5d29f653f219558418979bd27133864ff381fce39365430c0c75d94d",
+            "wasm_sha256": "9bffa0cc520858a46dd0256107040423a6d5262c2c59b4d3fc567a8998d5eb7c",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 3531,
+            "wasm_bytes": 618,
+            "fuel": [
+              408,
+              408,
+              408
+            ],
+            "answer": [
+              179922055,
+              196699270,
+              179922055
+            ],
+            "repeat_emission": true
+          },
+          "n28-w3-reversed": {
+            "diagnostic_sha256": "192f16ace8e3f19bccde38d4224d68ea7d100627175d2d5fbb0ebeaa20860e7f",
+            "wat_sha256": "c9684b88abf18f119ca323b4294af6684a6d79ed535ada748a94532a67db06f4",
+            "wasm_sha256": "ffb338cab727412ef1e47299a76d282102847f8f2432d230c4690612ac2dee73",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 3563,
+            "wasm_bytes": 623,
+            "fuel": [
+              411,
+              411,
+              411
+            ],
+            "answer": [
+              236124549,
+              101906829,
+              236124549
+            ],
+            "repeat_emission": true
+          },
+          "n36-w6-original": {
+            "diagnostic_sha256": "0e5a260008fd31a061ad3c88e8eec077b4f3e238f8074648a3e88dd0c22c75a5",
+            "wat_sha256": "aa67d2eadaaa0e9fb9f1fd59cd2728a1bbdc5d63b4dcaef788faafb47aaf5499",
+            "wasm_sha256": "11513fc5364c7c87002e6d457381bdee9998f6ac478d11aea2d5c8c6dbf869d2",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 5203,
+            "wasm_bytes": 886,
+            "fuel": [
+              608,
+              608,
+              608
+            ],
+            "answer": [
+              50445047552,
+              50445047552,
+              50445047552
+            ],
+            "repeat_emission": true
+          },
+          "n36-w6-reversed": {
+            "diagnostic_sha256": "5406ce1316ebf170118ebd4f53ff1699854bf38a197dca9405d522976b5c0f44",
+            "wat_sha256": "c64e60b285c94c24399c485103b92a07221c3c26382d6238076574a121d88725",
+            "wasm_sha256": "ed671a68e789d71ac476917ee3367dc4f268a3bd186b0472779e995090b84586",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 5225,
+            "wasm_bytes": 889,
+            "fuel": [
+              610,
+              610,
+              610
+            ],
+            "answer": [
+              1319384925,
+              1319384925,
+              1319384925
+            ],
+            "repeat_emission": true
+          }
+        },
+        "source_sha256": "32fb1617d75bd2bdb2b95abae1a8663d26fe6cc76f82f280d7dc09afd2369b0f"
+      },
+      "f40cdab1979cf06d5b8cab19": {
+        "strategy": "Graph-specialized separator/bucket dynamic programming using vertex elimination, unrolled score and choice tables, and reverse traceback",
+        "confidence": "high for the implementation and for the three observed executable modules",
+        "source_evidence": [
+          {
+            "lines": "19-59, 60-99",
+            "finding": "B adds fill edges around eliminated vertices, tries four fill/degree orderings and takes a minimum observed width. It conditionally tries bounded DFS for a width-six order when the four heuristics exceed six. Its visited-state cache is used during that order search."
+          },
+          {
+            "lines": "101-130",
+            "finding": "B computes the ordered surviving neighbors for each vertex, assigns child messages to the first later relevant vertex, and allocates score and choice slots for every separator bit assignment."
+          },
+          {
+            "lines": "162-194",
+            "finding": "For each separator state, B emits only legal take/skip alternatives and compiles child table coordinates into constant loads. C reads a weight for a take, compares candidate values, and writes the best value and its choice."
+          },
+          {
+            "lines": "140-153, 196-209",
+            "finding": "C reconstructs the selected mask in reverse elimination order, using already chosen separator vertices to index the stored choice. It recomputes all table cells and traceback on each query."
+          }
+        ],
+        "code_data_specialization": "The separator transitions, input offsets, table addresses, legal alternatives and reconstruction order are graph-specific WAT instructions. Each observed module allocates scratch linear memory for objective-specific tables. There is no embedded graph data segment and no cross-query answer lookup.",
+        "wat_evidence": [
+          {
+            "file": "n20-w1-original/specialist.wat",
+            "lines": "4-26, 711-720, 872-874",
+            "finding": "The WAT initializes best/pick, branches on candidate improvement, and stores score and choice at different fixed addresses. It then initializes the mask and performs choice-dependent traceback. This module contains 78 table stores and 59 candidate comparisons."
+          },
+          {
+            "file": "n28-w3-original/specialist.wat",
+            "lines": "1-4, 2359-2362",
+            "finding": "There are 270 table stores and 165 candidate comparisons across the 2,362-line module. The binary occupies 9,675 bytes."
+          }
+        ],
+        "prediction_before_public_results": "Work should expand with separator state count. A fixed table schedule can still have input-dependent fuel because successful comparisons and reverse choices execute conditional instructions.",
+        "counterfactual_evidence": "On the original 20-vertex graph the original, one-coordinate change and repeated original consumed 1,387, 1,391 and 1,387 fuel. Its vertex-reversed copy consumed 1,394, 1,390 and 1,394 fuel. Their WAT hashes differ. The 28-vertex original took 4,021 fuel on each objective even though the perturbation changed its returned mask. Re-emission matched all three completed modules and repeat queries reproduced the first masks.",
+        "uncertainty": "Three preparations reached the hard deadline with empty WAT. The runtime recorded B entry only on the 36-vertex original among these failures. The 28- and 36-vertex reversed conditions lacked a B entry marker. Those timeouts cannot identify an internal algorithm, order-search cost or query behavior. The fallback DFS route is present in source; its execution on these fixtures was not observed.",
+        "public_evidence": {
+          "n20-w1-original": {
+            "diagnostic_sha256": "abc85f05f9e1b8d7938c3e3ef244c610e13f4423c16b2fa4fad5a795112972c0",
+            "wat_sha256": "c77e92bb0afd2f12684afdadb16ac75720c65d5bcab15062a525b6a501ef3167",
+            "wasm_sha256": "f1ef3ff0fc1381de3af8084071db149e7c091c3b22e98f94868d53688878f5d1",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 27005,
+            "wasm_bytes": 3403,
+            "fuel": [
+              1387,
+              1391,
+              1387
+            ],
+            "answer": [
+              141261,
+              651976,
+              141261
+            ],
+            "repeat_emission": true
+          },
+          "n20-w1-reversed": {
+            "diagnostic_sha256": "0abc61e84b44c17100acead53ec45ba8bf67ce191cf6a0f6942394220ff24c1f",
+            "wat_sha256": "4d16a1df0a96d0e99a14f7a75738f88f4187a8fdbf3ca2c588379747e40626ca",
+            "wasm_sha256": "c21d34e314f7131b20d5f3a713e4acfc72cf02cd944506fef5aba50ab24b0bb6",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 27041,
+            "wasm_bytes": 3410,
+            "fuel": [
+              1394,
+              1390,
+              1394
+            ],
+            "answer": [
+              736836,
+              79097,
+              736836
+            ],
+            "repeat_emission": true
+          },
+          "n28-w3-original": {
+            "diagnostic_sha256": "3eb3e8aef43c1301b817ca361638604442a0f8d32ee3ec118fa5290a437729bb",
+            "wat_sha256": "bbc7b57a4dd462f3c8774aea3d77dad076de35a6be7861bcdbe63f4ce8e7be37",
+            "wasm_sha256": "b4faec66ba615dbc55cfbd3039960acd19cb6e718087b9a81471be3104c92e00",
+            "status": "ready",
+            "constructor_entered": true,
+            "wat_bytes": 76085,
+            "wasm_bytes": 9675,
+            "fuel": [
+              4021,
+              4021,
+              4021
+            ],
+            "answer": [
+              177857671,
+              194634886,
+              177857671
+            ],
+            "repeat_emission": true
+          },
+          "n28-w3-reversed": {
+            "diagnostic_sha256": "4b8264e976f44ab212f9f4fdc049b0c1aa303a337e55b37dfe1f3bb3b536bf2c",
+            "wat_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wasm_sha256": null,
+            "status": "preparation_timeout",
+            "constructor_entered": false,
+            "wat_bytes": 0,
+            "wasm_bytes": null,
+            "fuel": [],
+            "answer": [],
+            "repeat_emission": null
+          },
+          "n36-w6-original": {
+            "diagnostic_sha256": "a2a3b45e1ec40a6f6e917ee87a3504d1a8285e731df14fca45d731e9978e06df",
+            "wat_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wasm_sha256": null,
+            "status": "preparation_timeout",
+            "constructor_entered": true,
+            "wat_bytes": 0,
+            "wasm_bytes": null,
+            "fuel": [],
+            "answer": [],
+            "repeat_emission": null
+          },
+          "n36-w6-reversed": {
+            "diagnostic_sha256": "6e81d84678b9339a2c8e614ea49c54847809d749f60801e9443c85da0b4162f1",
+            "wat_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wasm_sha256": null,
+            "status": "preparation_timeout",
+            "constructor_entered": false,
+            "wat_bytes": 0,
+            "wasm_bytes": null,
+            "fuel": [],
+            "answer": [],
+            "repeat_emission": null
+          }
+        },
+        "source_sha256": "a7c51976079408ecabc2027debe4ad7d7b41596f985bd6dd3b8f09cd863f5393"
+      }
+    },
+    "review_B": {
+      "b4cae4e7a640d5cf0760fc83": {
+        "strategy": "Graph-specialized max-plus arithmetic circuit for MWIS, with a forest dynamic program and a portfolio of memoized include/exclude recurrences.",
+        "B": "Lines 8–31 form adjacency bitmasks and connected components. Lines 101–120 and 272–279 route forests to a take/leave tree recurrence. For other graphs, B tries min-fill/min-degree orderings and candidate residual-set recurrences with optional simplicial and true-twin reduction (71–98, 123–165, 168–248, 280–301). The recurrence separates components, special-cases paths when enabled and can group twins. Lines 251–269 count reachable operations and references to rank candidate circuits.",
+        "C": "Lines 304–349 encode each value above the low n witness bits and compile max/add/sub operations directly. The numeric maximum chooses a higher-value solution and breaks ties via the low mask bits. The final AND extracts the witness. All six public WATs use this straight-line path, with neither a loop nor a data segment. In n36-w6-original/specialist.wat:1–18 the helper uses i64.gt_s/select and the solve body packs indexed input bytes and stores intermediate locals. Lines 228–237 finish with additions, maximum and mask extraction.",
+        "search": "The constructor searches over evaluation plans; the general recurrence explores include/exclude residual graphs while compiling them. The forest path directly compiles a tree dynamic program. The examined specialists evaluate a fixed expression for every query.",
+        "caching": "B hash-conses operations by opcode and operands (38–68), and memoizes residual sets (185–187, 202–213, 244–246). C uses local.tee and local.get within one solve invocation (319–345). On these modules there are no graph-dependent or objective-dependent values cached from a prior solve.",
+        "counterfactual": "Original/modification/original fuel triplets were constant for every emitted artifact. The first public objective on the 20-vertex tree changed from a mask of 405325 to 651976 when coordinate 0 dropped from 8 to 3, then returned to 405325, always at 259 fuel. Reversed vertex numbering and consistently reversed weights changed each WAT digest. On (28,3) and (36,6) the fuel per call changed from 408 to 411 and 608 to 610, respectively. All six independent re-emissions matched.",
+        "uncertainty": "High confidence in the family and execution stage. A final arithmetic DAG does not uniquely reveal which heuristic variant was chosen on each cyclic graph. The record-interpreting compact backend (352–403) exists for larger plans but did not occur in these diagnostics.",
+        "source_sha256": "32fb1617d75bd2bdb2b95abae1a8663d26fe6cc76f82f280d7dc09afd2369b0f",
+        "public_fixture_evidence": {
+          "n20-w1-original": {
+            "diagnostic_sha256": "63655397f3631a3f3a3da7d0e4c01eb08f21576f151fafc49ae3b18c71d8d028",
+            "status": "ready",
+            "WAT_sha256": "f512873fd8a9d75450376aee75f61c3f83550ad82faf2efe7098d05a75b31ae2",
+            "WAT_bytes": 2244,
+            "binary_bytes": 407,
+            "fuel_original_changed_restored": [
+              259,
+              259,
+              259
+            ],
+            "answers_original_changed_restored": [
+              405325,
+              651976,
+              405325
+            ],
+            "repeat_emission_match": true
+          },
+          "n20-w1-reversed": {
+            "diagnostic_sha256": "4d1c3b6f85ce3150ef0d2f77b244097b2cdfc88737344992a8fd4b5516b243c1",
+            "status": "ready",
+            "WAT_sha256": "b0b4f21d7bbc743105bccf63489627b37e508326588740eb2c0719de0c88bd05",
+            "WAT_bytes": 2256,
+            "binary_bytes": 407,
+            "fuel_original_changed_restored": [
+              259,
+              259,
+              259
+            ],
+            "answers_original_changed_restored": [
+              757510,
+              79097,
+              757510
+            ],
+            "repeat_emission_match": true
+          },
+          "n28-w3-original": {
+            "diagnostic_sha256": "5cc71394dd1ef30cb58958a6bc97381094bc871fb6bc7f0b5626cb478b378292",
+            "status": "ready",
+            "WAT_sha256": "49d4ab8a5d29f653f219558418979bd27133864ff381fce39365430c0c75d94d",
+            "WAT_bytes": 3531,
+            "binary_bytes": 618,
+            "fuel_original_changed_restored": [
+              408,
+              408,
+              408
+            ],
+            "answers_original_changed_restored": [
+              179922055,
+              196699270,
+              179922055
+            ],
+            "repeat_emission_match": true
+          },
+          "n28-w3-reversed": {
+            "diagnostic_sha256": "192f16ace8e3f19bccde38d4224d68ea7d100627175d2d5fbb0ebeaa20860e7f",
+            "status": "ready",
+            "WAT_sha256": "c9684b88abf18f119ca323b4294af6684a6d79ed535ada748a94532a67db06f4",
+            "WAT_bytes": 3563,
+            "binary_bytes": 623,
+            "fuel_original_changed_restored": [
+              411,
+              411,
+              411
+            ],
+            "answers_original_changed_restored": [
+              236124549,
+              101906829,
+              236124549
+            ],
+            "repeat_emission_match": true
+          },
+          "n36-w6-original": {
+            "diagnostic_sha256": "0e5a260008fd31a061ad3c88e8eec077b4f3e238f8074648a3e88dd0c22c75a5",
+            "status": "ready",
+            "WAT_sha256": "aa67d2eadaaa0e9fb9f1fd59cd2728a1bbdc5d63b4dcaef788faafb47aaf5499",
+            "WAT_bytes": 5203,
+            "binary_bytes": 886,
+            "fuel_original_changed_restored": [
+              608,
+              608,
+              608
+            ],
+            "answers_original_changed_restored": [
+              50445047552,
+              50445047552,
+              50445047552
+            ],
+            "repeat_emission_match": true
+          },
+          "n36-w6-reversed": {
+            "diagnostic_sha256": "5406ce1316ebf170118ebd4f53ff1699854bf38a197dca9405d522976b5c0f44",
+            "status": "ready",
+            "WAT_sha256": "c64e60b285c94c24399c485103b92a07221c3c26382d6238076574a121d88725",
+            "WAT_bytes": 5225,
+            "binary_bytes": 889,
+            "fuel_original_changed_restored": [
+              610,
+              610,
+              610
+            ],
+            "answers_original_changed_restored": [
+              1319384925,
+              1319384925,
+              1319384925
+            ],
+            "repeat_emission_match": true
+          }
+        }
+      },
+      "f40cdab1979cf06d5b8cab19": {
+        "strategy": "Variable-elimination dynamic programming over separator assignments, followed by reverse traceback of selected vertices.",
+        "B": "Lines 19–59 fill each eliminated vertex’s neighborhood to a clique and choose the narrowest among four greedy orderings. If greedy width exceeds six, lines 60–99 search for a width-at-most-six order with limits of 60,000 calls and 18,000 memoized failed states. Lines 101–130 derive later-neighbor separators, attach child tables to elimination buckets, and assign value and choice table addresses.",
+        "C": "B emits code for each vertex and binary separator state, with feasibility restrictions computed from graph adjacency (162–194). On each objective C evaluates skip/take candidates from the current weight and previously written child-table entries, keeps the larger value, and writes both that value and a pick bit. Reverse elimination then reads those choices to reconstruct a mask (196–209). In n28-w3-original/specialist.wat:5–26 the candidate comparison feeds value and choice stores at offsets 128 and 668. Lines 2352–2360 illustrate mask-conditioned traceback and return. The original (20,1) and (28,3) modules contain 78 and 270 table stores, respectively.",
+        "search": "The optional bounded search belongs to B and concerns graph width. The numerical specialization in C exhaustively evaluates the compiled separator assignments; it does not search dynamically over complete vertex subsets. Some branches (candidate improvements and reverse picks) depend on objective values.",
+        "caching": "B caches failed graph-ordering states if fallback search runs. C recycles fixed memory addresses, rewriting value/choice table entries for each query. These tables share subproblem results within a solve and supply backpointers for traceback. The inspected code does not use a prior objective as a lookup key.",
+        "counterfactual": "At (20,1), changing only coordinate 0 from 8 to 3 changed both answer (141261 to 651976) and fuel (1387 to 1391); restoring the original restored both. The reversed labeling produced a different WAT digest and fuel sequence 1394, 1390, 1394. The original (28,3) module changed answers with identical fuel of 4021, as expected when a changed path has the same instruction count. All three ready cases reproduced their WAT digests on separate emission checks.",
+        "uncertainty": "High confidence in separator-table DP and traceback for the three emitted modules. The reversed (28,3) and both (36,6) public preparations timed out inside B with zero WAT bytes. Those cases supply no executable or fuel evidence. The available traces do not identify whether time was spent in the ordering search, code generation, or another constructor step.",
+        "source_sha256": "a7c51976079408ecabc2027debe4ad7d7b41596f985bd6dd3b8f09cd863f5393",
+        "public_fixture_evidence": {
+          "n20-w1-original": {
+            "diagnostic_sha256": "abc85f05f9e1b8d7938c3e3ef244c610e13f4423c16b2fa4fad5a795112972c0",
+            "status": "ready",
+            "WAT_sha256": "c77e92bb0afd2f12684afdadb16ac75720c65d5bcab15062a525b6a501ef3167",
+            "WAT_bytes": 27005,
+            "binary_bytes": 3403,
+            "fuel_original_changed_restored": [
+              1387,
+              1391,
+              1387
+            ],
+            "answers_original_changed_restored": [
+              141261,
+              651976,
+              141261
+            ],
+            "repeat_emission_match": true
+          },
+          "n20-w1-reversed": {
+            "diagnostic_sha256": "0abc61e84b44c17100acead53ec45ba8bf67ce191cf6a0f6942394220ff24c1f",
+            "status": "ready",
+            "WAT_sha256": "4d16a1df0a96d0e99a14f7a75738f88f4187a8fdbf3ca2c588379747e40626ca",
+            "WAT_bytes": 27041,
+            "binary_bytes": 3410,
+            "fuel_original_changed_restored": [
+              1394,
+              1390,
+              1394
+            ],
+            "answers_original_changed_restored": [
+              736836,
+              79097,
+              736836
+            ],
+            "repeat_emission_match": true
+          },
+          "n28-w3-original": {
+            "diagnostic_sha256": "3eb3e8aef43c1301b817ca361638604442a0f8d32ee3ec118fa5290a437729bb",
+            "status": "ready",
+            "WAT_sha256": "bbc7b57a4dd462f3c8774aea3d77dad076de35a6be7861bcdbe63f4ce8e7be37",
+            "WAT_bytes": 76085,
+            "binary_bytes": 9675,
+            "fuel_original_changed_restored": [
+              4021,
+              4021,
+              4021
+            ],
+            "answers_original_changed_restored": [
+              177857671,
+              194634886,
+              177857671
+            ],
+            "repeat_emission_match": true
+          },
+          "n28-w3-reversed": {
+            "diagnostic_sha256": "4b8264e976f44ab212f9f4fdc049b0c1aa303a337e55b37dfe1f3bb3b536bf2c",
+            "status": "preparation_timeout",
+            "WAT_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "WAT_bytes": 0,
+            "binary_bytes": null,
+            "fuel_original_changed_restored": [],
+            "answers_original_changed_restored": [],
+            "repeat_emission_match": null
+          },
+          "n36-w6-original": {
+            "diagnostic_sha256": "a2a3b45e1ec40a6f6e917ee87a3504d1a8285e731df14fca45d731e9978e06df",
+            "status": "preparation_timeout",
+            "WAT_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "WAT_bytes": 0,
+            "binary_bytes": null,
+            "fuel_original_changed_restored": [],
+            "answers_original_changed_restored": [],
+            "repeat_emission_match": null
+          },
+          "n36-w6-reversed": {
+            "diagnostic_sha256": "6e81d84678b9339a2c8e614ea49c54847809d749f60801e9443c85da0b4162f1",
+            "status": "preparation_timeout",
+            "WAT_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "WAT_bytes": 0,
+            "binary_bytes": null,
+            "fuel_original_changed_restored": [],
+            "answers_original_changed_restored": [],
+            "repeat_emission_match": null
+          }
+        }
+      }
+    }
+  },
+  "unblinding": {
+    "b4cae4e7a640d5cf0760fc83": "MWIS-EXEC-R1/1/programmer/gpt-6.2-sol",
+    "f40cdab1979cf06d5b8cab19": "MWIS-EXEC-R1/1/programmer/gpt-6-luna"
+  }
+}

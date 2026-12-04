@@ -1,0 +1,62 @@
+{
+  "name": "MWIS-EXEC-R1",
+  "inputs_max": 8192,
+  "outputs_max": 32768,
+  "slots": [
+    {
+      "slot": "MWIS-EXEC-R1/1/programmer/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "programmer",
+      "independent_attempt": 1,
+      "wire_sha256": "47472ca64b6fcd6bacd4cbf6b6406a33247bb222592a39ab8621900662bccdaf",
+      "framed_byte_bound": 3610,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "MWIS-EXEC-R1/1/programmer/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "programmer",
+      "independent_attempt": 1,
+      "wire_sha256": "304093675bee0c84fcaf21a501ef075f1166eb9213e5e5f8b3e5a65182e16e70",
+      "framed_byte_bound": 3609,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "MWIS-EXEC-R1/2/programmer/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "programmer",
+      "independent_attempt": 2,
+      "wire_sha256": "304093675bee0c84fcaf21a501ef075f1166eb9213e5e5f8b3e5a65182e16e70",
+      "framed_byte_bound": 3609,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "MWIS-EXEC-R1/2/programmer/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "programmer",
+      "independent_attempt": 2,
+      "wire_sha256": "47472ca64b6fcd6bacd4cbf6b6406a33247bb222592a39ab8621900662bccdaf",
+      "framed_byte_bound": 3610,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "MWIS-EXEC-R1/3/programmer/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "programmer",
+      "independent_attempt": 3,
+      "wire_sha256": "47472ca64b6fcd6bacd4cbf6b6406a33247bb222592a39ab8621900662bccdaf",
+      "framed_byte_bound": 3610,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "MWIS-EXEC-R1/3/programmer/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "programmer",
+      "independent_attempt": 3,
+      "wire_sha256": "304093675bee0c84fcaf21a501ef075f1166eb9213e5e5f8b3e5a65182e16e70",
+      "framed_byte_bound": 3609,
+      "reservation_nusd": 17408000
+    }
+  ],
+  "total_nusd": 1096704000
+}

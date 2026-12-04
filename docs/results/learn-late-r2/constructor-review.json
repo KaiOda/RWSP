@@ -1,0 +1,95 @@
+{
+  "protocol": "LEARN-LATE-R2",
+  "scope": "Independent blinded text-only review of the five available anonymous source files after admission freeze. No submitted program was executed. The reviewer did not inspect a bank, identity mapping, score, return, or execution trace.",
+  "basis": "Branch predictions use the registered 245-assignment bank size. Bank-specific masses, actual emitted paths, resource compliance, and behavioral agreement require independent verification. Line references are one-based in the anonymous source identified by its byte hash.",
+  "selector_order": [
+    "A(0)",
+    "B(0)",
+    "A(2)",
+    "B(3)",
+    "B(4)",
+    "AB(6)",
+    "BA(6)",
+    "AB(7)",
+    "B(6)",
+    "A(6)"
+  ],
+  "constructors": [
+    {
+      "blind_id": "0b8fdfc1fc7471e0e9d47da5",
+      "source_sha256": "1b61dbe4fe2bac88339c18f053f2d679fb2ef8656fdd0bd293c6b2bbe5282132",
+      "query_wiring": "all ten",
+      "evidence": {
+        "target_and_gate": "80-83, 123-143",
+        "filter_and_weight": "86-105, 123-140",
+        "fallback": "39-52, 160-195, 207-247, 337-370"
+      },
+      "filtering": "On the registered bank size, one ReLU indicator per positive row tests all five evidence masks. A weighted bin for each target and label is enabled by the corresponding selector. Unknown fields and single-field masking need no special branch.",
+      "weighting": "Uses the disclosed positive masses directly within bounds. A common divisor preserves odds. Rounding with a positive floor after reduction can perturb odds if mass caps still bind.",
+      "fallback": "All-one histogram for zero matching mass, empty positive support or an oversized serialized artifact. More than 14,000 input rows select a different tensor/prefix implementation that can discard non-prefix evidence and clip weights.",
+      "predicted_signature": "For supported histories, all ten requests should match their own weighted posteriors on the small branch when no lossy scaling occurs. Uniform replacement or rounding has a different signature from probe-only misrouting."
+    },
+    {
+      "blind_id": "180e9eb8818e79cf939ff8b4",
+      "source_sha256": "31de53ffdd73c4514bcc0f11b98b73b5e1cf8178940e8ebb360e3b9de3cdf798",
+      "query_wiring": "all ten",
+      "evidence": {
+        "target_and_gate": "7-17, 56-68, 92-117",
+        "filter_and_weight": "64-90, 157-199",
+        "fallback": "25-44, 120-155, 200-216"
+      },
+      "filtering": "All five mask entries gate each row. Bins accumulate compatible row weights per target and label. Subtracting the ReLU of the histogram minus the selected mass bound cancels unselected histograms.",
+      "weighting": "Merges duplicate assignments and divides by a common divisor. Reduced totals above 2^44 trigger integer apportionment with one unit reserved per supported assignment, potentially changing prior odds.",
+      "fallback": "For empty or large support or failed layer/work/byte checks, returns the unconditional marginal for each selected probe or unobserved stream variable. An already observed selected stream variable receives a point mass. The main branch can give an all-zero vector on unsupported evidence.",
+      "predicted_signature": "Supported histories should yield all ten requested weighted posteriors on the unrounded main branch. If the fallback is active, probes ignore evidence and retain their individual marginals."
+    },
+    {
+      "blind_id": "1d4665c43506e78b0add9f47",
+      "source_sha256": "5c0d7159fbd1bfa29458e1ca8e8a76e31aeaee479c355161982c3a7e6e69e8da",
+      "query_wiring": "five probes wired to stream selectors",
+      "evidence": {
+        "target_and_gate": "35-53, 149-165",
+        "filter_and_weight": "6-17, 35-45, 143-173",
+        "fallback": "54-65, 69-85, 89-117, 120-137, 166-184"
+      },
+      "filtering": "The five stream events define row compatibility, but only the five probe labels populate the prediction bins. The first five selector bits address these bins and the final five have no entries.",
+      "weighting": "Merges identical evidence/target pairs, divides masses by their common divisor and floors/restricts weights if the reduced total exceeds 2^46. With ordinary totals, the first five vectors are weighted posteriors for their respective misrouted probes.",
+      "fallback": "Above 5,500 records the builder adds unconditional probe marginals to a deterministic stratified sample. Instruction or byte overflow replaces the machine with unconditional marginals. Both alternatives retain the same five-bin offset. Only the empty-support branch returns a constant uniform distribution.",
+      "predicted_signature": "On the registered-size nonempty primary path, selectors 55 through 59 should give AB(6), BA(6), AB(7), B(6), A(6) respectively, including on discriminatory histories where the stream posterior differs. Selectors 60 through 64 should return eleven zeros on every history. This is a source prediction pending independent path and vector verification."
+    },
+    {
+      "blind_id": "b9de8d04f3ff6e95c353c703",
+      "source_sha256": "8a8349c382bc39f620eda2c855ee1280e9190da368de6b6f5f31ecfe031895ea",
+      "query_wiring": "all ten",
+      "evidence": {
+        "target_and_gate": "28-47, 63-83, 263-273",
+        "filter_and_weight": "49-83, 260-273",
+        "fallback": "20-26, 49-61, 117-168, 185-207, 272-282"
+      },
+      "filtering": "Reconstructs the five stream coordinates in modular arithmetic. Each sparse node fires on five compatible evidence bits plus any one of the active query bits sharing its output label for that assignment. The one-hot selector ensures a row contributes once.",
+      "weighting": "Aggregates positive masses for identical stream coordinates. Sums the disclosed masses or a common-divisor reduction exactly up to 2^48. If the reduced sum still exceeds that bound, positive integer rounding can change prior odds.",
+      "fallback": "Empty support or zero matching total gives an all-one vector. Above 3,200 occupied coordinates the dense alternative uses prefix summaries and conditional weight encoding, potentially losing non-prefix evidence or precision. A lower-precision dense rebuild follows excessive bytes; the retry has no further byte-size guard.",
+      "predicted_signature": "On a supported history from the registered-size bank, the sparse path should give each requested posterior across ordinary and masked evidence if weights fit. An unsupported history gives uniform masses rather than a probe-only zero vector."
+    },
+    {
+      "blind_id": "d1ea3c90f24bd0c805c02c45",
+      "source_sha256": "09726a5dbbd765c36135977e20e02c9d221eb2a0b9174328de7ef6f6ab53b4b4",
+      "query_wiring": "all ten",
+      "evidence": {
+        "target_and_gate": "15, 65-71, 113-129, 146-175",
+        "filter_and_weight": "117-144, 152-174",
+        "fallback": "83-85, 177-216, 218-246, 283-296, 405-442, 444-463"
+      },
+      "filtering": "Encodes assignments by A(0), A(2) and B(0), B(3), B(4). The sparse path intersects both A masks and all three B masks. It groups compatible weights by labels and selector subsets across all ten targets.",
+      "weighting": "Preserves integer weights directly up to 2^48 and removes common factors before any further rescaling. Excessive reduced totals trigger positive rounded weights. Calculations for both composition orders use the interpolated affine or quadratic function appropriate to that order.",
+      "fallback": "Zero compatible weight or empty support gives eleven unit masses. Larger supports may use exact factorization or approximate packed prefix tables. Excess instruction/byte counts can also select a dense or analytic fallback. Those paths need not preserve arbitrary masked conditional odds.",
+      "predicted_signature": "The sparse path should give each requested weighted posterior for supported histories and masks under ordinary masses. Approximate tables or analytic fallback can change conditional odds without systematically zeroing the final five selectors."
+    }
+  ],
+  "source_counts": {
+    "available": 5,
+    "all_ten": 4,
+    "five_probes_wired_to_stream_selectors": 1
+  },
+  "mechanism_status": "One available source has the preregistered binding pattern. Confirmation requires an independently verified executed path and unmodified output-vector checks for discriminatory histories and zero-total probes. Unavailable sources supply no implementation evidence."
+}

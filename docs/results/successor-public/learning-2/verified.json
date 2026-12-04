@@ -1,0 +1,1 @@
+{"admitted":true,"calls_per_arm":4480,"coverage":{"arm0_correct":4480,"arm0_within_budget":4480,"arm1_correct":4480,"arm1_within_budget":4480},"gates":{"first_ambiguity":true,"identifiable":true,"remaining_ambiguity":true,"remaining_bits":true,"stream_compatible":true,"stream_prior":true,"three_gains":true,"two_B_gains":true},"independent_episodes":128,"unique":85}

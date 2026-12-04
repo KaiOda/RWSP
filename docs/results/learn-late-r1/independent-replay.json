@@ -1,0 +1,404 @@
+{
+  "study": "LEARN-LATE-R1",
+  "disposition": "independent_readonly_replay_passed",
+  "verified_utc": "2026-12-04T18:09:36+00:00",
+  "verification": "Original 12 slot requests and receipts; first disclosed weighted bank, original seed and draws, both organizer learners and four reference predictions, per-outcome losses and expected conditional KL, realized excess, paired episode intervals, all reveal-masked contrasts, and raw time-conditional outcomes. No provider request or new bank opening.",
+  "originals": {
+    "frozen_cohort": "ba9c99c0507f846bbd33d11d758e5074e62c7682958c56435312e44dd67e2d9f",
+    "request_journal": "81ddc84adc71653e62856ac32a37224ff64568c2e544ab0b2e31ea40c258c185",
+    "opening": "706977ab89d26bba7af40fa60ce4f2c5474316bd9ea6f2fbd13765f93425db60",
+    "exposure": "e8146fd4896f308636f09d2c924db59157d01a1de068bc8230e5f8a7ed807b5a",
+    "barrier": "400768a3ea5673dc8e4cf9e559b34f772c099f55bb9f05f45313f564050a5ee2",
+    "episodes": "7fe30df9b09cb00ca19960d691e3e23f242fdd0f7c904eb909f19eb669e5f9f9",
+    "local_close": "cb5d7428fffbe5deed127c7d29ba5382ea3f5a8bbde6e0845947f3083cfc70b5",
+    "observations": "4d12eb6237c4d8e611316e0d1cc784ac40f830bca61fd3e68832cd382dade150",
+    "score": "465893a6d27b93fa510bef30b66d7c94c31ad4b61f7dfc25400d3f9f582d8b39",
+    "verifier_source": "ce0216e033a85bec50dc34582ee0a485547d4f30e4d4f5b034c5a349826eb725"
+  },
+  "wire_event_sha256_sequence_digest": "383e03aabcd1381d8701b150748f30e6a2d77dcdc70a4a5d32c8273b74388945",
+  "wire_methods": {
+    "POST": 12,
+    "GET": 109
+  },
+  "financial_nusd": {
+    "initial_reservations": 2193408000,
+    "settled_by_model": {
+      "gpt-6.2-sol": 1026860000,
+      "gpt-6-luna": 72425500
+    },
+    "settled_total": 1099285500,
+    "new_unresolved": 0,
+    "previous_unresolved": 4020933000
+  },
+  "construction_statuses": {
+    "admitted": 10,
+    "incomplete": 1,
+    "invalid_source": 1
+  },
+  "episodes": 128,
+  "different_drawn_rows": 80,
+  "disclosed_assignments": 243,
+  "per_construction_scheduled": {
+    "stream": 640,
+    "ordinary_probes": 3840,
+    "masked": 3840
+  },
+  "original_call_statuses": {
+    "returned": 110080,
+    "invalid_prediction": 23040
+  },
+  "original_call_endpoint_counts_including_controls": {
+    "probe": 61440,
+    "stream": 10240,
+    "diagnostics": 61440
+  },
+  "participant_timing_exclusions": {
+    "stream.late": 0,
+    "probe.late": 0,
+    "diagnostics.late": 0
+  },
+  "finite_complete_builds": 7,
+  "alias_prevalence": {
+    "ab_equals_b": {
+      "realized": 0.8671875,
+      "prior": 0.8536426168599689
+    },
+    "ab_differs_ba": {
+      "realized": 0.1328125,
+      "prior": 0.1520811367173771
+    },
+    "focal_order_changes": {
+      "realized": 0.125,
+      "prior": 0.13260029120851533
+    }
+  },
+  "raw_columns": [
+    "finite_returned",
+    "infinite_returned",
+    "missing_or_invalid",
+    "returned_outside_time_budget",
+    "mean_bits_on_finite_returns"
+  ],
+  "builds": {
+    "LEARN-LATE-R1/1/executable/gpt-6-luna": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 442,
+      "raw_stream": [
+        442,
+        198,
+        0,
+        0,
+        3.5182873904310967
+      ],
+      "raw_probes": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "raw_masked": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "complete_cumulative_stream_bits_per_episode": "Infinity"
+    },
+    "LEARN-LATE-R1/1/executable/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/1/neural/gpt-6-luna": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 442,
+      "raw_stream": [
+        442,
+        198,
+        0,
+        0,
+        3.5182873904310967
+      ],
+      "raw_probes": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "raw_masked": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "complete_cumulative_stream_bits_per_episode": "Infinity"
+    },
+    "LEARN-LATE-R1/1/neural/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/2/executable/gpt-6-luna": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 442,
+      "raw_stream": [
+        442,
+        198,
+        0,
+        0,
+        3.5182873904310967
+      ],
+      "raw_probes": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "raw_masked": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "complete_cumulative_stream_bits_per_episode": "Infinity"
+    },
+    "LEARN-LATE-R1/2/executable/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/2/neural/gpt-6-luna": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/2/neural/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/3/executable/gpt-6-luna": {
+      "construction": "incomplete",
+      "budgeted_finite_stream": 0,
+      "raw_stream": [
+        0,
+        0,
+        640,
+        0,
+        null
+      ],
+      "raw_probes": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "raw_masked": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "complete_cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R1/3/executable/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    },
+    "LEARN-LATE-R1/3/neural/gpt-6-luna": {
+      "construction": "invalid_source",
+      "budgeted_finite_stream": 0,
+      "raw_stream": [
+        0,
+        0,
+        640,
+        0,
+        null
+      ],
+      "raw_probes": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "raw_masked": [
+        0,
+        0,
+        3840,
+        0,
+        null
+      ],
+      "complete_cumulative_stream_bits_per_episode": null
+    },
+    "LEARN-LATE-R1/3/neural/gpt-6.2-sol": {
+      "construction": "admitted",
+      "budgeted_finite_stream": 640,
+      "raw_stream": [
+        640,
+        0,
+        0,
+        0,
+        1.4152382114142597
+      ],
+      "raw_probes": [
+        3840,
+        0,
+        0,
+        0,
+        1.6984549731255847
+      ],
+      "raw_masked": [
+        3840,
+        0,
+        0,
+        0,
+        1.1762145257772143
+      ],
+      "complete_cumulative_stream_bits_per_episode": 7.0761910570712985
+    }
+  },
+  "reference_stream_bits_per_episode": {
+    "compatible": 7.924812503605781,
+    "exact": 7.0761910570712985,
+    "memorization": 17.297158093186486,
+    "organizer_executable": 7.0761910570712985,
+    "organizer_neural": 7.0761910570712985,
+    "prior": 11.1321912654096
+  }
+}

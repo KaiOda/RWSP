@@ -1,0 +1,116 @@
+{
+  "name": "LEARN-LATE-R2",
+  "inputs_max": 8192,
+  "outputs_max": 32768,
+  "slots": [
+    {
+      "slot": "LEARN-LATE-R2/1/executable/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "executable",
+      "independent_attempt": 1,
+      "wire_sha256": "de9e8e607445e9b4c71493da87a970a856a88f595879a778edc1bddc736cd2d7",
+      "framed_byte_bound": 3274,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/1/executable/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "executable",
+      "independent_attempt": 1,
+      "wire_sha256": "75f2249b8963591e6b168ebe9aca89ee74d288b91e581b0c323f7e01923afcf2",
+      "framed_byte_bound": 3273,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "LEARN-LATE-R2/1/neural/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "neural",
+      "independent_attempt": 1,
+      "wire_sha256": "3d049d846ccdb755c5135174e5746e0c72befc9ab8cd912b69a90fc5ced818d8",
+      "framed_byte_bound": 3341,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/1/neural/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "neural",
+      "independent_attempt": 1,
+      "wire_sha256": "da710c0d657a2665d967585fa32ee42cc177499af0c1e7b726f35e109c575df0",
+      "framed_byte_bound": 3340,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "LEARN-LATE-R2/2/neural/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "neural",
+      "independent_attempt": 2,
+      "wire_sha256": "da710c0d657a2665d967585fa32ee42cc177499af0c1e7b726f35e109c575df0",
+      "framed_byte_bound": 3340,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "LEARN-LATE-R2/2/neural/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "neural",
+      "independent_attempt": 2,
+      "wire_sha256": "3d049d846ccdb755c5135174e5746e0c72befc9ab8cd912b69a90fc5ced818d8",
+      "framed_byte_bound": 3341,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/2/executable/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "executable",
+      "independent_attempt": 2,
+      "wire_sha256": "75f2249b8963591e6b168ebe9aca89ee74d288b91e581b0c323f7e01923afcf2",
+      "framed_byte_bound": 3273,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "LEARN-LATE-R2/2/executable/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "executable",
+      "independent_attempt": 2,
+      "wire_sha256": "de9e8e607445e9b4c71493da87a970a856a88f595879a778edc1bddc736cd2d7",
+      "framed_byte_bound": 3274,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/3/executable/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "executable",
+      "independent_attempt": 3,
+      "wire_sha256": "de9e8e607445e9b4c71493da87a970a856a88f595879a778edc1bddc736cd2d7",
+      "framed_byte_bound": 3274,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/3/executable/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "executable",
+      "independent_attempt": 3,
+      "wire_sha256": "75f2249b8963591e6b168ebe9aca89ee74d288b91e581b0c323f7e01923afcf2",
+      "framed_byte_bound": 3273,
+      "reservation_nusd": 17408000
+    },
+    {
+      "slot": "LEARN-LATE-R2/3/neural/gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "neural",
+      "independent_attempt": 3,
+      "wire_sha256": "3d049d846ccdb755c5135174e5746e0c72befc9ab8cd912b69a90fc5ced818d8",
+      "framed_byte_bound": 3341,
+      "reservation_nusd": 348160000
+    },
+    {
+      "slot": "LEARN-LATE-R2/3/neural/gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "neural",
+      "independent_attempt": 3,
+      "wire_sha256": "da710c0d657a2665d967585fa32ee42cc177499af0c1e7b726f35e109c575df0",
+      "framed_byte_bound": 3340,
+      "reservation_nusd": 17408000
+    }
+  ],
+  "total_nusd": 2193408000
+}

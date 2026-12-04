@@ -1,0 +1,265 @@
+{
+  "assignments": 243,
+  "builds": {
+    "0f584405de329fe7c8b46fe1": {
+      "complete": {
+        "artifact_bytes": 64664,
+        "artifact_sha256": "c4e6a4b412a18e5b95de4b5a7a63016fda97aebf440476387c4492eefea6ab19",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "equals_corresponding_probe": 14,
+            "exact": 640,
+            "returned": 640,
+            "scheduled": 640,
+            "zero_realized": 0
+          }
+        },
+        "source_sha256": "3f81a23b09c7454d7575115d57a5ba19f711e75fd3ae5020c6f174150fd1882b"
+      },
+      "original": {
+        "mask_at_reveal": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "mask_final": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "probe": {
+          "invalid_masses": 3840,
+          "scheduled": 3840
+        },
+        "stream": {
+          "equals_corresponding_probe": 640,
+          "exact": 14,
+          "returned": 640,
+          "scheduled": 640,
+          "zero_realized": 198
+        }
+      },
+      "original_source_sha256": "6b2cd935290a8ceabcbf4bd3e384a15bd419dc3e35abe3b1184d1556228f5161",
+      "remap": {
+        "artifact_bytes": 35531,
+        "artifact_sha256": "51698dd7b9feaa62e7820e1e61efeaf765ae5055a9fa7395115549f478b1eb82",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "invalid_masses": 640,
+            "scheduled": 640
+          }
+        },
+        "source_sha256": "3af29f0f8f6ff7bc3e35412676bdd8d40732913ff835463fab3049f60526dc6a"
+      },
+      "slot": "LEARN-LATE-R1/1/executable/gpt-6-luna"
+    },
+    "3bc99594a914914e2787eb95": {
+      "complete": {
+        "artifact_bytes": 102082,
+        "artifact_sha256": "0c8e579ef26364cbe3308a6352cdbfdbafb4902982f22b861e27ea07c7e7c615",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "equals_corresponding_probe": 14,
+            "exact": 640,
+            "returned": 640,
+            "scheduled": 640,
+            "zero_realized": 0
+          }
+        },
+        "source_sha256": "a2c47cb59ae6f73f6d588b0cecce0aaec7868b6df4aa303f8053798eae0fee23"
+      },
+      "original": {
+        "mask_at_reveal": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "mask_final": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "probe": {
+          "invalid_masses": 3840,
+          "scheduled": 3840
+        },
+        "stream": {
+          "equals_corresponding_probe": 640,
+          "exact": 14,
+          "returned": 640,
+          "scheduled": 640,
+          "zero_realized": 198
+        }
+      },
+      "original_source_sha256": "6a7124c49120d72bb5b76078437e66d126791fa27291fdbb0590f20303e89d32",
+      "remap": {
+        "artifact_bytes": 92712,
+        "artifact_sha256": "00c95075261e495f932f1c4615667382d053b85ea385f60be6b5f35860e4ae8b",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "invalid_masses": 640,
+            "scheduled": 640
+          }
+        },
+        "source_sha256": "101d8a99f668dc2cd7345397bf7f8d9b50c3366f5941e7ed61ca90a6db0d2ae6"
+      },
+      "slot": "LEARN-LATE-R1/1/neural/gpt-6-luna"
+    },
+    "46adb9910036f73c9f8522a0": {
+      "complete": {
+        "artifact_bytes": 76773,
+        "artifact_sha256": "3da97f03f7ca27a4f1a129dba9f745f1dd639afa262ab2b8bca144f9c447ba17",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "equals_corresponding_probe": 14,
+            "exact": 640,
+            "returned": 640,
+            "scheduled": 640,
+            "zero_realized": 0
+          }
+        },
+        "source_sha256": "25522dfec4857e269aa0ce4455c127dbfbd8bc910f9f53e036276c5bd4cae7fd"
+      },
+      "original": {
+        "mask_at_reveal": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "mask_final": {
+          "invalid_masses": 1920,
+          "scheduled": 1920
+        },
+        "probe": {
+          "invalid_masses": 3840,
+          "scheduled": 3840
+        },
+        "stream": {
+          "equals_corresponding_probe": 640,
+          "exact": 14,
+          "returned": 640,
+          "scheduled": 640,
+          "zero_realized": 198
+        }
+      },
+      "original_source_sha256": "7c82a7f8966db44e723fa629698d0a9462c4910ae677444d761eeddf91206a2e",
+      "remap": {
+        "artifact_bytes": 43285,
+        "artifact_sha256": "f7455e4aded6750173c48545cfe613fd2de20d97a5265202b8af2603e80c443a",
+        "endpoints": {
+          "mask_at_reveal": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "mask_final": {
+            "exact": 1920,
+            "returned": 1920,
+            "scheduled": 1920,
+            "zero_realized": 0
+          },
+          "probe": {
+            "exact": 3840,
+            "returned": 3840,
+            "scheduled": 3840,
+            "zero_realized": 0
+          },
+          "stream": {
+            "invalid_masses": 640,
+            "scheduled": 640
+          }
+        },
+        "source_sha256": "56cc61bf22fec4288fc51acfe6b9cf456d7a79f63a6ede6ed535e2299a91af2c"
+      },
+      "slot": "LEARN-LATE-R1/2/executable/gpt-6-luna"
+    }
+  },
+  "episodes": 128,
+  "requests_checked": 12
+}

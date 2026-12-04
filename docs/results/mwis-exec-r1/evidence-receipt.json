@@ -1,0 +1,15 @@
+{
+  "checksums_of_public_tables": {
+    "algorithm-review.json": "830b2ff12b44bdc462a7b840beea37f32770ee889e57d628ff7c10b98ee806f7",
+    "construction-and-reference-scores.json": "e57a2f9a0574c55957bc582c6483e3c41d6622039502b2d300b0900f9eb40236",
+    "financial-replay.json": "a31c27dca29daa042fabd7de27cf7ec6dac063d104de80e62ec07825376c413f",
+    "independent-replay.json": "69f658460288dc79df741902f919348d7517cd4871ddeb4a88bf5d862727e0f3",
+    "resource-measurements.json": "9039c8228914da8c49d5f2bd918890a21b8b6f2afdc8b6a6e41d0c776b3049a9"
+  },
+  "files_verified": 2775,
+  "historical_unresolved_nusd": 4003525000,
+  "operator_commit": "555b430",
+  "registration": "docs/mwis-frontier-pilot-proposal.md",
+  "restricted_index_sha256": "312fda6d5aafe1670c609adb015b194b80934f38268bed9e39688180129296d2",
+  "study": "MWIS-EXEC-R1"
+}
