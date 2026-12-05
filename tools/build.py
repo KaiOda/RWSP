@@ -56,6 +56,11 @@ pages["history"]=("Historical v1 evidence","Research",pagehead("Historical resea
 
 pages["direct-learning"]=("Direct Learning results","Leaderboard",pagehead("Direct Learning","Threshold forecasting","Two OpenAI model configurations forecast from the same observations. The stream and withheld probes have separate scores. Pairwise comparisons require 15 of 16 jointly complete episodes and at least seven in each block.")+direct_results())
 pages["leaderboard"]=(pages["leaderboard"][0],pages["leaderboard"][1],pages["leaderboard"][2].replace('<div id="board">','<p><a href="direct-learning.html">Direct Learning forecast results</a></p><div id="board">'))
+if (ROOT/"evidence/dl-threshold-oai2/reviewed.json").is_file():
+    from oai2_profile import render as oai2_results
+    pages["direct-learning-oai2"]=("OAI2 threshold forecasts","Leaderboard",pagehead("Direct Learning","Fresh threshold comparison","Six stream forecasts per episode. Both configurations used explicit reasoning off and a 128-token output allowance.")+oai2_results())
+    title,active,content=pages["leaderboard"]
+    pages["leaderboard"]=(title,active,content.replace('Direct Learning forecast results</a>','Original threshold forecasts (OAI1)</a> · <a href="direct-learning-oai2.html">Fresh stream comparison (OAI2)</a>'))
 for slug,(title,active,content) in pages.items():
     if slug in ('index','leaderboard','models','model','efficiency','learning'):
         content += '<noscript><p>JavaScript enables this evidence explorer. <a href="'+RELEASE+'">Read the public measurements and original tables</a>.</p></noscript>'

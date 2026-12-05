@@ -1,0 +1,40 @@
+{
+  "id": "DL-THRESHOLD-OAI2",
+  "total_requests": 192,
+  "arms": [
+    {
+      "model": "gpt-6-luna",
+      "slot_nusd": 128000,
+      "cap_nusd": 12288000
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "slot_nusd": 281600,
+      "cap_nusd": 27033600
+    }
+  ],
+  "new_cap_nusd": 39321600,
+  "historical_held_nusd": 4039877000,
+  "checkpoints": 6,
+  "max_input_tokens": 512,
+  "max_output_tokens": 128,
+  "effort": "none",
+  "blocks": 2,
+  "episodes_per_block": 8,
+  "requests_per_configuration": 96,
+  "primary": "Six ordered stream forecasts, loss in bits per episode; descriptive probes only",
+  "directional_gate": {
+    "joint_complete": 15,
+    "min_per_block": 7,
+    "bootstrap": "10000 block-stratified paired episode resamples, percentile interval excluding 0, seed 0x585031",
+    "both_blocks_same_direction": true,
+    "all_scheduled_extreme_missing_bounds_same_direction": true
+  },
+  "deadline_seconds": {
+    "slot": 600,
+    "b1": 86400,
+    "dispatch": 172800,
+    "final_recovery": 259200
+  },
+  "protocol": "docs/oai2-threshold-proposal.md"
+}
