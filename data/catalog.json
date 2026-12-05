@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "models": {
+    "sol": {
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI"
+    },
+    "luna": {
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI"
+    },
+    "astra": {
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI"
+    }
+  },
+  "datasets": [
+    {
+      "file": "learning.json",
+      "kind": "learning",
+      "version": "v2",
+      "effort": "High"
+    },
+    {
+      "file": "mwis.json",
+      "kind": "optimization",
+      "version": "v2",
+      "effort": "High"
+    },
+    {
+      "file": "history.json",
+      "kind": "historical",
+      "version": "v1"
+    }
+  ],
+  "protocols": {
+    "learn-r2": "Sustained learning · R2",
+    "learn-r1": "Sustained learning · R1",
+    "mwis-r1": "Graph optimization · R1"
+  }
+}

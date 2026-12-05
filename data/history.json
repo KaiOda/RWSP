@@ -1,0 +1,960 @@
+{
+  "version": "v1.0",
+  "releaseDate": "2026-12-02",
+  "dateMeaning": "Program closeout. Evaluation dates are recorded separately where published.",
+  "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/FINAL-DISPOSITION.md",
+  "archive": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/rwsp-v1-preview-46.zip",
+  "archiveMember": "docs/results/preview-v1-profile.json",
+  "archiveSha256": "a6672acbab9e5432507bb0250e108f4fbc47387fe5bb0e3e5cd801bf3518551c",
+  "rows": [
+    {
+      "id": "v1-profile-01",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Direct Learning",
+      "role": "Sol-direct-LLM",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 1,536 forecast output",
+      "status": "historical",
+      "result": "72/80 exact · 72 valid",
+      "cost": 0.106612,
+      "costLabel": "$0.106612 forecasts",
+      "metrics": {
+        "exact": 72,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          16.0
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 52,
+        "valid": 72,
+        "weighted_matches": 52
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-02",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct-1",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.029192,
+      "costLabel": "$0.029192 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-03",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct-2",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.034262,
+      "costLabel": "$0.034262 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-04",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct-3",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.047122,
+      "costLabel": "$0.047122 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-05",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "generator-1",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.033162,
+      "costLabel": "$0.033162 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-06",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "generator-2",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.024692,
+      "costLabel": "$0.024692 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-07",
+      "protocol": "threshold-comparison-v1",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "generator-3",
+      "round": "two draws, four shared episodes",
+      "budget": "high · 16,384 construction output",
+      "status": "historical",
+      "result": "80/80 exact · 80 valid",
+      "cost": 0.029152,
+      "costLabel": "$0.029152 construction",
+      "metrics": {
+        "exact": 80,
+        "flat_matches": 0,
+        "prior_discriminating_n": 56,
+        "probe_bits_by_history": [
+          0.7610010714849043,
+          0.7964384694455536,
+          0.882183219580902,
+          0.8658282188319503,
+          0.5075331130821974,
+          0.25608966753247603,
+          0.2582835807896957
+        ],
+        "regret_bits": 0.0,
+        "scheduled": 80,
+        "stream_bits": 13.562047497940638,
+        "unequal_expected_regret_bits": 0.0,
+        "unequal_n": 56,
+        "unequal_valid": 56,
+        "valid": 80,
+        "weighted_matches": 56
+      },
+      "eligibility": "Same four episodes, current-query Q16 scorer; compare direct and frozen learners on scheduled or common-valid positions.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/threshold-comparison-v1/profile-input-v1.json",
+      "reportMember": "docs/results/threshold-comparison-v1/REPORT.md",
+      "sourceSha256Lf": "71c304196cd62416c1a7c11c3986ba075185a2c649ad6c87cbda8a01c9b83cca"
+    },
+    {
+      "id": "v1-profile-08",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "luna",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "fixed",
+      "round": "historical constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "0/3 admitted · 0/3 complete · 0/3 exact",
+      "cost": 0.0247459,
+      "costLabel": "$0.0247459 construction",
+      "metrics": {
+        "admitted": 0,
+        "attempts": 3,
+        "complete": 0,
+        "cost_nusd": 24745900,
+        "cost_per_admission_nusd": null,
+        "cost_per_exact_nusd": null,
+        "fully_exact": 0,
+        "intervals95": {
+          "admitted": [
+            0.0,
+            0.7075982261787135
+          ],
+          "complete": [
+            0.0,
+            0.7075982261787135
+          ],
+          "exact": [
+            0.0,
+            0.7075982261787135
+          ]
+        },
+        "scheduled_bits_per_episode": 96.0
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-09",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "fixed",
+      "round": "historical constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 3/3 complete · 3/3 exact",
+      "cost": 0.168048,
+      "costLabel": "$0.1680480 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 3,
+        "cost_nusd": 168048000,
+        "cost_per_admission_nusd": 56016000.0,
+        "cost_per_exact_nusd": 56016000.0,
+        "fully_exact": 3,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.2924017738212864,
+            1.0
+          ],
+          "exact": [
+            0.2924017738212864,
+            1.0
+          ]
+        },
+        "scheduled_bits_per_episode": 3.618980020869223
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-10",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "luna",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "fixed",
+      "round": "historical constructions · one shared panel",
+      "budget": "32,768 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 2/3 complete · 2/3 exact",
+      "cost": 0.0267229,
+      "costLabel": "$0.0267229 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 2,
+        "cost_nusd": 26722900,
+        "cost_per_admission_nusd": 8907633.333333334,
+        "cost_per_exact_nusd": 13361450.0,
+        "fully_exact": 2,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.09429932405024594,
+            0.9915962413403874
+          ],
+          "exact": [
+            0.09429932405024594,
+            0.9915962413403874
+          ]
+        },
+        "scheduled_bits_per_episode": 32.49598931766692
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-11",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "fixed",
+      "round": "historical constructions · one shared panel",
+      "budget": "32,768 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 3/3 complete · 3/3 exact",
+      "cost": 0.214218,
+      "costLabel": "$0.2142180 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 3,
+        "cost_nusd": 214218000,
+        "cost_per_admission_nusd": 71406000.0,
+        "cost_per_exact_nusd": 71406000.0,
+        "fully_exact": 3,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.2924017738212864,
+            1.0
+          ],
+          "exact": [
+            0.2924017738212864,
+            1.0
+          ]
+        },
+        "scheduled_bits_per_episode": 3.618980020869223
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-12",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "luna",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "flexible",
+      "round": "historical constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "2/3 admitted · 1/3 complete · 1/3 exact",
+      "cost": 0.0230052,
+      "costLabel": "$0.0230052 construction",
+      "metrics": {
+        "admitted": 2,
+        "attempts": 3,
+        "complete": 1,
+        "cost_nusd": 23005200,
+        "cost_per_admission_nusd": 11502600.0,
+        "cost_per_exact_nusd": 23005200.0,
+        "fully_exact": 1,
+        "intervals95": {
+          "admitted": [
+            0.09429932405024594,
+            0.9915962413403874
+          ],
+          "complete": [
+            0.00840375865961257,
+            0.9057006759497539
+          ],
+          "exact": [
+            0.00840375865961257,
+            0.9057006759497539
+          ]
+        },
+        "scheduled_bits_per_episode": 39.9592570526467
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-13",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "flexible",
+      "round": "historical constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 3/3 complete · 3/3 exact",
+      "cost": 0.170094,
+      "costLabel": "$0.1700940 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 3,
+        "cost_nusd": 170094000,
+        "cost_per_admission_nusd": 56698000.0,
+        "cost_per_exact_nusd": 56698000.0,
+        "fully_exact": 3,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.2924017738212864,
+            1.0
+          ],
+          "exact": [
+            0.2924017738212864,
+            1.0
+          ]
+        },
+        "scheduled_bits_per_episode": 3.618980020869223
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-14",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "luna",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct",
+      "round": "new constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "0/3 admitted · 0/3 complete · 0/3 exact",
+      "cost": 0.0247453,
+      "costLabel": "$0.0247453 construction",
+      "metrics": {
+        "admitted": 0,
+        "attempts": 3,
+        "complete": 0,
+        "cost_nusd": 24745300,
+        "cost_per_admission_nusd": null,
+        "cost_per_exact_nusd": null,
+        "fully_exact": 0,
+        "intervals95": {
+          "admitted": [
+            0.0,
+            0.7075982261787135
+          ],
+          "complete": [
+            0.0,
+            0.7075982261787135
+          ],
+          "exact": [
+            0.0,
+            0.7075982261787135
+          ]
+        },
+        "scheduled_bits_per_episode": 96.0
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-15",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct",
+      "round": "new constructions · one shared panel",
+      "budget": "16,384 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 3/3 complete · 3/3 exact",
+      "cost": 0.149006,
+      "costLabel": "$0.1490060 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 3,
+        "cost_nusd": 149006000,
+        "cost_per_admission_nusd": 49668666.666666664,
+        "cost_per_exact_nusd": 49668666.666666664,
+        "fully_exact": 3,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.2924017738212864,
+            1.0
+          ],
+          "exact": [
+            0.2924017738212864,
+            1.0
+          ]
+        },
+        "scheduled_bits_per_episode": 3.618980020869223
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-16",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "luna",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct",
+      "round": "new constructions · one shared panel",
+      "budget": "32,768 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 1/3 complete · 1/3 exact",
+      "cost": 0.0329328,
+      "costLabel": "$0.0329328 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 1,
+        "cost_nusd": 32932800,
+        "cost_per_admission_nusd": 10977600.0,
+        "cost_per_exact_nusd": 32932800.0,
+        "fully_exact": 1,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.00840375865961257,
+            0.9057006759497539
+          ],
+          "exact": [
+            0.00840375865961257,
+            0.9057006759497539
+          ]
+        },
+        "scheduled_bits_per_episode": 61.03966573975517
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-17",
+      "protocol": "cached-direct-v3",
+      "version": "v1.0",
+      "model": "sol",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": null,
+      "track": "Adaptive",
+      "role": "direct",
+      "round": "new constructions · one shared panel",
+      "budget": "32,768 construction output",
+      "status": "historical",
+      "result": "3/3 admitted · 3/3 complete · 3/3 exact",
+      "cost": 0.157166,
+      "costLabel": "$0.1571660 construction",
+      "metrics": {
+        "admitted": 3,
+        "attempts": 3,
+        "complete": 3,
+        "cost_nusd": 157166000,
+        "cost_per_admission_nusd": 52388666.666666664,
+        "cost_per_exact_nusd": 52388666.666666664,
+        "fully_exact": 3,
+        "intervals95": {
+          "admitted": [
+            0.2924017738212864,
+            1.0
+          ],
+          "complete": [
+            0.2924017738212864,
+            1.0
+          ],
+          "exact": [
+            0.2924017738212864,
+            1.0
+          ]
+        },
+        "scheduled_bits_per_episode": 3.618980020869223
+      },
+      "eligibility": "Same structural panel and scorer; compare construction reliability only within the same role, construction cohort and allowance.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/results/cached-direct-sol-luna-v3/scores.json",
+      "reportMember": "docs/results/cached-direct-sol-luna-v3/REPORT.md",
+      "sourceSha256Lf": "e2504804f3daa787fa6cfbd1e5b2fd35d8d8e85235ad33e588132201a03eded6"
+    },
+    {
+      "id": "v1-profile-18",
+      "protocol": "mixed-v7",
+      "version": "v1.0",
+      "model": "astra",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": "2026-11-29",
+      "track": "Explicit",
+      "role": "three-family programmer",
+      "round": "round 1 · build 1",
+      "budget": "generous · high",
+      "status": "failed historical gate",
+      "result": "0/9 valid · 0/9 exact · 0/72 instances",
+      "cost": null,
+      "costLabel": "see stage ledger",
+      "metrics": {
+        "scheduled_tasks": 9,
+        "valid_tasks": 0,
+        "exact_tasks": 0,
+        "scheduled_instances": 72,
+        "correct_instances": 0,
+        "behavioral_misses_on_valid_tasks": 0,
+        "conditional_exact_task_rate": null
+      },
+      "eligibility": "Same v7 manifest within round; paired direct adapters only on the preregistered three-task subset.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/release-v7-results.md",
+      "reportMember": "docs/release-v7-results.md",
+      "sourceSha256Lf": "57831e027645e63e9bf48499b6a3d884a210cb2225795f26ee51dfb315415192"
+    },
+    {
+      "id": "v1-profile-19",
+      "protocol": "mixed-v7",
+      "version": "v1.0",
+      "model": "astra",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": "2026-11-29",
+      "track": "Explicit",
+      "role": "three-family programmer",
+      "round": "round 1 · build 2",
+      "budget": "generous · high",
+      "status": "failed historical gate",
+      "result": "9/9 valid · 9/9 exact · 72/72 instances",
+      "cost": null,
+      "costLabel": "see stage ledger",
+      "metrics": {
+        "scheduled_tasks": 9,
+        "valid_tasks": 9,
+        "exact_tasks": 9,
+        "scheduled_instances": 72,
+        "correct_instances": 72,
+        "behavioral_misses_on_valid_tasks": 0,
+        "conditional_exact_task_rate": 1
+      },
+      "eligibility": "Same v7 manifest within round; paired direct adapters only on the preregistered three-task subset.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/release-v7-results.md",
+      "reportMember": "docs/release-v7-results.md",
+      "sourceSha256Lf": "57831e027645e63e9bf48499b6a3d884a210cb2225795f26ee51dfb315415192"
+    },
+    {
+      "id": "v1-profile-20",
+      "protocol": "mixed-v7",
+      "version": "v1.0",
+      "model": "astra",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": "2026-11-29",
+      "track": "Explicit",
+      "role": "three-family programmer",
+      "round": "round 2 · build 1",
+      "budget": "generous · high",
+      "status": "failed historical gate",
+      "result": "9/9 valid · 9/9 exact · 72/72 instances",
+      "cost": null,
+      "costLabel": "see stage ledger",
+      "metrics": {
+        "scheduled_tasks": 9,
+        "valid_tasks": 9,
+        "exact_tasks": 9,
+        "scheduled_instances": 72,
+        "correct_instances": 72,
+        "behavioral_misses_on_valid_tasks": 0,
+        "conditional_exact_task_rate": 1
+      },
+      "eligibility": "Same v7 manifest within round; paired direct adapters only on the preregistered three-task subset.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/release-v7-results.md",
+      "reportMember": "docs/release-v7-results.md",
+      "sourceSha256Lf": "57831e027645e63e9bf48499b6a3d884a210cb2225795f26ee51dfb315415192"
+    },
+    {
+      "id": "v1-profile-21",
+      "protocol": "mixed-v7",
+      "version": "v1.0",
+      "model": "astra",
+      "provider": "OpenAI",
+      "effort": "high",
+      "date": "2026-11-29",
+      "track": "Explicit",
+      "role": "three-family programmer",
+      "round": "round 2 · build 2",
+      "budget": "generous · high",
+      "status": "failed historical gate",
+      "result": "9/9 valid · 9/9 exact · 72/72 instances",
+      "cost": null,
+      "costLabel": "see stage ledger",
+      "metrics": {
+        "scheduled_tasks": 9,
+        "valid_tasks": 9,
+        "exact_tasks": 9,
+        "scheduled_instances": 72,
+        "correct_instances": 72,
+        "behavioral_misses_on_valid_tasks": 0,
+        "conditional_exact_task_rate": 1
+      },
+      "eligibility": "Same v7 manifest within round; paired direct adapters only on the preregistered three-task subset.",
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/README.md#open-the-capability-profile",
+      "scoreMember": "docs/release-v7-results.md",
+      "reportMember": "docs/release-v7-results.md",
+      "sourceSha256Lf": "57831e027645e63e9bf48499b6a3d884a210cb2225795f26ee51dfb315415192"
+    }
+  ],
+  "interruptions": [
+    {
+      "study": "40",
+      "status": "Administratively interrupted",
+      "admitted": 2,
+      "behavior": null,
+      "panelOpened": false,
+      "unsentBuilds": 9,
+      "unsentForecasts": 144,
+      "settledUSD": 0.0522539,
+      "source": "https://github.com/KaiOda/RWSP/issues/40#issuecomment-7360928896"
+    },
+    {
+      "study": "44",
+      "status": "Administratively interrupted",
+      "admitted": 10,
+      "admittedByModel": {
+        "luna": 4,
+        "sol": 6
+      },
+      "closedRound1Builds": 12,
+      "behavior": null,
+      "round2Enrolled": false,
+      "scheduledSlots": 312,
+      "forecastRequestsRound1": 144,
+      "closedForecastRequestsRound1": 86,
+      "cancelledForecastRequestsRound1": 1,
+      "unsentForecastRequestsRound1": 57,
+      "exposedEpisodes": 128,
+      "settledUSD": 0.3570254,
+      "source": "https://github.com/KaiOda/RWSP/blob/6eaf765b500885ccebd6256a3045272d535293b8/study-44.md"
+    }
+  ],
+  "planning": {
+    "study": "41",
+    "model": "sol",
+    "status": "Historical · behavioral ceiling",
+    "attempts": 15,
+    "taskSuccessPerBuildPerCapacity": {
+      "numerator": 24,
+      "denominator": 24
+    },
+    "legalOptimaPerBuildPerCapacity": {
+      "numerator": 48,
+      "denominator": 48
+    },
+    "capacityRows": [
+      640,
+      768,
+      1024
+    ],
+    "semanticsOnlyDP": 4,
+    "semanticsOnlyEnumeration": 1,
+    "semanticsOnlyAttempts": 5,
+    "settledUSD": 1.33088,
+    "source": "https://github.com/KaiOda/RWSP/issues/41#issuecomment-7360922911"
+  }
+}

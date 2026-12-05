@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 1,
+  "protocol": "mwis-r1",
+  "version": "v2",
+  "evaluationDate": null,
+  "dateNote": "Registration records a readiness check on 2026-12-03. The public results omit a dated evaluation receipt.",
+  "source": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/README.md",
+  "sources": {
+    "construction-and-reference-scores.json": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/construction-and-reference-scores.json",
+    "resource-measurements.json": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/resource-measurements.json",
+    "independent-replay.json": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/independent-replay.json",
+    "financial-replay.json": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/financial-replay.json",
+    "algorithm-review.json": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/algorithm-review.json",
+    "README.md": "https://github.com/KaiOda/RWSP/blob/08f7834f91c4d9613a682d76bf8d36234dc46737/docs/results/mwis-exec-r1/README.md"
+  },
+  "units": {
+    "accuracy": "Budgeted legal optima / scheduled objectives for an executing build",
+    "bytes": "Submitted B source bytes",
+    "latency": "Median returned objective latency in milliseconds",
+    "memory": "Maximum observed C worker RSS in bytes",
+    "cost": "Settled construction charge in USD",
+    "held": "Unresolved reservation in USD",
+    "tokens": "Input plus output tokens; reasoning is included in output",
+    "reuse": "Median milliseconds per query across graphs with complete prefixes, including preparation and teardown",
+    "queryFuel": "Median Wasmtime fuel units per returned query"
+  },
+  "rows": [
+    {
+      "id": "mwis-r1-sol-exec-1",
+      "protocol": "mwis-r1",
+      "model": "sol",
+      "representation": "Executable",
+      "attempt": 1,
+      "status": "Executed",
+      "admitted": true,
+      "executing": true,
+      "reason": null,
+      "accuracy": 0.9583333333333334,
+      "legalOptimal": 4416,
+      "queries": 4608,
+      "returned": 4544,
+      "qualified": false,
+      "algorithm": "Graph-specialized arithmetic circuit for MWIS, built from tree DP or memoized include/exclude subproblems",
+      "bytes": 11116,
+      "latency": 0.1437,
+      "memory": 54661120.0,
+      "cost": 0.110268,
+      "held": 0.0,
+      "tokens": 11526,
+      "inputTokens": 624,
+      "outputTokens": 10902,
+      "reasoningTokens": 7343,
+      "prepareMs": 781.2262,
+      "compileMs": 9.3982,
+      "loadMs": 0.1791,
+      "teardownMs": 0.17395,
+      "wasmBytes": 664.0,
+      "queryFuel": 431.0,
+      "outcomes": {
+        "preparation_timeout": 64,
+        "setup_over_budget": 128,
+        "verified_success": 4416
+      }
+    },
+    {
+      "id": "mwis-r1-luna-exec-1",
+      "protocol": "mwis-r1",
+      "model": "luna",
+      "representation": "Executable",
+      "attempt": 1,
+      "status": "Executed",
+      "admitted": true,
+      "executing": true,
+      "reason": null,
+      "accuracy": 0.9583333333333334,
+      "legalOptimal": 4416,
+      "queries": 4608,
+      "returned": 4608,
+      "qualified": false,
+      "algorithm": "Graph-specialized separator/bucket dynamic programming using vertex elimination, unrolled score and choice tables, and reverse traceback",
+      "bytes": 6242,
+      "latency": 0.1453,
+      "memory": 55562240.0,
+      "cost": 0.0059169,
+      "held": 0.0,
+      "tokens": 12333,
+      "inputTokens": 624,
+      "outputTokens": 11709,
+      "reasoningTokens": 9576,
+      "prepareMs": 792.051,
+      "compileMs": 19.62,
+      "loadMs": 0.1968,
+      "teardownMs": 0.1811,
+      "wasmBytes": 11599.5,
+      "queryFuel": 4834.0,
+      "outcomes": {
+        "setup_over_budget": 192,
+        "verified_success": 4416
+      }
+    },
+    {
+      "id": "mwis-r1-luna-exec-2",
+      "protocol": "mwis-r1",
+      "model": "luna",
+      "representation": "Executable",
+      "attempt": 2,
+      "status": "Provider failure",
+      "admitted": false,
+      "executing": false,
+      "reason": "Provider server error. No artifact or usage was delivered.",
+      "accuracy": null,
+      "legalOptimal": null,
+      "queries": 4608,
+      "returned": null,
+      "qualified": null,
+      "algorithm": null,
+      "bytes": null,
+      "latency": null,
+      "memory": null,
+      "cost": null,
+      "held": 0.017408,
+      "tokens": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "reasoningTokens": null,
+      "prepareMs": null,
+      "compileMs": null,
+      "loadMs": null,
+      "teardownMs": null,
+      "wasmBytes": null,
+      "queryFuel": null,
+      "outcomes": {
+        "failed": 4608
+      }
+    },
+    {
+      "id": "mwis-r1-sol-exec-2",
+      "protocol": "mwis-r1",
+      "model": "sol",
+      "representation": "Executable",
+      "attempt": 2,
+      "status": "Not dispatched",
+      "admitted": false,
+      "executing": false,
+      "reason": "Scheduled construction was never sent after the dispatch stop.",
+      "accuracy": null,
+      "legalOptimal": null,
+      "queries": 4608,
+      "returned": null,
+      "qualified": null,
+      "algorithm": null,
+      "bytes": null,
+      "latency": null,
+      "memory": null,
+      "cost": 0,
+      "held": 0.0,
+      "tokens": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "reasoningTokens": null,
+      "prepareMs": null,
+      "compileMs": null,
+      "loadMs": null,
+      "teardownMs": null,
+      "wasmBytes": null,
+      "queryFuel": null,
+      "outcomes": {
+        "stopped_before_dispatch": 4608
+      }
+    },
+    {
+      "id": "mwis-r1-sol-exec-3",
+      "protocol": "mwis-r1",
+      "model": "sol",
+      "representation": "Executable",
+      "attempt": 3,
+      "status": "Not dispatched",
+      "admitted": false,
+      "executing": false,
+      "reason": "Scheduled construction was never sent after the dispatch stop.",
+      "accuracy": null,
+      "legalOptimal": null,
+      "queries": 4608,
+      "returned": null,
+      "qualified": null,
+      "algorithm": null,
+      "bytes": null,
+      "latency": null,
+      "memory": null,
+      "cost": 0,
+      "held": 0.0,
+      "tokens": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "reasoningTokens": null,
+      "prepareMs": null,
+      "compileMs": null,
+      "loadMs": null,
+      "teardownMs": null,
+      "wasmBytes": null,
+      "queryFuel": null,
+      "outcomes": {
+        "stopped_before_dispatch": 4608
+      }
+    },
+    {
+      "id": "mwis-r1-luna-exec-3",
+      "protocol": "mwis-r1",
+      "model": "luna",
+      "representation": "Executable",
+      "attempt": 3,
+      "status": "Not dispatched",
+      "admitted": false,
+      "executing": false,
+      "reason": "Scheduled construction was never sent after the dispatch stop.",
+      "accuracy": null,
+      "legalOptimal": null,
+      "queries": 4608,
+      "returned": null,
+      "qualified": null,
+      "algorithm": null,
+      "bytes": null,
+      "latency": null,
+      "memory": null,
+      "cost": 0,
+      "held": 0.0,
+      "tokens": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "reasoningTokens": null,
+      "prepareMs": null,
+      "compileMs": null,
+      "loadMs": null,
+      "teardownMs": null,
+      "wasmBytes": null,
+      "queryFuel": null,
+      "outcomes": {
+        "stopped_before_dispatch": 4608
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "all_masks",
+      "name": "All-mask enumeration",
+      "successes": 1536,
+      "queries": 4608,
+      "accuracy": 0.3333333333333333,
+      "outcomes": {
+        "artifact_size": 192,
+        "setup_timeout": 2880,
+        "verified_success": 1536
+      }
+    },
+    {
+      "id": "feasible_sets",
+      "name": "Feasible-set enumeration",
+      "successes": 2801,
+      "queries": 4608,
+      "accuracy": 0.6078559027777778,
+      "outcomes": {
+        "artifact_size": 1664,
+        "query_over_budget": 15,
+        "setup_over_budget": 64,
+        "setup_timeout": 64,
+        "verified_success": 2801
+      }
+    },
+    {
+      "id": "highs",
+      "name": "HiGHS",
+      "successes": 4608,
+      "queries": 4608,
+      "accuracy": 1.0,
+      "outcomes": {
+        "verified_success": 4608
+      }
+    },
+    {
+      "id": "separator_dp",
+      "name": "Separator dynamic programming",
+      "successes": 4608,
+      "queries": 4608,
+      "accuracy": 1.0,
+      "outcomes": {
+        "verified_success": 4608
+      }
+    },
+    {
+      "id": "cached_direct",
+      "name": "Cached direct solver",
+      "successes": 4608,
+      "queries": 4608,
+      "accuracy": 1.0,
+      "outcomes": {
+        "verified_success": 4608
+      }
+    },
+    {
+      "id": "generated_vm",
+      "name": "Generated executable reference",
+      "successes": 4608,
+      "queries": 4608,
+      "accuracy": 1.0,
+      "outcomes": {
+        "verified_success": 4608
+      }
+    }
+  ],
+  "strata": [
+    {
+      "method": "all_masks",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.4214
+    },
+    {
+      "method": "all_masks",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.242
+    },
+    {
+      "method": "all_masks",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.2063
+    },
+    {
+      "method": "all_masks",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "all_masks",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "all_masks",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "all_masks",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "all_masks",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "all_masks",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.42645
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.2503
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.20455
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 178,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 39.5244
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 6.4215
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.61195
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 0,
+      "graphs": 8,
+      "successes": 0,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": null
+    },
+    {
+      "method": "feasible_sets",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 1,
+      "graphs": 8,
+      "successes": 63,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 27.4672
+    },
+    {
+      "method": "highs",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.01535
+    },
+    {
+      "method": "highs",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.2087
+    },
+    {
+      "method": "highs",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.4744
+    },
+    {
+      "method": "highs",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.0654
+    },
+    {
+      "method": "highs",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.2701
+    },
+    {
+      "method": "highs",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.65975
+    },
+    {
+      "method": "highs",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.1509
+    },
+    {
+      "method": "highs",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.81435
+    },
+    {
+      "method": "highs",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.7983
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.14145
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1693
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.40225
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.14315
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1827
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.5643
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1568
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.29395
+    },
+    {
+      "method": "separator_dp",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.68055
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1653
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1374
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.13345
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.40755
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.205
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.19575
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.71865
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.91795
+    },
+    {
+      "method": "cached_direct",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.3489
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.2212
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.16435
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.1617
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.7303
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.3627
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.2743
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 3.4799
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 1.72595
+    },
+    {
+      "method": "generated_vm",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": null,
+      "latency": 0.5773
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 239.0,
+      "latency": 0.14715
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 309.5,
+      "latency": 0.14025
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 341.0,
+      "latency": 0.1443
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 7,
+      "graphs": 8,
+      "successes": 448,
+      "queries": 512,
+      "queryFuel": 335.0,
+      "latency": 0.1357
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 460.5,
+      "latency": 0.1393
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 508.5,
+      "latency": 0.14415
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 431.0,
+      "latency": 0.146
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 6,
+      "graphs": 8,
+      "successes": 384,
+      "queries": 512,
+      "queryFuel": 611.5,
+      "latency": 0.1604
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 697.5,
+      "latency": 0.14115
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 20,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 1400.0,
+      "latency": 0.14055
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 20,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 3231.0,
+      "latency": 0.1413
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 20,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 13683.0,
+      "latency": 0.14695
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 28,
+      "width": 1,
+      "graphsPassed": 7,
+      "graphs": 8,
+      "successes": 448,
+      "queries": 512,
+      "queryFuel": 1972.0,
+      "latency": 0.1394
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 28,
+      "width": 3,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 4834.0,
+      "latency": 0.13665
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 28,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 21246.0,
+      "latency": 0.146
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 36,
+      "width": 1,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 2547.0,
+      "latency": 0.14565
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 36,
+      "width": 3,
+      "graphsPassed": 6,
+      "graphs": 8,
+      "successes": 384,
+      "queries": 512,
+      "queryFuel": 6060.5,
+      "latency": 0.1585
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "vertices": 36,
+      "width": 6,
+      "graphsPassed": 8,
+      "graphs": 8,
+      "successes": 512,
+      "queries": 512,
+      "queryFuel": 27791.5,
+      "latency": 0.1511
+    }
+  ],
+  "reuse": [
+    {
+      "method": "all_masks",
+      "queries": 1,
+      "warmMs": 19.5144,
+      "coldMs": 271.6334,
+      "graphs": 24
+    },
+    {
+      "method": "all_masks",
+      "queries": 8,
+      "warmMs": 2.727925,
+      "coldMs": 34.2428,
+      "graphs": 24
+    },
+    {
+      "method": "all_masks",
+      "queries": 64,
+      "warmMs": 0.62856015625,
+      "coldMs": 4.56791953125,
+      "graphs": 24
+    },
+    {
+      "method": "feasible_sets",
+      "queries": 1,
+      "warmMs": 12.2166,
+      "coldMs": 259.3859,
+      "graphs": 45
+    },
+    {
+      "method": "feasible_sets",
+      "queries": 8,
+      "warmMs": 1.9201375,
+      "coldMs": 32.8163,
+      "graphs": 45
+    },
+    {
+      "method": "feasible_sets",
+      "queries": 64,
+      "warmMs": 0.6720484375,
+      "coldMs": 4.53406875,
+      "graphs": 45
+    },
+    {
+      "method": "highs",
+      "queries": 1,
+      "warmMs": 6.4885,
+      "coldMs": 1169.7763,
+      "graphs": 72
+    },
+    {
+      "method": "highs",
+      "queries": 8,
+      "warmMs": 2.1656375,
+      "coldMs": 147.5766125,
+      "graphs": 72
+    },
+    {
+      "method": "highs",
+      "queries": 64,
+      "warmMs": 1.54477578125,
+      "coldMs": 19.72114765625,
+      "graphs": 72
+    },
+    {
+      "method": "separator_dp",
+      "queries": 1,
+      "warmMs": 3.7934,
+      "coldMs": 242.5718,
+      "graphs": 72
+    },
+    {
+      "method": "separator_dp",
+      "queries": 8,
+      "warmMs": 0.7871375,
+      "coldMs": 30.6344375,
+      "graphs": 72
+    },
+    {
+      "method": "separator_dp",
+      "queries": 64,
+      "warmMs": 0.3855921875,
+      "coldMs": 4.1165046875,
+      "graphs": 72
+    },
+    {
+      "method": "cached_direct",
+      "queries": 1,
+      "warmMs": 5.4378,
+      "coldMs": 243.9882,
+      "graphs": 72
+    },
+    {
+      "method": "cached_direct",
+      "queries": 8,
+      "warmMs": 1.08849375,
+      "coldMs": 30.90729375,
+      "graphs": 72
+    },
+    {
+      "method": "cached_direct",
+      "queries": 64,
+      "warmMs": 0.37832578125,
+      "coldMs": 4.10567578125,
+      "graphs": 72
+    },
+    {
+      "method": "generated_vm",
+      "queries": 1,
+      "warmMs": 8.22955,
+      "coldMs": 241.72545,
+      "graphs": 72
+    },
+    {
+      "method": "generated_vm",
+      "queries": 8,
+      "warmMs": 1.33055625,
+      "coldMs": 30.51754375,
+      "graphs": 72
+    },
+    {
+      "method": "generated_vm",
+      "queries": 64,
+      "warmMs": 0.52445703125,
+      "coldMs": 4.17283046875,
+      "graphs": 72
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "queries": 1,
+      "warmMs": 779.7563,
+      "coldMs": 5742.326,
+      "graphs": 71
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "queries": 8,
+      "warmMs": 97.6206875,
+      "coldMs": 717.9419,
+      "graphs": 71
+    },
+    {
+      "method": "mwis-r1-sol-exec-1",
+      "queries": 64,
+      "warmMs": 12.4237890625,
+      "coldMs": 89.963940625,
+      "graphs": 71
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "queries": 1,
+      "warmMs": 792.8121,
+      "coldMs": 5756.6528,
+      "graphs": 72
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "queries": 8,
+      "warmMs": 99.35173125,
+      "coldMs": 719.83181875,
+      "graphs": 72
+    },
+    {
+      "method": "mwis-r1-luna-exec-1",
+      "queries": 64,
+      "warmMs": 12.5782828125,
+      "coldMs": 90.13829375,
+      "graphs": 72
+    }
+  ],
+  "interval": {
+    "left": "mwis-r1-sol-exec-1",
+    "right": "mwis-r1-luna-exec-1",
+    "budgetedYieldDifference95": null,
+    "byStratum": {
+      "20/1": [
+        0.0,
+        0.0
+      ],
+      "20/3": [
+        0.0,
+        0.0
+      ],
+      "20/6": [
+        0.0,
+        0.0
+      ],
+      "28/1": null,
+      "28/3": [
+        0.0,
+        0.0
+      ],
+      "28/6": [
+        0.0,
+        0.0
+      ],
+      "36/1": [
+        0.0,
+        0.0
+      ],
+      "36/3": [
+        -0.375,
+        0.375
+      ],
+      "36/6": [
+        0.0,
+        0.0
+      ]
+    },
+    "method": "10,000 paired graph bootstrap resamples within strata, conditional on the two artifacts."
+  },
+  "budget": {
+    "preparationMs": 1000,
+    "queryMs": 50,
+    "queriesPerGraph": 64,
+    "graphs": 72
+  },
+  "status": "Paid construction interrupted; local scoring and independent replay complete. Replication closed."
+}
