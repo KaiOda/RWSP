@@ -1,5 +1,6 @@
 """Generate static page shells. Run from any directory with Python 3.12."""
 from pathlib import Path
+from direct_learning import render as direct_results
 from html import escape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,8 @@ for p,n,title,desc in chapters:
 history = ROOT/"tools/history-fragment.html"
 pages["history"]=("Historical v1 evidence","Research",pagehead("Historical research preview","The v1 record","The earlier protocols retain their original scoring, eligibility and release decisions.")+(history.read_text(encoding="utf-8") if history.exists() else '<a href="v1-preview.html">Original research preview</a>'))
 
+pages["direct-learning"]=("Direct Learning results","Leaderboard",pagehead("Direct Learning","Threshold forecasting","Two OpenAI model configurations forecast from the same observations. The stream and withheld probes have separate scores. Pairwise comparisons require 15 of 16 jointly complete episodes and at least seven in each block.")+direct_results())
+pages["leaderboard"]=(pages["leaderboard"][0],pages["leaderboard"][1],pages["leaderboard"][2].replace('<div id="board">','<p><a href="direct-learning.html">Direct Learning forecast results</a></p><div id="board">'))
 for slug,(title,active,content) in pages.items():
     if slug in ('index','leaderboard','models','model','efficiency','learning'):
         content += '<noscript><p>JavaScript enables this evidence explorer. <a href="'+RELEASE+'">Read the public measurements and original tables</a>.</p></noscript>'

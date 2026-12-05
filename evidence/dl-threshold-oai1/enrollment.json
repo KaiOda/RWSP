@@ -1,0 +1,48 @@
+{
+  "id": "DL-THRESHOLD-OAI1",
+  "state": "prospective_requires_separate_named_authorization",
+  "pricing_date": "2026-12-04",
+  "blocks": 2,
+  "episodes_per_block": 8,
+  "calls_per_episode": 7,
+  "requests_per_configuration": 112,
+  "total_requests": 224,
+  "stream_positions_per_episode": 6,
+  "withheld_positions_per_episode": 14,
+  "input_cap_all_framing_tokens": 4096,
+  "output_cap_all_billable_tokens": 2048,
+  "profile": "Direct Learning, joint current queries, same visible packet, reasoning none, plain text JSON array, one stateless request, zero tools, no repairs",
+  "new_cap_nusd": 561971200,
+  "historical_held_nusd": 4038341000,
+  "arms": [
+    {
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "slot_nusd": 1536000,
+      "cap_nusd": 172032000
+    },
+    {
+      "provider": "OpenAI",
+      "model": "gpt-5.6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "slot_nusd": 3481600,
+      "cap_nusd": 389939200
+    }
+  ],
+  "coverage": {
+    "joint_complete": 15,
+    "min_complete_each_block": 7
+  },
+  "deadlines_seconds": {
+    "per_request": 600,
+    "block_one": 86400,
+    "dispatch": 172800,
+    "recover_after_dispatch": 86400
+  },
+  "supersedes_no_scores": "XP1 was never opened. No funds transfer."
+}

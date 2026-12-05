@@ -6,6 +6,8 @@ This branch publishes the public website for Recursive Weight-Space Programming.
 
 ## Evidence
 
+- [Direct Learning forecasts](direct-learning.html) presents the OAI1 study separately from construction results. Its [reproduction guide](evidence/dl-threshold-oai1/README.md) includes the public episode-level verification command and the scope of restricted replay.
+
 - The [v2 release](https://github.com/KaiOda/RWSP/releases/tag/rwsp-v2-research-cycle) is pinned to commit `08f7834f91c4d9613a682d76bf8d36234dc46737`. The site includes all 24 registered learning slots and all six MWIS construction slots. Rows can have valid finite or infinite loss, or unavailable behavior.
 - The [v1 research preview](https://github.com/KaiOda/RWSP/tree/6eaf765b500885ccebd6256a3045272d535293b8) supplies the 21 historical profile rows. Some rows are study cells containing several constructions. Their denominators, roles, exposure rules and resource profiles differ from v2. All original evidence archives retain their published bytes.
 - On this deployment branch, the original v1 homepage is `v1-preview.html` and the original explanatory README is `v1-preview-README.md`. The historical `SHA256SUMS.txt` belongs to that original export. Map its `index.html` and `README.md` entries to these preserved copies when checking the old manifest here. Historical URLs for the replay guide, downloads, licenses and study 44 remain available.

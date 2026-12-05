@@ -1,0 +1,1044 @@
+{
+  "protocol": "DL-THRESHOLD-OAI1",
+  "models": [
+    {
+      "model": "gpt-6-luna",
+      "scheduled_calls": 112,
+      "delivered_calls": 3,
+      "coverage": {
+        "valid_calls": 3,
+        "valid_probes": 6,
+        "valid_stream": 3
+      },
+      "stream": {
+        "complete_bits_per_episode": null,
+        "complete_episodes": 0,
+        "expected_grid_regret_bits_per_complete_episode": null,
+        "expected_grid_regret_bits_per_valid_position": 0.37401993025697594,
+        "grid_exact_positions": 0,
+        "missing_bounds_bits_per_episode": [
+          0.8890156165198406,
+          93.88888766045137
+        ],
+        "missing_penalty_bits": 1488,
+        "missing_positions": 93,
+        "operational_bits_per_episode": 93.88888766045137,
+        "realized_excess_bits_per_complete_episode": null,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 4.740734189073968,
+        "valid_positions": 3
+      },
+      "probes": {
+        "complete_bits_per_episode": null,
+        "complete_episodes": 0,
+        "expected_grid_regret_bits_per_complete_episode": null,
+        "expected_grid_regret_bits_per_valid_position": 0.9430626402582355,
+        "grid_exact_positions": 0,
+        "missing_bounds_bits_per_episode": [
+          0.9868051546016317,
+          218.98650521457017
+        ],
+        "missing_penalty_bits": 3488,
+        "missing_positions": 218,
+        "operational_bits_per_episode": 218.98650521457017,
+        "realized_excess_bits_per_complete_episode": null,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 2.630680572187094,
+        "valid_positions": 6
+      },
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 1.086710479043615,
+            "operational_bits_per_position": 15.035691920655482,
+            "scheduled": 32,
+            "valid": 2,
+            "valid_bits_per_position": 0.571070730487717
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.42989574445048956,
+            "operational_bits_per_position": 15.05130518284884,
+            "scheduled": 32,
+            "valid": 2,
+            "valid_bits_per_position": 0.8208829255814281
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 1.3125816972806017,
+            "operational_bits_per_position": 15.40625550378076,
+            "scheduled": 32,
+            "valid": 2,
+            "valid_bits_per_position": 6.500088060492137
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 32,
+            "valid": 0,
+            "valid_bits_per_position": null
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 32,
+            "valid": 0,
+            "valid_bits_per_position": null
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 32,
+            "valid": 0,
+            "valid_bits_per_position": null
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 32,
+            "valid": 0,
+            "valid_bits_per_position": null
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.1503798268741509,
+            "operational_bits_per_position": 15.018306908474056,
+            "scheduled": 16,
+            "valid": 1,
+            "valid_bits_per_position": 0.2929105355848847
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.4026687282923741,
+            "operational_bits_per_position": 15.058080751977313,
+            "scheduled": 16,
+            "valid": 1,
+            "valid_bits_per_position": 0.9292920316370172
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.5690112356044028,
+            "operational_bits_per_position": 15.8125,
+            "scheduled": 16,
+            "valid": 1,
+            "valid_bits_per_position": 13.0
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 16,
+            "valid": 0,
+            "valid_bits_per_position": null
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 16,
+            "valid": 0,
+            "valid_bits_per_position": null
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": null,
+            "operational_bits_per_position": 16.0,
+            "scheduled": 16,
+            "valid": 0,
+            "valid_bits_per_position": null
+          }
+        ]
+      },
+      "complete_stream_episode_ids": [],
+      "complete_probe_episode_ids": [],
+      "complete_stream_interval95": null,
+      "reasons": {
+        "unavailable": 1,
+        "unreconciled_request": 108,
+        "valid": 3
+      },
+      "versus_prior": {
+        "complete_episodes": 0,
+        "delta_bits_per_episode": null,
+        "eligible": false,
+        "interval95": null,
+        "leave_one_out_range": null,
+        "sign": "model_minus_prior"
+      },
+      "operations": {
+        "provider": "OpenAI",
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "evaluation_date": "2026-12-05",
+        "reasoning_effort": "none",
+        "sent": 4,
+        "p50_ms": 1132.500000006985,
+        "p95_ms": 5595.749999990219,
+        "input_tokens": 695,
+        "output_tokens": 45,
+        "reasoning_tokens": 0,
+        "metered_nusd": 92000,
+        "outstanding_nusd": 1536000,
+        "invoice_nusd": null,
+        "max_input_tokens": 4096,
+        "max_output_tokens": 2048
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "scheduled_calls": 112,
+      "delivered_calls": 112,
+      "coverage": {
+        "valid_calls": 106,
+        "valid_probes": 217,
+        "valid_stream": 96
+      },
+      "stream": {
+        "complete_bits_per_episode": 13.099905700689757,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 12.33292313235859,
+        "expected_grid_regret_bits_per_valid_position": 2.0554871887264317,
+        "grid_exact_positions": 9,
+        "missing_bounds_bits_per_episode": [
+          13.099905700689757,
+          13.099905700689757
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 13.099905700689757,
+        "realized_excess_bits_per_complete_episode": 10.607607315251272,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 2.183317616781626,
+        "valid_positions": 96
+      },
+      "probes": {
+        "complete_bits_per_episode": 59.25319803175085,
+        "complete_episodes": 12,
+        "expected_grid_regret_bits_per_complete_episode": 52.20419569100533,
+        "expected_grid_regret_bits_per_valid_position": 3.3003236731240024,
+        "grid_exact_positions": 15,
+        "missing_bounds_bits_per_episode": [
+          52.498490107477174,
+          59.49848047637525
+        ],
+        "missing_penalty_bits": 112,
+        "missing_positions": 7,
+        "operational_bits_per_episode": 59.49848047637525,
+        "realized_excess_bits_per_complete_episode": 54.318233437351104,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 3.8708557033272073,
+        "valid_positions": 217
+      },
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.966812952575095,
+            "operational_bits_per_position": 1.5021430875451014,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.5021430875451014
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 1.9311918959919299,
+            "operational_bits_per_position": 2.8835812769852613,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 2.8835812769852613
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 4.029900985065204,
+            "operational_bits_per_position": 4.6692622691506775,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 4.6692622691506775
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 3.239540694487212,
+            "operational_bits_per_position": 4.421625874538973,
+            "scheduled": 32,
+            "valid": 30,
+            "valid_bits_per_position": 3.6497342661749044
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 4.9933966173991315,
+            "operational_bits_per_position": 5.741439383503629,
+            "scheduled": 32,
+            "valid": 31,
+            "valid_bits_per_position": 5.410518073294068
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 3.6173553775633067,
+            "operational_bits_per_position": 4.606651388957927,
+            "scheduled": 32,
+            "valid": 30,
+            "valid_bits_per_position": 3.8470948148884556
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": 4.465835769692952,
+            "operational_bits_per_position": 5.9245369575060565,
+            "scheduled": 32,
+            "valid": 30,
+            "valid_bits_per_position": 5.252839421339794
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 1.3532630465722073,
+            "operational_bits_per_position": 1.937993728107106,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.937993728107106
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 2.298361885545236,
+            "operational_bits_per_position": 2.8597034882289774,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 2.8597034882289774
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 2.329767722231983,
+            "operational_bits_per_position": 2.5839713357339575,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 2.5839713357339575
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 2.500721713601058,
+            "operational_bits_per_position": 2.3856306316357974,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 2.3856306316357974
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 1.9499600842744615,
+            "operational_bits_per_position": 1.5944881422438233,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.5944881422438233
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 1.9008486801336462,
+            "operational_bits_per_position": 1.7381183747400952,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.7381183747400952
+          }
+        ]
+      },
+      "complete_stream_episode_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "complete_probe_episode_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "complete_stream_interval95": [
+        7.449794512997238,
+        19.227651485481076
+      ],
+      "reasons": {
+        "invalid_probability": 6,
+        "valid": 106
+      },
+      "versus_prior": {
+        "complete_episodes": 16,
+        "delta_bits_per_episode": 9.8900099480251,
+        "eligible": true,
+        "interval95": [
+          3.991080630335379,
+          16.35720906768196
+        ],
+        "leave_one_out_range": [
+          8.060583870828,
+          10.78960347810618
+        ],
+        "sign": "model_minus_prior"
+      },
+      "operations": {
+        "provider": "OpenAI",
+        "returned_models": [
+          "gpt-5.6-luna"
+        ],
+        "evaluation_date": "2026-12-05",
+        "reasoning_effort": "none",
+        "sent": 112,
+        "p50_ms": 796.9999999913853,
+        "p95_ms": 1093.4499999886611,
+        "input_tokens": 26832,
+        "output_tokens": 1517,
+        "reasoning_tokens": 0,
+        "metered_nusd": 7186800,
+        "outstanding_nusd": 0,
+        "invoice_nusd": null,
+        "max_input_tokens": 4096,
+        "max_output_tokens": 2048
+      }
+    }
+  ],
+  "pairs": {
+    "Stream": {
+      "eligible": false,
+      "joint": [
+        0,
+        0
+      ],
+      "delta": null,
+      "interval95": null
+    },
+    "Withheld probes": {
+      "eligible": false,
+      "joint": [
+        0,
+        0
+      ],
+      "delta": null,
+      "interval95": null
+    }
+  },
+  "controls": {
+    "prior": {
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.019417781301172627,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.08084155382738273,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.21932124334889522,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.2436194995038171,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.28656616020428777,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": 0.3780862732274743,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.32651418470737514,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.32651418470737514
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.021447985808720243,
+            "operational_bits_per_position": 0.5529185691225691,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.5529185691225691
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.017488010172212083,
+            "operational_bits_per_position": 0.6817927256786859,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.6817927256786859
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.19753880911185814,
+            "operational_bits_per_position": 0.39755359196585505,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.39755359196585505
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.3401807282829061,
+            "operational_bits_per_position": 0.7483324084479294,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.7483324084479294
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.09964525595945149,
+            "operational_bits_per_position": 0.5027842727422437,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.5027842727422437
+          }
+        ]
+      },
+      "probes": {
+        "complete_bits_per_episode": 8.027281194759269,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 2.4557050228260593,
+        "expected_grid_regret_bits_per_valid_position": 0.1754075016304328,
+        "grid_exact_positions": 51,
+        "missing_bounds_bits_per_episode": [
+          8.027281194759269,
+          8.027281194759269
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 8.027281194759269,
+        "realized_excess_bits_per_complete_episode": 2.8453575914980633,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 0.5733772281970906,
+        "valid_positions": 224
+      },
+      "stream": {
+        "complete_bits_per_episode": 3.209895752664658,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 0.676300789335148,
+        "expected_grid_regret_bits_per_valid_position": 0.11271679822252467,
+        "grid_exact_positions": 32,
+        "missing_bounds_bits_per_episode": [
+          3.209895752664658,
+          3.209895752664658
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 3.209895752664658,
+        "realized_excess_bits_per_complete_episode": 0.717597367226174,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 0.5349826254441097,
+        "valid_positions": 96
+      }
+    },
+    "uniform": {
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.45432185982424994,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.4614429650155076,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.49744467380006935,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.5222703027282859,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.5664417228132919,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.6057966057499726,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": 0.7349816748369301,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 1.0
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.5150402349355652,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.3000016404056422,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.4937820524934087,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.7281072219869612,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.5558043225530123,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.5686670420781219,
+            "operational_bits_per_position": 1.0,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 1.0
+          }
+        ]
+      },
+      "probes": {
+        "complete_bits_per_episode": 14.0,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 7.685399609536614,
+        "expected_grid_regret_bits_per_valid_position": 0.548957114966901,
+        "grid_exact_positions": 0,
+        "missing_bounds_bits_per_episode": [
+          14.0,
+          14.0
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 14.0,
+        "realized_excess_bits_per_complete_episode": 8.818076396738796,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 1.0,
+        "valid_positions": 224
+      },
+      "stream": {
+        "complete_bits_per_episode": 6.0,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 3.1614025144527114,
+        "expected_grid_regret_bits_per_valid_position": 0.5269004190754519,
+        "grid_exact_positions": 0,
+        "missing_bounds_bits_per_episode": [
+          6.0,
+          6.0
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 6.0,
+        "realized_excess_bits_per_complete_episode": 3.507701614561516,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 1.0,
+        "valid_positions": 96
+      }
+    },
+    "uniform_compatible": {
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.04324781846190928,
+            "operational_bits_per_position": 0.6050151301468074,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.6050151301468074
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.052210777159921555,
+            "operational_bits_per_position": 0.5930762287914623,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5930762287914623
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.057874396853025804,
+            "operational_bits_per_position": 0.48217669908109145,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.48217669908109145
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.05933740368567699,
+            "operational_bits_per_position": 0.4037595857512942,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.4037595857512942
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.052732496304822296,
+            "operational_bits_per_position": 0.39635120121256334,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.39635120121256334
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.04786433670285457,
+            "operational_bits_per_position": 0.36878614835234813,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.36878614835234813
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": 0.032838950602232075,
+            "operational_bits_per_position": 0.242808634477854,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.242808634477854
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.04196779651037042,
+            "operational_bits_per_position": 0.4335964039357006,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.4335964039357006
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.038378933306264684,
+            "operational_bits_per_position": 0.6772269419393101,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.6772269419393101
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.05533864412168439,
+            "operational_bits_per_position": 0.6168717868808592,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.6168717868808592
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.016669747310353575,
+            "operational_bits_per_position": 0.19390508418465197,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.19390508418465197
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.03894914318883358,
+            "operational_bits_per_position": 0.3817438910387681,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.3817438910387681
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.034480398819991216,
+            "operational_bits_per_position": 0.49815971952670995,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.49815971952670995
+          }
+        ]
+      },
+      "probes": {
+        "complete_bits_per_episode": 6.183947255626841,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 0.6922123595408851,
+        "expected_grid_regret_bits_per_valid_position": 0.04944373996720608,
+        "grid_exact_positions": 55,
+        "missing_bounds_bits_per_episode": [
+          6.183947255626841,
+          6.183947255626841
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 6.183947255626841,
+        "realized_excess_bits_per_complete_episode": 1.0020236523656374,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 0.4417105182590601,
+        "valid_positions": 224
+      },
+      "stream": {
+        "complete_bits_per_episode": 2.801503827506,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 0.22578466325749788,
+        "expected_grid_regret_bits_per_valid_position": 0.03763077720958298,
+        "grid_exact_positions": 22,
+        "missing_bounds_bits_per_episode": [
+          2.801503827506,
+          2.801503827506
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 2.801503827506,
+        "realized_excess_bits_per_complete_episode": 0.30920544206751566,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 0.46691730458433334,
+        "valid_positions": 96
+      }
+    },
+    "weighted": {
+      "curves": {
+        "probes": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.5733772281970906,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5733772281970906
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.5437393857724431,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.5437393857724431
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.45912825067379065,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.45912825067379065
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.2926710070747426,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.2926710070747426
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.29101203813290905,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.29101203813290905
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.2660677058878559,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.2660677058878559
+          },
+          {
+            "checkpoint": 6,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.16496618589177028,
+            "scheduled": 32,
+            "valid": 32,
+            "valid_bits_per_position": 0.16496618589177028
+          }
+        ],
+        "stream": [
+          {
+            "checkpoint": 0,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.32651418470737514,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.32651418470737514
+          },
+          {
+            "checkpoint": 1,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.5573757969096579,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.5573757969096579
+          },
+          {
+            "checkpoint": 2,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.6594584200707155,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.6594584200707155
+          },
+          {
+            "checkpoint": 3,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.15615387314512458,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.15615387314512458
+          },
+          {
+            "checkpoint": 4,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.31720289472616653,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.31720289472616653
+          },
+          {
+            "checkpoint": 5,
+            "expected_grid_regret_bits_per_valid_position": 0.0,
+            "operational_bits_per_position": 0.47559321587944464,
+            "scheduled": 16,
+            "valid": 16,
+            "valid_bits_per_position": 0.47559321587944464
+          }
+        ]
+      },
+      "probes": {
+        "complete_bits_per_episode": 5.181923603261204,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 0.0,
+        "expected_grid_regret_bits_per_valid_position": 0.0,
+        "grid_exact_positions": 224,
+        "missing_bounds_bits_per_episode": [
+          5.181923603261204,
+          5.181923603261204
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 5.181923603261204,
+        "realized_excess_bits_per_complete_episode": 0.0,
+        "scheduled_positions": 224,
+        "valid_bits_per_position": 0.3701374002329431,
+        "valid_positions": 224
+      },
+      "stream": {
+        "complete_bits_per_episode": 2.492298385438484,
+        "complete_episodes": 16,
+        "expected_grid_regret_bits_per_complete_episode": 0.0,
+        "expected_grid_regret_bits_per_valid_position": 0.0,
+        "grid_exact_positions": 96,
+        "missing_bounds_bits_per_episode": [
+          2.492298385438484,
+          2.492298385438484
+        ],
+        "missing_penalty_bits": 0,
+        "missing_positions": 0,
+        "operational_bits_per_episode": 2.492298385438484,
+        "realized_excess_bits_per_complete_episode": 0.0,
+        "scheduled_positions": 96,
+        "valid_bits_per_position": 0.41538306423974736,
+        "valid_positions": 96
+      }
+    }
+  },
+  "left": "gpt-6-luna",
+  "right": "gpt-5.6-luna",
+  "evidence": "https://github.com/KaiOda/RWSP/blob/codex/rwsp-observatory/evidence/dl-threshold-oai1/reviewed.json",
+  "reproduction": "https://github.com/KaiOda/RWSP/blob/codex/rwsp-observatory/evidence/dl-threshold-oai1/README.md",
+  "source_sha256": "e0191978994d280003af02c568fc8a529b5142556a9773cff69240010a2b0b96"
+}
